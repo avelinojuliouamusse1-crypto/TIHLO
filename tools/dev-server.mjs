@@ -16,7 +16,7 @@ http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.startsWith('/api/')) {
     const file = path.join(root, 'api', path.basename(url.pathname) + '.js');
-    if (!fs.existsSync(file)) { res.writeHead(404).end(); return; }
+    if (path.basename(file).startsWith('_') || !fs.existsSync(file)) { res.writeHead(404).end(); return; }
     let raw = ''; for await (const c of req) raw += c;
     try { req.body = raw ? JSON.parse(raw) : {}; } catch { req.body = {}; }
     const out = { statusCode: 200, setHeader: (k, v) => res.setHeader(k, v), status(c) { this.statusCode = c; return this; },

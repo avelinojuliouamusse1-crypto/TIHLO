@@ -1,10 +1,13 @@
-// Teste local do /api/analyze sem gastar: chave falsa → deve responder "ai_not_configured".
-process.env.ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || 'sk-ant-chave-falsa';
+// Teste local do /api/analyze sem gastar: chaves falsas → deve responder "ai_not_configured".
+process.env.GEMINI_API_KEY ||= 'chave-falsa-gemini';
+process.env.GROQ_API_KEY ||= 'chave-falsa-groq';
 const { default: handler } = await import('../api/analyze.js');
-const run = (body) => new Promise((ok) => {
+const { default: config } = await import('../api/config.js');
+const run = (h, body) => new Promise((ok) => {
   const res = { h: {}, setHeader(k, v) { this.h[k] = v }, status(c) { this.c = c; return this }, json(j) { ok([this.c, j]) } };
-  handler({ method: 'POST', headers: {}, body }, res);
+  h({ method: 'POST', headers: {}, body }, res);
 });
-console.log('curto:', await run({ prompt: 'oi' }));
-console.log('plano sem conta:', await run({ prompt: 'x'.repeat(40), kind: 'plan' }));
-console.log('chave falsa:', await run({ prompt: 'Responde só com {"ok":true}', tier: 'quick' }));
+console.log('config:', await run(config, {}));
+console.log('curto:', await run(handler, { prompt: 'oi' }));
+console.log('plano sem conta:', await run(handler, { prompt: 'x'.repeat(40), kind: 'plan' }));
+console.log('chaves falsas:', await run(handler, { prompt: 'Responde só com o JSON {"ok":true}', tier: 'quick' }));

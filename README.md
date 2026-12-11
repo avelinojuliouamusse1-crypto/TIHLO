@@ -10,13 +10,13 @@ Avaliador de ideias de negócio para Moçambique. Dá uma nota de **Dificuldade*
 | Parte | Onde | O quê |
 | --- | --- | --- |
 | Página | `index.html`, `i18n-en.js` | A app inteira (HTML, CSS e JS) e o dicionário inglês |
-| IA | `api/analyze.js` | Função de servidor que chama o Claude com a sua chave. A chave nunca vai para a página |
+| IA | `api/analyze.js`, `api/_ai.js` | Função de servidor que chama a IA (Gemini ou Groq, grátis; Claude, pago, opcional). As chaves nunca vão para a página |
 | Configuração | `api/config.js` | Diz à página se a IA e as contas estão ligadas |
 | Contas e histórico | Supabase | Login por e-mail e a tabela `analyses`. Cada pessoa só vê as suas análises |
 | Base de dados | `supabase/schema.sql` | Tabelas, regras de acesso e o contador diário |
 | Telemóvel | `manifest.webmanifest`, `sw.js`, `icons/` | Instalar no ecrã inicial e abrir com rede fraca |
 
-## Pôr no ar (cerca de 20 minutos, tudo grátis menos a IA)
+## Pôr no ar (cerca de 20 minutos, tudo grátis)
 
 ### 1. Supabase (contas e histórico)
 1. Crie conta em https://supabase.com e um projeto novo (região mais perto: Europa ou África do Sul).
@@ -24,8 +24,18 @@ Avaliador de ideias de negócio para Moçambique. Dá uma nota de **Dificuldade*
 3. Em **Authentication → URL Configuration**, ponha em *Site URL* o endereço do site (o do Vercel, passo 3).
 4. Em **Project Settings → API** copie: *Project URL*, a chave *anon public* e a chave *service_role* (secreta).
 
-### 2. Chave da Anthropic (a IA)
-Crie a chave em https://console.anthropic.com (**API Keys**) e ponha crédito na conta. Cada análise faz 3 pedidos.
+### 2. Chave da IA grátis
+**Google Gemini** (recomendado):
+1. Entre em https://aistudio.google.com com uma conta Google.
+2. Clique em **Get API key → Create API key** e copie a chave.
+3. **Não ative a faturação (billing)**: assim nunca há custos; no limite do dia a IA só pára até ao dia seguinte.
+
+**Groq** (reserva, também grátis):
+1. Entre em https://console.groq.com e crie conta.
+2. Em **API Keys → Create API Key**, copie a chave.
+
+Basta uma das duas. Com as duas, quando o Gemini atingir o limite do dia, o Groq responde.
+No plano grátis do Gemini, o Google pode usar os textos para melhorar os produtos dele: avise que não se escrevam dados pessoais.
 
 ### 3. Vercel (o site)
 1. Crie conta em https://vercel.com com o GitHub e faça **Add New → Project → Import** deste repositório.
@@ -33,13 +43,16 @@ Crie a chave em https://console.anthropic.com (**API Keys**) e ponha crédito na
 
 | Nome | Valor |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | a chave da Anthropic |
+| `GEMINI_API_KEY` | a chave do Google AI Studio |
+| `GROQ_API_KEY` | a chave do Groq (opcional, reserva) |
 | `SUPABASE_URL` | Project URL do Supabase |
 | `SUPABASE_ANON_KEY` | chave *anon public* |
 | `SUPABASE_SERVICE_ROLE_KEY` | chave *service_role* (nunca a ponha na página nem no GitHub) |
 | `IP_SALT` | um texto qualquer, só seu |
 
-Opcionais: `TIHLO_MODEL` (por omissão `claude-opus-5-5`), `ANON_DAILY_CALLS` (9 = 3 análises sem conta por dia), `USER_DAILY_CALLS` (150).
+Opcionais: `ANTHROPIC_API_KEY` (Claude, pago), `AI_PROVIDERS` (ordem, por omissão `gemini,groq,claude`), `GEMINI_MODEL` / `GROQ_MODEL` (vazio = o servidor escolhe sozinho o modelo grátis atual), `AI_ROUNDS` (1 nos modelos grátis, 3 no Claude), `ANON_DAILY_CALLS` (9 por dia sem conta), `USER_DAILY_CALLS` (150).
+
+**Depois de mudar uma variável no Vercel, faça Deployments → ⋯ → Redeploy**: as variáveis só entram numa publicação nova.
 
 3. Prima **Deploy**. O endereço fica algo como `tihlo.vercel.app`. Volte ao passo 1.3 e ponha este endereço no Supabase.
 
@@ -56,6 +69,8 @@ npm run dev
 Abre em http://localhost:3000.
 
 ## Notas
-- **Modelo**: usa o Claude Opus 5.5. Se a Anthropic recusar um pedido por segurança, o servidor tenta logo outro modelo (recurso automático do lado da Anthropic), para a pessoa não ficar sem resposta. Para gastar menos pode pôr `TIHLO_MODEL=claude-haiku-5-5`, com análises menos finas.
+- **Modelo**: com o Gemini ou o Groq não há custos nem se gastam os seus créditos da Claude. Cada análise faz 1 pedido. Se quiser mais qualidade, ponha `ANTHROPIC_API_KEY` (pago): o Claude Opus 5.5 faz 3 rodadas por análise e, se recusar um pedido, a Anthropic responde com outro modelo.
+- **"A IA ainda não está configurada no servidor"**: falta a chave no Vercel, a chave está errada, ou não fez Redeploy depois de a pôr. Os detalhes aparecem em Vercel → o projeto → **Logs**, nas linhas `[IA]`.
+- **Supabase**: em Authentication → Sign In / Providers → Email, deixe *Confirm email* ligado, para evitar contas falsas.
 - **Dentro do Claude** a mesma `index.html` continua a funcionar como artifact: usa a IA do Claude e esconde o login.
 - **Segredos**: o `.env` está no `.gitignore`. Só `.env.example`, sem valores, vai para o GitHub.

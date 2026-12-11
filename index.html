@@ -501,12 +501,12 @@ function prog(v,d){const f=$('pgf');if(!f)return;f.style.transition=`width ${d??
 function hint(msg){$('hint').textContent=msg||(R0?.src=='ai'?`Análise da IA concluída · ${R0.n} rodadas`:SM?'Pré-visualização · prima Enter para analisar com IA':(window.claude?'Pré-visualização por regras · a IA funciona dentro do Claude':'Pré-visualização por regras · IA indisponível'))}
 async function runAI(){
  const t=$('txt').value.trim(),f=foc,ch=[...chips],k=key(t),b=$('go');busy=true;b.disabled=true;b.classList.add('busy');b.setAttribute('aria-label','A analisar');
- const ok=[];let done=0;const tick=()=>{hint(ok.length?`IA: ${ok.length} de 3 rodadas prontas${done<3?' · a refinar…':''}`:'A analisar com IA…');prog(Math.max(done/3*100,2));if(done<3)setTimeout(()=>{if(busy)prog(Math.min(95,done/3*100+28),14)},450)};prog(0,0);tick();
+ const ok=[];let done=0;const NR=CFG?.rounds||3;const tick=()=>{hint(ok.length?(NR==1?'A concluir…':`IA: ${ok.length} de ${NR} rodadas prontas${done<NR?' · a refinar…':''}`):'A analisar com IA…');prog(Math.max(done/NR*100,2));if(done<NR)setTimeout(()=>{if(busy)prog(Math.min(95,done/NR*100+(NR==1?80:28)),NR==1?20:14)},450)};prog(0,0);tick();
  const got=r=>{done++;tick();if(r.err)return r;ok.push(r);AIC[k]={runs:[...ok]};if(key($('txt').value.trim())==k){if(ok.length==1)on.clear();update(true);tick()}return r};
  const call=i=>Promise.resolve().then(()=>ask(prompt(t,f,ch,i),i==0?'quick':'default')).then(norm).then(got,e=>got({err:e}));
  let all;let ag=SM===serverSM;try{ag=ag||localStorage.getItem('av4q.ok')=='1'}catch(e){}
- if(ag)all=await Promise.all([0,1,2].map(call));
- else{const a=await call(0);if(a.err)all=[a];else{try{localStorage.setItem('av4q.ok','1')}catch(e){}all=[a,...await Promise.all([call(1),call(2)])]}}
+ if(ag)all=await Promise.all([...Array(NR).keys()].map(call));
+ else{const a=await call(0);if(a.err)all=[a];else{try{localStorage.setItem('av4q.ok','1')}catch(e){}all=[a,...await Promise.all([...Array(NR).keys()].slice(1).map(call))]}}
  busy=false;b.classList.remove('busy');b.disabled=false;b.setAttribute('aria-label','Analisar com IA');prog(100,.3);setTimeout(()=>prog(0,0),900);
  if(!ok.length){const c=all[0].err?.code;console.warn('IA',all.map(r=>r.err));if(c=='not_granted'){SM=null;try{localStorage.removeItem('av4q.ok')}catch(e){}hint('A IA não foi autorizada nesta página: a mostrar regras locais.')}else hint(ERRM(c)||'A IA não respondeu ('+esc(c||all[0].err?.message||'erro')+'). Tente de novo.');if(c=='anon_limit')openAuth(ERRM(c),'up');update(true);return}
  const ks=Object.keys(AIC);if(ks.length>12)delete AIC[ks[0]];
@@ -580,7 +580,7 @@ function update(keepHint){
  ring('rd',p.x);ring('rp',p.y);ring('rc',r.conf);
  $('sd').textContent=r.dm!=r.dy?`mercado ${r.dm}% · com ${r.assets.join(', ')}`:'sem ativos indicados';
  $('sp').textContent=`foco ${fname(foc)} · rodadas ${r.runs.map(v=>v+'%').join(' · ')}`;
- $('sc').textContent=r.src=='ai'?(r.conf<55?'faltam dados':'pelas 3 rodadas da IA'):r.m?(r.conf<55?'faltam dados':'estimativa por regras'):'texto vago';
+ $('sc').textContent=r.src=='ai'?(r.conf<55?'faltam dados':(r.n>1?'pelas '+r.n+' rodadas da IA':'pela análise da IA')):r.m?(r.conf<55?'faltam dados':'estimativa por regras'):'texto vago';
  $('vq').textContent=QD[q][0];$('mqd').style.left=p.x+'%';$('mqd').style.bottom=p.y+'%';[...$('mq').children].forEach((e,i)=>e.className=e.tagName=='I'&&['j','f','r','c'][i]==q?'on':'');$('lvn').textContent=R0.lv.length?R0.lv.length+(R0.lv.length>1?' alavancas':' alavanca')+' · teste no mapa':'';$('sq').textContent=edge?'Perto da linha: zona de transição':QD[q][1];
  $('kq').style.background=`linear-gradient(135deg,${QD[q][2][0]},${QD[q][2][1]})`;
  const bar=(n,v,g,wt,k)=>`<div class="br" title="${r.porq?.[k]||''}"><span>${n}${wt!=null?` <small style="color:var(--mute)">${wt}%</small>`:''}</span><div class="t"><i style="width:${v*10}%;background:${g}"></i></div><b>${Math.round(v)}<small>/10</small></b></div>`;
