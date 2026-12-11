@@ -3,6 +3,8 @@
   "name": "tihlo",
   "main": "worker.js",
   "compatibility_date": "2025-09-01",
+  // mantém as variáveis postas no painel do Cloudflare quando o GitHub publica
+  "keep_vars": true,
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
