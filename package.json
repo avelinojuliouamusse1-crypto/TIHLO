@@ -1,0 +1,17 @@
+{
+  "name": "tihlo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TIHLO · Business Decision Intelligence: avaliador de ideias de negócio em 4 quadrantes",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@supabase/supabase-js": "^2.119.2"
+  },
+  "scripts": {
+    "dev": "node tools/dev-server.mjs"
+  }
+}

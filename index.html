@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIHLO · Avaliador de negócios</title>
+<meta name="claude:search" content="TIHLO, Business Decision Intelligence: avaliador de ideias de negócio para o mercado moçambicano que usa IA para dar nota de dificuldade e de potencial e move a ideia, ao vivo, num mapa animado de quatro quadrantes. A pessoa escreve a ideia, marca o que já tem, escolhe o foco e vê anéis de nota em percentagem, critérios, fatores de Moçambique, alavancas, uma nota geral de mau a excelente e o básico para começar, e gera um relatório em PDF. Visual de painel claro com cartões em gradiente, parecido com um dashboard de análise.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0b6cf2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIHLO">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4fb,#101226);--card:light-dark(#fff,#1a1d38);--ink:light-dark(#2b2f4a,#e9eaf6);--mute:light-dark(#7d8299,#8f94b5);--line:light-dark(#e6e8f2,#2a2e52);--soft:light-dark(#f4f6fc,#22264a);--blue:#2f6fe4;--bsoft:light-dark(#e7efff,#1e2f63);
+--gd:linear-gradient(135deg,#8e54e9,#d35ac8);--gp:linear-gradient(135deg,#4776e6,#47c6f5);--gc:linear-gradient(135deg,#ff5f6d,#ffa45c);--gb:linear-gradient(135deg,#3b82f6,#2160d8);--sh:0 8px 28px light-dark(rgba(80,72,160,.09),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:600}
+button{font-family:Poppins,sans-serif}
+button:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
+.app{max-width:1240px;margin:0 auto;padding:20px max(16px,3vw) 40px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--gb);display:grid;place-items:center}
+.top h1{font-size:clamp(22px,2.6vw,27px);letter-spacing:.04em;font-weight:700;color:#0b6cf2}.brand span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.lgo{flex:none}
+#mapw{position:relative}.qi{cursor:pointer;outline:none}.qi:focus-visible circle{stroke-width:3}#qtip{position:absolute;z-index:5;width:min(270px,90%);background:var(--card);border-radius:14px;box-shadow:0 10px 30px rgba(20,30,70,.18);padding:12px 14px;font-size:12.5px;line-height:1.45;pointer-events:none}#qtip b{display:block;font-size:14px}#qtip small{display:block;color:var(--mute);font-size:11.5px;margin:2px 0 6px}#qtip p{margin:0 0 4px}
+.repb{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:22px 0 8px}.repb .plg{display:inline-flex;align-items:center;gap:8px;padding:10px 22px}#pdfm{font-size:13px;color:var(--mute)}
+.tr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--card);box-shadow:var(--sh);white-space:nowrap}
+.how{border:0;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--card);color:var(--blue);font-weight:600;font-size:13px;box-shadow:var(--sh);cursor:pointer}
+.card{background:var(--card);border-radius:18px;padding:clamp(16px,2vw,22px);box-shadow:var(--sh)}
+.g1{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:18px}
+.g2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:18px;margin-top:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.g4{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;margin-top:18px}
+@media(max-width:900px){.g1,.g2,.g4{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr)}}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.ch h2{font-size:16px}.ch span{font-size:12.5px;color:var(--mute)}
+.lb{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 8px}
+.box{background:var(--soft);border:1.5px solid transparent;border-radius:20px;padding:10px 10px 10px 14px;transition:border-color .2s,background .2s}
+.box:focus-within{border-color:#7aa7ff;background:var(--card)}
+.box textarea{display:block;width:100%;min-height:130px;border:0;background:none;outline:none;resize:vertical;font:16px/1.55 Poppins,sans-serif;color:var(--ink);padding:4px 2px}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.brow span{font-size:12.5px;color:var(--mute)}
+.go{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--gb);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(47,111,228,.4);transition:transform .15s,opacity .2s}
+.go:hover{transform:scale(1.06)}
+.go[disabled]{opacity:.35;cursor:default;box-shadow:none;transform:none}
+.go .dots{display:none;position:relative;width:26px;height:26px}.go.busy .dots{display:block}.go.busy{opacity:.45!important;cursor:wait}
+.pg{position:relative;flex:1;min-height:40px;border-radius:12px;background:light-dark(#e9effc,#1c2650);overflow:hidden;display:flex;align-items:center;padding:6px 12px}.pg i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,light-dark(#c9dbff,#2a4a9a),light-dark(#8fb4ff,#3b6fe0))}.pg span{position:relative;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.ptop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.plg{min-height:44px;border:0;border-radius:12px;padding:8px 18px;background:var(--gb);color:#fff;font-weight:600;font-size:14px;cursor:pointer}.plg[disabled]{opacity:.5}
+.scn{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px}.scn button{border:0;background:none;min-height:36px;padding:4px 12px;border-radius:9px;font-size:13px;color:var(--ink);cursor:pointer}.scn button.on{background:var(--card);box-shadow:var(--sh);font-weight:600;color:var(--blue)}
+.pin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0}@media(max-width:900px){.pin{grid-template-columns:repeat(2,minmax(0,1fr))}}.pin label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute)}.iw{display:flex;align-items:center;background:var(--soft);border-radius:10px;padding:0 10px}.iw input{flex:1;min-width:0;width:100%;border:0;background:none;font:600 16px Poppins,sans-serif;color:var(--ink);min-height:44px;outline:none}.iw em{font-style:normal;font-size:12px;color:var(--mute)}.iw:focus-within{box-shadow:0 0 0 2px #7aa7ff}
+.pres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 4px}@media(max-width:760px){.pres{grid-template-columns:repeat(2,minmax(0,1fr))}}.pres div{border-radius:14px;padding:12px 14px;color:#fff}.pres div:nth-child(1){background:var(--gd)}.pres div:nth-child(2){background:var(--gp)}.pres div:nth-child(3){background:var(--gc)}.pres div:nth-child(4){background:linear-gradient(135deg,#11b89a,#5fd3a8)}.pres small{display:block;font-size:12.5px;opacity:.92}.pres b{font-size:clamp(16px,2vw,20px)}
+.pch{width:100%;display:block}.pln{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.3s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:760px){.vgrid{grid-template-columns:minmax(0,1fr)}}.vgrid div{background:var(--bsoft);border-radius:12px;padding:10px 12px;font-size:13.5px}.vgrid small{display:block;color:var(--blue);font-weight:600;font-size:12px}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.fases{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.fases{grid-template-columns:minmax(0,1fr)}}.fases div{background:var(--soft);border-radius:12px;padding:12px}.fases b{font-size:14px}
+#plc h3{font-size:14px;margin:18px 0 8px}.pgp{margin:10px 0}
+.vd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;margin-bottom:14px;color:#fff;background:#9aa0bd;transition:background .5s}.vd b{font-size:18px;letter-spacing:.03em}.vd span{font-size:13.5px;flex:1 1 200px}
+.ti{background:linear-gradient(90deg,#ff5f6d,#ffa45c 35%,#4fa8ff 65%,#11b89a)!important}
+#loc{width:100%;min-height:44px;font:15px Poppins,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:6px 10px}
+.dots i{position:absolute;inset:0;animation:orb 1.6s cubic-bezier(.5,.15,.5,.85) infinite}.dots i::before{content:"";position:absolute;left:50%;top:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#fff}.dots i:nth-child(2){animation-delay:.14s}.dots i:nth-child(3){animation-delay:.28s}
+@keyframes orb{0%{transform:rotate(0);opacity:0}12%{opacity:1}75%{transform:rotate(360deg);opacity:1}100%{transform:rotate(450deg);opacity:0}}
+.k[data-k]{cursor:pointer;transition:background .5s,transform .2s}.k[data-k]:hover{transform:translateY(-4px)}.k[data-k]:focus-visible{outline:3px solid #7aa7ff;outline-offset:3px}
+.k span[id],.k .more{display:none}
+.mq{flex:none;position:relative;width:64px;height:64px;display:grid;grid-template-columns:1fr 1fr;gap:3px}.mq i{border-radius:6px;background:rgba(255,255,255,.22);transition:background .4s}.mq i.on{background:rgba(255,255,255,.6)}.mq b{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35);transform:translate(-50%,50%);left:50%;bottom:50%;transition:left .9s cubic-bezier(.2,.8,.2,1),bottom .9s cubic-bezier(.2,.8,.2,1)}
+.col .tg{width:100%;border:0;background:none;padding:0;color:inherit;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;min-height:36px}.col .tg h2{font-size:16px;flex:1}.tg .sm{font-size:12.5px;color:var(--mute)}.tg .cv{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:transform .3s,background .2s}.tg:hover .cv{background:var(--bsoft);color:var(--blue)}.col.open .tg .cv{transform:rotate(180deg)}
+.bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}.col.open .bd{grid-template-rows:1fr}.bd>.in{overflow:hidden}.col.open .bd>.in{padding-top:14px}
+.g2,.g3,.g4{align-items:start}
+.more{display:block;font-style:normal;font-size:12px;opacity:.85;margin-top:6px}
+.kh{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:8px 0 6px}.kh>div{flex:1 1 260px}.kh small{color:var(--mute);font-size:13px}.kh h2{font-size:24px;margin:2px 0 8px}
+.anr{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}.kbr .t i{transition:width 1s cubic-bezier(.2,.8,.2,1)}.kbr{grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.2em}.kbr b{white-space:nowrap}.kbr small{color:var(--mute);font-size:12px}
+#kd .sc4 .mk{transition:left 1s cubic-bezier(.2,.8,.2,1)}
+.q2{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;height:230px;border-radius:14px;overflow:hidden}.q2 div{padding:10px 12px;font-size:13px;font-weight:600;color:#fff;opacity:.35}.q2 div.on{opacity:1}
+.qdot{position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #2b2f4a;transform:translate(-50%,50%);left:50%;bottom:50%;transition:left 1.1s cubic-bezier(.2,.8,.2,1),bottom 1.1s cubic-bezier(.2,.8,.2,1);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.ax{position:absolute;font-style:normal;font-size:11.5px;color:#fff;font-weight:600}.ay{left:8px;top:50%;transform:translateY(-50%)}.axx{right:10px;bottom:8px}
+.rd3{position:relative;height:56px;margin:8px 8px 4px}.rd3 .ln{position:absolute;left:0;right:0;top:20px;height:6px;border-radius:3px;background:linear-gradient(90deg,#ff5f6d,#ffa45c,#4fa8ff,#11b89a)}.rdot{position:absolute;top:12px;width:22px;height:22px;border-radius:50%;background:var(--card);border:4px solid var(--ink);transform:translateX(-50%);transition:left 1s cubic-bezier(.2,.8,.2,1)}.rdot b{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flt{margin-top:12px}.flt summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--soft);font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}.flt summary::-webkit-details-marker{display:none}.flt[open] summary{background:var(--bsoft);color:var(--blue)}.flt summary span:not(:empty){background:var(--blue);color:#fff;border-radius:999px;padding:0 8px;font-size:12px}
+.as{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.as button{min-height:38px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.as button.on{background:var(--bsoft);border-color:var(--blue);color:var(--blue);font-weight:600}
+.foc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.foc button{min-height:54px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font-size:13.5px;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 12px;text-align:left;transition:background .25s,color .25s}
+.foc button b{font-weight:700;font-size:15px;color:var(--mute)}
+.foc button.on{background:var(--gb);color:#fff}.foc button.on b{color:#fff}
+.cap{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.hint{font-size:12.5px;color:var(--mute);margin:12px 0 0;padding:8px 12px;background:var(--soft);border-radius:10px}
+#map{width:100%;display:block}
+#map text{font-family:Poppins,sans-serif}
+.qr{transition:opacity .5s}
+.halo{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:.55}to{transform:scale(1.9);opacity:0}}
+.src{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}.src.ai{background:var(--gb);color:#fff}
+.lay{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"idea" "map" "kpi"}
+.a-idea{grid-area:idea}.a-map{grid-area:map}.a-kpi{grid-area:kpi}
+@media(min-width:960px){.lay{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"idea map" "kpi map";align-items:start}.a-map{align-self:stretch;display:flex;flex-direction:column}.a-map #mapw{flex:1;display:flex;align-items:center}}
+.lay .kp{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lay .k{min-height:104px;padding:16px}
+.dec{margin-top:18px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.dec .lg2{margin-top:0}.dec .d2,.dec .d3{padding-top:4px}
+@media(min-width:960px){.dec{grid-template-columns:minmax(0,5fr) minmax(0,3.5fr) minmax(0,3.5fr)}.dec .d2,.dec .d3{border-left:1px solid var(--line);padding-left:22px}}
+.cols{display:grid;gap:18px;margin-top:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.stk{display:flex;flex-direction:column;gap:18px}
+.full{margin-top:18px}
+.lng{display:flex;background:var(--card);border-radius:999px;box-shadow:var(--sh);padding:3px}.lng button{border:0;background:none;min-width:40px;min-height:34px;border-radius:999px;font-weight:600;font-size:13px;color:var(--mute);cursor:pointer}.lng button.on{background:var(--gb);color:#fff}
+.acct.me{padding:0;width:40px;display:grid;place-items:center}.av{width:32px;height:32px;border-radius:50%;background:var(--gb);color:#fff;display:grid;place-items:center;font-weight:700}
+.sync{font-size:12.5px;color:var(--mute)}
+@media(max-width:600px){.tr{width:100%;justify-content:flex-end;flex-wrap:wrap}.sync{width:100%;text-align:right}}
+dialog.sm{max-width:min(420px,calc(100vw - 24px))}
+dialog.side{margin:0 0 0 auto;height:100dvh;max-height:100dvh;max-width:min(440px,100vw);border-radius:20px 0 0 20px}dialog.side .dl{max-height:100dvh}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;margin:12px 0}.tabs button{flex:1;border:0;background:none;min-height:40px;border-radius:9px;font-weight:600;color:var(--mute);cursor:pointer}.tabs button.on{background:var(--card);color:var(--blue);box-shadow:var(--sh)}
+.fl{display:flex;flex-direction:column;gap:4px;margin:10px 0;font-size:13px;color:var(--mute)}.fl input{min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font:16px Poppins,sans-serif;color:var(--ink);background:var(--card)}.fl input:focus{outline:none;border-color:#7aa7ff}
+.plg.wide{width:100%;margin-top:8px}.lnk{border:0;background:none;color:var(--blue);font-size:13.5px;text-decoration:underline;cursor:pointer;min-height:40px;margin-top:4px}.aus{font-size:13.5px;margin:10px 0 0;color:var(--ink)}
+.hl{list-style:none;padding:0;margin:0}.hl li{display:flex;gap:6px;align-items:stretch;border-top:1px solid var(--line);padding:6px 0}.hl .ho{flex:1;text-align:left;border:0;background:none;color:var(--ink);cursor:pointer;padding:8px 6px;border-radius:10px;min-height:44px}.hl .ho:hover{background:var(--soft)}.hl .ho b{display:block;font-weight:600;font-size:14px}.hl .ho span{font-size:12.5px;color:var(--mute)}.hl .hd{border:0;background:none;color:var(--mute);font-size:22px;width:44px;cursor:pointer;border-radius:10px}.hl .hd:hover{background:var(--soft);color:#ff5f6d}
+.hcf{display:flex;flex-direction:column;gap:6px;font-size:12.5px;justify-content:center}.hcf button{border:0;border-radius:8px;min-height:36px;padding:4px 10px;cursor:pointer;font-weight:600}.hy{background:#ff5f6d;color:#fff}.hn{background:var(--soft);color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+@media(max-width:900px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{border-radius:18px;padding:18px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:118px;box-shadow:var(--sh);transition:background .5s}
+.k small{display:block;font-size:13px;opacity:.92}
+.k strong{display:block;font-size:clamp(28px,3.4vw,36px);font-weight:700;line-height:1.1}
+.k strong i{font-style:normal;font-size:.55em;font-weight:600;margin-left:2px}
+.k span{font-size:12.5px;opacity:.92}
+.k svg{flex:none}
+.k .rg{transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+#kq strong{font-size:clamp(19px,2.2vw,23px);line-height:1.2;margin:4px 0}
+.br{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:13.5px;margin:6px 0}
+.br .t{height:8px;border-radius:6px;background:var(--soft);overflow:hidden}
+.br .t i{display:block;height:100%;border-radius:6px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.br b{text-align:right;font-weight:600}.br b small{color:var(--mute);font-weight:500}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.two h3{font-size:13px;color:var(--mute);font-weight:600;margin:2px 0 6px}
+@media(max-width:620px){.two{grid-template-columns:minmax(0,1fr)}}
+.mzh{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px}
+.mzh .c{color:#ff5f6d}.mzh .f{color:#11b89a}
+.mzr{padding:9px 0;border-top:1px solid var(--line)}
+.mzr .hd{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+.mzr .v{font-size:13px;font-weight:700;padding:0 9px;border-radius:999px;color:#fff;min-width:2.6em;text-align:center}
+.mzr .t{position:relative;height:12px;margin:6px 0 3px;background:var(--soft);border-radius:6px}
+.mzr .t::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid var(--mute);opacity:.5}
+.mzr .t i{position:absolute;top:0;height:100%;border-radius:6px;transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.mzr p{margin:0;font-size:12.5px;color:var(--mute)}
+.sal{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13.5px}
+.sal b{font-size:18px}
+.lv{list-style:none;padding:0;margin:0}
+.lv button{width:100%;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:0;background:var(--soft);color:var(--ink);font-size:14px;line-height:1.4;padding:12px;border-radius:12px;margin-bottom:8px;cursor:pointer;min-height:48px}
+.lv .bx{width:20px;height:20px;border-radius:6px;border:2px solid var(--mute);display:grid;place-items:center;margin-top:1px}
+.lv .on .bx{background:var(--gb);border-color:transparent}
+.lv .on .bx::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.lv em{display:block;font-style:normal;font-weight:600;font-size:12.5px;margin-top:3px}
+.lv em .d{color:#8e54e9}.lv em .p{color:#2f6fe4}
+.why{list-style:none;padding:0;margin:0}
+.why li{padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.why li:first-child{border-top:0}
+.why b{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
+.why b span{font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;color:#fff}
+.rs{margin:0 0 10px;font-weight:500;font-size:14.5px}
+.iat{display:flex;gap:10px;align-items:flex-start;background:var(--bsoft);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+.iat b{display:block;color:var(--blue);font-size:13.5px}
+ul.pl{padding-left:18px;margin:0}ul.pl li{margin:6px 0;font-size:14px}
+.sub{font-size:13px;color:var(--mute);margin:16px 0 6px;font-weight:600}
+.ide button{display:block;width:100%;text-align:left;border:0;background:var(--soft);color:var(--ink);font-size:13.5px;line-height:1.4;padding:10px 12px;border-radius:12px;margin-top:8px;cursor:pointer;min-height:44px}.ide button b{display:block;font-weight:600}
+.empty{color:var(--mute);font-size:14px}
+.res{transition:opacity .4s}.res.off{opacity:.3;pointer-events:none}
+.sc4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0 6px;position:relative}
+.sc4 div{height:14px}.sc4 div:first-child{border-radius:8px 0 0 8px}.sc4 div:last-child{border-radius:0 8px 8px 0}
+.sc4l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:12.5px;color:var(--mute);text-align:center}
+.sc4l span.on{color:var(--ink);font-weight:700}
+.mk{position:absolute;top:-8px;width:4px;height:30px;border-radius:3px;background:var(--ink);transform:translateX(-50%);transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.big{display:flex;align-items:baseline;gap:10px}
+.big strong{font-size:clamp(40px,5vw,56px);font-weight:700;line-height:1}
+.big span{font-size:18px;font-weight:600}
+.lg2{margin-top:22px}
+.lg2 .t{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,#f953c6,#ff9a5a 35%,#9aa0bd 50%,#4fa8ff 65%,#6a5af9)}
+.lg2 .ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:4px}
+.lg2 p{font-size:13.5px;margin:8px 0 0}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:620px){.kit{grid-template-columns:minmax(0,1fr)}}
+.kit h3{font-size:13px;color:var(--mute);font-weight:600;margin:0 0 6px}
+.kc{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bsoft);border-radius:14px;padding:12px 14px}
+.kc b{font-size:20px;color:var(--blue)}
+ol.st{margin:0;padding-left:20px}ol.st li{margin:6px 0;font-size:14px}
+.foot{font-size:12.5px;color:var(--mute);margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot button{border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(720px,calc(100vw - 24px));width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(16,18,38,.5)}
+.dl{padding:clamp(18px,3vw,28px);max-height:80vh;overflow:auto}
+.dl h2{font-size:22px;margin-bottom:6px}.dl h3{font-size:15px;margin:18px 0 6px}
+.dl p,.dl li{font-size:14px}
+.dq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dq div{border-radius:12px;padding:10px 12px;color:#fff;font-size:13px}.dq b{display:block;font-size:14px}
+.wt{overflow-x:auto}.wt table{border-collapse:collapse;width:100%;min-width:480px;font-size:13px}
+.wt th,.wt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.wt th:first-child,.wt td:first-child{text-align:left}
+.x{position:sticky;top:0;float:right;border:0;background:var(--soft);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pln{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><svg class="lgo" width="42" height="42" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lgc"><circle cx="50" cy="50" r="46"/></clipPath></defs><circle cx="50" cy="50" r="46" fill="#b5d4fb"/><g clip-path="url(#lgc)"><ellipse cx="54" cy="96" rx="30" ry="22" fill="#0b6cf2"/></g><line x1="38" y1="60" x2="14" y2="84" stroke="var(--bg)" stroke-width="10" stroke-linecap="round"/><circle cx="52" cy="44" r="21" fill="var(--bg)"/><circle cx="52" cy="44" r="14" fill="#0b6cf2"/></svg><div class="brand"><h1>TIHLO</h1><span>Business Decision Intelligence</span></div><div class="tr"><span id="sync" class="sync" hidden></span><div class="lng" id="lng" role="group" aria-label="Língua"><button type="button" data-l="pt" class="on" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div><button class="how" id="hw" type="button">Como funciona</button><button class="how" id="hbtn" type="button" hidden>Histórico</button><button class="how acct" id="acct" type="button" hidden>Entrar</button></div></div>
+<main class="lay">
+<section class="card a-idea">
+<div class="ch"><h2>A sua ideia</h2></div>
+<div class="box"><textarea id="txt" aria-label="Descreva a sua ideia" placeholder="Escreva a ideia, ou o que sabe fazer. Ex.: quero vender painéis solares em Nampula…"></textarea>
+<div class="brow"><div class="pg" id="pg"><i id="pgf"></i><span id="hint"></span></div><span id="cnt" hidden></span><button class="go" id="go" type="button" aria-label="Analisar com IA" title="Analisar com IA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div>
+<details class="flt" id="flt"><summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Foco, ativos e local <span id="asn"></span></summary><p class="lb">Foco do negócio</p><div class="foc" id="foc"></div><p class="cap">A % em cada foco é o potencial da ideia medido por esse objetivo (0% = nenhum, 100% = máximo).</p><p class="lb">O que já tem</p><div class="as" id="as"></div><label class="lb" for="loc" style="display:block">Onde vai vender</label><select id="loc"></select></details>
+</section>
+<section class="card a-map">
+<div class="ch"><h2>Dificuldade × potencial</h2><span id="qn"></span></div>
+<div id="mapw"><svg id="map" role="img" aria-label="Mapa de quatro quadrantes com a posição da ideia"></svg><div id="qtip" role="tooltip" hidden></div></div>
+</section>
+<div class="kp a-kpi">
+<div class="k" data-k="d" role="button" tabindex="0" title="Clique para ver os detalhes" aria-label="Explicar a dificuldade" style="background:var(--gd)"><div><small>Dificuldade para si</small><strong id="vd">–</strong><span id="sd">&nbsp;</span></div><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="7"/><circle id="rd" class="rg" cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 32 32)"/></svg></div>
+<div class="k" data-k="p" role="button" tabindex="0" title="Clique para ver os detalhes" aria-label="Explicar o potencial" style="background:var(--gp)"><div><small>Potencial financeiro</small><strong id="vp">–</strong><span id="sp">&nbsp;</span></div><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="7"/><circle id="rp" class="rg" cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 32 32)"/></svg></div>
+<div class="k" data-k="c" role="button" tabindex="0" title="Clique para ver os detalhes" aria-label="Explicar a confiança" style="background:var(--gc)"><div><small>Confiança da análise</small><strong id="vc">–</strong><span id="sc">&nbsp;</span></div><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="7"/><circle id="rc" class="rg" cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 32 32)"/></svg></div>
+<div class="k" id="kq" data-k="q" role="button" tabindex="0" title="Clique para ver os detalhes" aria-label="Explicar o quadrante" style="background:linear-gradient(135deg,#9aa0bd,#c3c7db)"><div><small>Quadrante</small><strong id="vq">À espera da ideia</strong><span id="sq">&nbsp;</span></div><div class="mq" id="mq"><i></i><i></i><i></i><i></i><b id="mqd"></b></div></div>
+</div>
+</main>
+<div class="res off" id="res">
+<section class="card dec"><div class="d1"><div class="ch"><h2>Nota geral</h2><span>potencial, facilidade e longevidade</span></div>
+<div class="vd" id="vdc"></div><div class="big"><strong id="ng">–</strong><span id="ngl"></span></div>
+<div class="sc4"><div style="background:#ff5f6d"></div><div style="background:#ffa45c"></div><div style="background:#4fa8ff"></div><div style="background:#11b89a"></div><span class="mk" id="mk" style="left:0"></span></div>
+<div class="sc4l" id="scl"><span>Mau<br>0–39%</span><span>Razoável<br>40–59%</span><span>Bom<br>60–79%</span><span>Excelente<br>80–100%</span></div>
+</div><div class="d2"><div class="lg2"><div class="ch" style="margin:0 0 8px"><h2 style="font-size:14px">Longevidade</h2><span id="lgv"></span></div><div class="t"><span class="mk" id="lmk" style="left:50%"></span></div><div class="ends"><span>Janela no tempo</span><span>Fosso duradouro</span></div><p id="lgt"></p></div></div><div class="d3"><div class="lg2"><div class="ch" style="margin:0 0 8px"><h2 style="font-size:14px">Independência do dono</h2><span id="inv"></span></div><div class="t ti"><span class="mk" id="imk" style="left:50%"></span></div><div class="ends"><span>Depende de si</span><span>Funciona sem si</span></div><p id="int"></p></div>
+</div></section>
+<div class="cols"><div class="stk"><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Diagnóstico</h2><span class="sm">6 pontos-chave</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><p class="rs" id="rs" style="margin:10px 0 0"></p><div class="bd"><div class="in"><div id="iat"></div><ul class="why" id="why"></ul></div></div></section><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Critérios</h2><span class="sm">12 notas de 0 a 10</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><p class="cap" style="margin:0 0 10px">Nota de 0 a 10 em cada critério · % = peso no foco escolhido</p><div class="two"><div><h3>Dificuldade</h3><div id="bd"></div></div><div><h3>Potencial</h3><div id="bp"></div></div></div></div></div></section><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Alavancas</h2><span class="sm" id="lvn"></span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><ul class="lv" id="lv"></ul></div></div></section></div><div class="stk"><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Riscos críticos</h2><span class="sm" id="fln">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><ul class="why" id="fl"></ul><p class="sub">Para subir a confiança</p><ul class="pl" id="qs"></ul><div id="ide"></div></div></div></section><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Mercado Nacional</h2><span class="sm">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="sal" id="sal"></div><div class="bd"><div class="in"><div class="mzh"><span class="c">← Pesa contra</span><span class="f">A favor →</span></div><div id="mz"></div></div></div></section><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>O básico para começar</h2><span class="sm">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="kc" id="kcap" style="margin-top:12px"></div><div class="bd"><div class="in"><div class="kit" id="kit"></div></div></div></section></div></div>
+<div class="full"><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Plano e números</h2><span class="sm" id="pls">sob pedido</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in" id="plc"></div></div></section></div>
+<div class="repb"><button class="plg" id="pdf" type="button" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg>Gerar relatório PDF</button><span id="pdfm" aria-live="polite">Relatório estruturado com tudo o que vê acima.</span></div>
+</div>
+</div>
+
+<dialog id="auth" class="sm"><div class="dl"><button class="x" type="button" id="aux" aria-label="Fechar">×</button>
+<h2>TIHLO</h2><p id="aum" class="cap"></p>
+<div class="tabs" id="autabs"><button type="button" id="aut-in" class="on">Entrar</button><button type="button" id="aut-up">Criar conta</button></div>
+<form id="auf"><label class="fl"><span>E-mail</span><input id="auem-i" type="email" autocomplete="email" required></label><label class="fl"><span>Palavra-passe</span><input id="aupw" type="password" autocomplete="current-password" minlength="6" required></label><button class="plg wide" id="aub" type="submit">Entrar</button><button class="lnk" id="aufg" type="button">Esqueci a palavra-passe</button></form>
+<form id="aun" hidden><label class="fl"><span>Nova palavra-passe</span><input id="aunp" type="password" autocomplete="new-password" minlength="6" required></label><button class="plg wide" type="submit">Guardar</button></form>
+<div id="aume" hidden><p class="cap">Sessão iniciada como</p><p><b id="auem"></b></p><button class="plg wide" id="auo" type="button">Sair</button></div>
+<p id="aus" class="aus" aria-live="polite"></p></div></dialog>
+<dialog id="hist" class="side"><div class="dl"><button class="x" type="button" id="hx" aria-label="Fechar">×</button><h2>Análises guardadas</h2><button class="plg" id="nova" type="button" style="margin:10px 0 14px">Nova análise</button><ul class="hl" id="hl"></ul></div></dialog>
+<dialog id="kd"><div class="dl"><button class="x" type="button" id="kx" aria-label="Fechar">×</button><div id="kdc"></div></div></dialog>
+<dialog id="dlg"><div class="dl"><button class="x" type="button" id="dx" aria-label="Fechar">×</button>
+<h2>Como funciona</h2>
+<p>Inspirado no método de avaliação de veículos de negócio de Alex Hormozi, adaptado à realidade de Moçambique. Cada ideia é medida em dois eixos e cai num de quatro quadrantes.</p>
+<h3>Os dois eixos</h3>
+<ul><li><b>Dificuldade (0% fácil, 100% difícil):</b> capital, licenças, conhecimento técnico, equipa, importação e infraestrutura. O que você já tem desconta pontos.</li>
+<li><b>Potencial financeiro (0% baixo, 100% alto):</b> poder de compra, margem, escala, recorrência, canal de venda e defesa contra cópia, pesados pelo foco escolhido.</li></ul>
+<h3>Os quatro quadrantes</h3><div class="dq" id="dq"></div>
+<h3>O que cada foco valoriza</h3><p>A % mostra quanto cada critério pesa no potencial de cada foco.</p><div class="wt"><table><thead><tr><th>Critério</th><th>Fluxo de caixa</th><th>Renda alta</th><th>Valor de empresa</th><th>Milhões</th></tr></thead><tbody id="wt"></tbody></table></div>
+<h3>Como a IA dá as notas</h3>
+<p>A IA dá nota de 0 a 10 a cada critério, com uma régua fixa e exemplos moçambicanos. A conta final é feita pela página, por isso a mesma nota dá sempre o mesmo resultado. Envie com Enter ou com a seta azul (Shift+Enter muda de linha). A IA avalia 3 vezes e vale a mediana; se as 3 discordam, a confiança desce.</p>
+<h3>Nota geral</h3><p>55% potencial, 25% facilidade para si e 20% longevidade (barreiras e defesa contra cópia). Mau abaixo de 40%, razoável até 59%, bom até 79%, excelente a partir de 80%.</p>
+<h3>Veredicto e independência</h3><p>O veredicto resume a decisão: executar, validar, reestruturar, adiar ou descartar. A independência do dono mede quanto o negócio funciona sem si (0% depende totalmente de si, 100% funciona sozinho).</p>
+</div></dialog>
+
+<script src="i18n-en.js"></script>
+<script>
+{
+const D=[['cap','Capital inicial',.2],['bur','Licenças e burocracia',.15],['tec','Conhecimento técnico',.2],['ope','Operação e equipa',.2],['imp','Importação e câmbio',.15],['inf','Energia, estradas, internet',.1]];
+const P=[['mer','Poder de compra e mercado'],['mar','Margem'],['esc','Escala sem custo igual'],['rec','Recorrência'],['dis','Canal de venda'],['fos','Defesa contra cópia']];
+const KEYS=[...D,...P].map(x=>x[0]);
+const FOC=[['fc','Fluxo de caixa'],['ra','Renda alta'],['ve','Valor de empresa'],['mi','Milhões']];
+const W={fc:{mer:.1,mar:.3,esc:.05,rec:.25,dis:.2,fos:.1},ra:{mer:.1,mar:.25,esc:.2,rec:.15,dis:.2,fos:.1},ve:{mer:.15,mar:.1,esc:.15,rec:.25,dis:.1,fos:.25},mi:{mer:.35,mar:.05,esc:.3,rec:.05,dis:.1,fos:.15}};
+const AS=[['pub','Público nas redes',-10,{dis:2}],['cli','Clientes que já pagam',-9,{dis:2}],['eqp','Equipa ou agência',-7,{ope:-1}],['exp','Experiência ou licença',-9,{}],['cpt','Capital próprio ou xitique',-7,{}],['esp','Espaço, loja ou viatura',-6,{}]];
+const AR=[[/audi[eê]ncia|seguidores|inscritos|grupo de whatsapp|canal no youtube/,'pub'],[/clientes fixos|carteira|j[aá] tenho clientes|j[aá] vendo|clientes antigos/,'cli'],[/equipa|funcion[aá]rios|ag[eê]ncia pr[oó]pria|tenho uma ag[eê]ncia/,'eqp'],[/experi[eê]ncia|anos de|h[aá] \d+ anos|sou (m[ée]dic|enferm|designer|programador|editor|engenheir|professor|cozinheir|mec[aâ]nic)|formad[oa]|licen[cç]a/,'exp'],[/s[oó]cio|investidor|financiamento|capital|poupan[cç]a|xitique/,'cpt'],[/terreno|espa[cç]o pr[oó]prio|tenho uma loja|machamba pr[oó]pria|viatura|carro pr[oó]prio/,'esp']];
+const R=[
+[/cl[ií]nica|est[ée]tic|sa[uú]de|farm[aá]cia|laborat|m[ée]dic|dent/,{cap:4,bur:5,tec:4,ope:3,imp:2,mer:2,mar:2,esc:-2,fos:3}],
+[/mensal|plano|assinatura|recorr|contrato|aven[cç]a/,{rec:5,fos:1}],
+[/import|joanesburgo|[aá]frica do sul|china|dubai|calamidade|revenda|loja|roupa|bolsa|telem[oó]ve|celular|sapato/,{cap:3,imp:6,mar:-2,fos:-3,rec:-2,dis:1}],
+[/youtube|tiktok|instagram|canal|conte[uú]do|faceless|podcast|influenc/,{cap:-4,bur:-4,imp:-4,ope:-2,inf:2,esc:4,dis:2,fos:-2,rec:-2,mer:-2}],
+[/internacional|ingl[eê]s|global|exterior|d[oó]lar|usd|remoto|estrangeir/,{mer:5,mar:3,dis:-1}],
+[/produtora|ag[eê]ncia|freela|consultoria|servi[cç]o|edi[cç][aã]o|design|fotograf/,{cap:-3,imp:-4,ope:3,esc:-4,mar:1,fos:-1}],
+[/software|aplicativo|\bapp\b|plataforma|\bia\b|automa|sistema|site/,{tec:4,imp:-3,inf:2,esc:5,mar:3,rec:2,fos:1,mer:-1}],
+[/m-?pesa|e-?mola|mkesh|pagamento m[oó]vel|fintech|carteira m[oó]vel/,{dis:3,esc:3,bur:3,rec:1,mer:2}],
+[/agro|machamba|agricult|caju|milho|frango|avic|pesca|peixe|camar[aã]o|horta|gado/,{cap:2,ope:4,inf:3,tec:1,mer:3,esc:-1,mar:-1,fos:-1,dis:1}],
+[/export/,{mer:4,bur:2,mar:2,imp:1}],
+[/turismo|lodge|hotel|alojamento|pens[aã]o|vilanculos|tofo|praia|guest/,{cap:5,bur:3,ope:3,inf:2,mer:2,mar:2,rec:-2,fos:2}],
+[/restaurante|takeaway|padaria|lanchonete|catering|comida|delivery|entrega/,{cap:1,ope:4,bur:2,imp:1,esc:-3,mar:-2,fos:-3,rec:1}],
+[/chapa|transporte|txopela|frete|cami[aã]o|log[ií]stica|taxi|t[aá]xi/,{cap:4,ope:4,bur:2,inf:3,esc:-2,mar:-2,fos:-2}],
+[/constru|obra|blocos|cimento|reforma|canaliz|eletricista/,{cap:3,ope:4,bur:2,imp:2,mer:2,esc:-2}],
+[/solar|painel|pain[eé]is|gerador|energia/,{cap:3,tec:3,imp:4,mer:4,rec:1,esc:2,fos:1}],
+[/escola|explica[cç]|curso|forma[cç]|mentoria|educa|aulas/,{cap:-2,bur:1,imp:-4,esc:2,mar:3,rec:3,mer:1}],
+[/g[aá]s|lng|petr[oó]leo|minera|cabo delgado|conte[uú]do local|afungi|carv[aã]o/,{cap:6,bur:5,tec:4,inf:2,mer:5,fos:5,esc:1}],
+[/sal[aã]o|barbearia|unhas|tran[cç]as|beleza|cabelo/,{cap:-2,bur:-1,imp:-2,ope:1,esc:-4,rec:1,fos:-3,mer:-1}],
+[/bairro|esquina|banca|barraca|vendedor|mercado informal/,{mer:-2,fos:-1,cap:-3,bur:-2,imp:-1}],
+[/realidade (virtual|aumentada)|\bvr\b|jogo|games?/,{tec:5,cap:2,inf:3,imp:2,mer:-3,esc:4,fos:2,dis:-2}],
+[/ind[uú]stria|f[aá]brica|processament|transforma/,{cap:6,bur:3,tec:3,inf:4,ope:2,mer:3,fos:4,esc:1}],
+[/maputo|matola/,{mer:2}],[/rural|distrito|interior|aldeia|vila/,{mer:-3,inf:3,dis:-2}]];
+const LEV={imp:'Comprar a fornecedor local, ou importar em lotes pequenos já pré-vendidos',bur:'Começar em nome individual com ISPC e formalizar por etapas',cap:'Testar 30 dias com versão mínima; xitique ou sócio em vez de crédito caro',tec:'Trazer um sócio técnico ou usar solução pronta',ope:'Escrever o processo e passar o repetitivo para WhatsApp Business',inf:'Plano B de energia (solar) e entregas por parceiros',rec:'Mensalidade cobrada por M-Pesa ou e-Mola',esc:'Produtizar: pacote fechado, preço fixo',dis:'Canal próprio no WhatsApp e Facebook, ou parceria com quem já tem o público',fos:'Marca, contrato ou qualidade que o informal não copia',mar:'Vender a empresas, ONGs ou clientes que pagam em dólar',mer:'Começar por Maputo e Matola, ou por clientes no exterior'};
+const QD={j:['Janela no tempo','Retorno alto e entrada fácil. Aproveite antes que os concorrentes cheguem.',['#f953c6','#ff9a5a']],f:['Fosso competitivo','Difícil de entrar, pouca concorrência, dura mais.',['#6a5af9','#4fa8ff']],r:['Negócio de entrada','Fácil de começar, muita concorrência, escala curta.',['#11b89a','#6fdcb0']],c:['Commodity braçal','Cresce com mais gente e logística; disputa pelo preço.',['#ff5f6d','#ffb15a']]};
+const IAC={1:'Ligado à IA',2:'Facilitado pela IA',3:'Mais necessário com a IA',4:'Resistente à IA'};
+const TOP=[['Barreira de entrada',s=>(s.cap+s.bur+s.tec)/3,{a:'Entrar custa caro ({x}). Afasta curiosos e protege quem está dentro.',m:'Barreira moderada ({x}); dá para começar pequeno.',b:'Dá para começar amanhã. Os concorrentes também.'},['cap','bur','tec'],1],
+['Concorrência',s=>s.comp,{a:'Muita gente vende parecido, também no informal: o cliente decide pelo preço.',m:'Há concorrentes, mas nicho e confiança ainda diferenciam.',b:'Poucos conseguem competir de frente.'},0,1],
+['Escala',s=>s.esc,{a:'A receita cresce mais rápido que o custo e a equipa.',m:'Escala em parte: cada cliente ainda pede trabalho manual.',b:'Cada metical a mais pede mais horas ou mais gente.'},0,0],
+['Risco e capital',s=>(s.cap+s.imp)/2,{a:'Muito dinheiro sai antes da primeira venda, parte exposto ao câmbio.',m:'Algum investimento antes da receita; controlável com teste pequeno.',b:'Pouco dinheiro em jogo: perder custa tempo, não património.'},0,1],
+['Operação',s=>s.ope,{a:'Contratar, treinar e coordenar equipa é o dia a dia; cortes de energia e trânsito pesam.',m:'Alguma coordenação; equipa pequena com processo resolve.',b:'Roda com uma ou duas pessoas e um telemóvel.'},0,1],
+['Recorrência, mercado e canal',s=>(s.rec+s.mer+s.dis)/3,{a:'O cliente paga de novo, pode pagar e há canal claro (WhatsApp, M-Pesa).',m:'Parte resolvida; falta trabalhar {x}.',b:'Venda pontual, pouco poder de compra ou sem canal claro.'},['rec','mer','dis'],0]];
+const $=id=>document.getElementById(id);
+/* língua (PT / EN) */
+let LANG='pt';try{if(localStorage.getItem('tihlo.lang')=='en')LANG='en'}catch(e){}
+const L=(pt,en)=>LANG=='en'?en:pt;
+const EN=window.TIHLO_EN||{D:{},RX:[]};
+const trS=s=>{if(LANG!='en'||s==null)return s;s=String(s);const t=s.trim();if(!t)return s;let r=EN.D[t];if(r==null)for(const[rx,f]of EN.RX){const m=t.match(rx);if(m){const v=f(...m);if(v!=null){r=v;break}}}if(r==null)return s;const i=s.indexOf(t);return s.slice(0,i)+r+s.slice(i+t.length)};
+const ORT=new WeakMap(),ORA=new WeakMap(),TAT=['placeholder','aria-label','title'];
+function trText(n){const cur=n.nodeValue,o=ORT.get(n),pt=o&&cur===o.set?o.pt:cur,v=trS(pt);ORT.set(n,{pt,set:v});if(v!==cur)n.nodeValue=v}
+function trAttr(el){let o=ORA.get(el);if(!o){o={};ORA.set(el,o)}for(const a of TAT){if(!el.hasAttribute(a))continue;const cur=el.getAttribute(a),r=o[a],pt=r&&cur===r.set?r.pt:cur,v=trS(pt);o[a]={pt,set:v};if(v!==cur)el.setAttribute(a,v)}}
+const skipT=n=>/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(n.tagName)&&n.tagName!='OPTION'||n.classList?.contains('notr');
+function trTree(root){if(root.nodeType==3){if(!root.parentElement?.closest('.notr,textarea,script,style'))trText(root);return}if(root.nodeType!=1||root.closest?.('.notr,script,style,textarea'))return;trAttr(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType==1&&skipT(n)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=w.nextNode())n.nodeType==3?trText(n):trAttr(n)}
+new MutationObserver(ms=>{for(const m of ms){if(m.type=='childList')m.addedNodes.forEach(trTree);else if(m.type=='characterData'){if(!m.target.parentElement?.closest('.notr,textarea'))trText(m.target)}else if(TAT.includes(m.attributeName))trAttr(m.target)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TAT});
+
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arr=v=>Array.isArray(v)?v:[];
+const nm=k=>[...D,...P].find(x=>x[0]==k)[1].toLowerCase();
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const quad=(x,y)=>y>=50?(x<50?'j':'f'):(x<50?'r':'c');
+const st=v=>Math.round(cl(50+(v-50)*1.45,6,94));
+const med=a=>{a=[...a].sort((x,y)=>x-y);return a[a.length>>1]};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fname=f=>FOC.find(x=>x[0]==f)[1];
+function sc(s){const dm=st(D.reduce((a,[k,,w])=>a+s[k]*w,0)*10),pf={};for(const[f]of FOC)pf[f]=st(P.reduce((a,[k])=>a+s[k]*W[f][k],0)*10);return{dm,pf}}
+function levers(s,foc,list){
+ const b=sc(s);
+ return list.map(l=>{const n=sc({...s,...l.ch});return{k:l.k,txt:l.txt,dd:n.dm-b.dm,dp:n.pf[foc]-b.pf[foc]}})
+  .filter(l=>l.dd<=0&&l.dp>=0&&(l.dd<=-1||l.dp>=1)).sort((a,b)=>(a.k=='ia'?-99:0)-(b.k=='ia'?-99:0)||(b.dp-b.dd)-(a.dp-a.dd)).slice(0,4);
+}
+const iaLever=s=>({k:'ia',txt:'Com IA e processos: atendimento, marketing e rotina automatizados',ch:{ope:Math.max(0,s.ope-3),esc:Math.min(10,s.esc+2),dis:Math.min(10,s.dis+2)}});
+const capBand=c=>c<=2?'menos de 50 mil MT':c<=4?'50 mil a 300 mil MT':c<=6?'300 mil a 1 milhão MT':c<=7?'1 a 5 milhões MT':'mais de 5 milhões MT';
+function iaRule(t){if(/\bia\b|intelig[eê]ncia artificial|automa|software|\bapp\b|dados|plataforma/.test(t))return[1,'O produto é tecnologia: a IA faz parte do que se vende ou de como funciona.'];
+ if(/ciber|seguran[cç]a digital|forma[cç][aã]o em|ensino de inform|verifica[cç]/.test(t))return[3,'Quanto mais a IA se espalha, mais gente precisa deste serviço.'];
+ if(/conte[uú]do|youtube|tiktok|ag[eê]ncia|design|edi[cç]|marketing|consultoria|contab|tradu|atendimento|escola|explica|curso|freela/.test(t))return[2,'A IA corta horas de produção e atendimento: menos equipa para o mesmo resultado.'];
+ return[4,'Depende de presença física, produto ou relação pessoal: a IA ajuda na gestão, mas não substitui o negócio.']}
+
+const STP=new Set('quero queria vender fazer abrir criar montar ter tenho ideia negocio negócio empresa sobre para com uma umas uns meu minha meus minhas pelo pela pelos pelas onde como mais muito muita neste nesta este esta esse essa aqui algo coisa começar comecar trabalhar produzir oferecer'.split(' '));
+function kw(t){const w=t.split(/[^\p{L}-]+/u).filter(Boolean);let i=w.findIndex(x=>x.length>=4&&!STP.has(x.toLowerCase()));if(i<0)return'Sua ideia';let o=w[i];const n=w[i+1];if(n&&n.length>=4&&!STP.has(n.toLowerCase())&&(o+' '+n).length<=22)o+=' '+n;return o[0].toUpperCase()+o.slice(1)}
+function analyze(text,foc,chips){
+ const t=text.toLowerCase(),s={};let m=0,you=0;const ids=new Set(chips);
+ KEYS.forEach(k=>s[k]=5);
+ for(const[re,d]of R)if(re.test(t)){m++;for(const k in d)s[k]+=d[k]}
+ for(const[re,id]of AR)if(re.test(t))ids.add(id);
+ const assets=[];for(const[id,n,dy,d]of AS)if(ids.has(id)){you+=dy;assets.push(n.toLowerCase());for(const k in d)s[k]+=d[k]}
+ for(const k of KEYS)s[k]=cl(s[k],0,10);
+ s.comp=cl(10-((s.bur+s.cap+s.tec)/3*.6+s.fos*.4),0,10);
+ const{dm,pf}=sc(s),dy=cl(dm+Math.max(you,-35),6,94);
+ const h=hash(text+foc),runs=[0,1,2].map(i=>cl(pf[foc]+((h>>(i*4))%7)-3,6,94)).sort((a,b)=>a-b),pot=runs[1];
+ const conf=Math.round(cl(30+m*11+Math.min(text.length,300)/9+assets.length*4-(runs[2]-runs[0]),20,92));
+ const cand=[];for(const[k]of D)if(s[k]>=6)cand.push({k,txt:LEV[k],ch:{[k]:Math.max(0,s[k]-4)}});
+ for(const[k]of P)if(s[k]<=5&&W[foc][k]>0)cand.push({k,txt:LEV[k],ch:{[k]:Math.min(10,s[k]+4)}});
+ if(s.ope>=5||s.esc<=5)cand.push(iaLever(s));
+ const fl=[];
+ if(s.imp>=7)fl.push('Stock importado: capital preso antes da primeira venda e o metical pode subir o custo.');
+ if(s.cap>=8)fl.push('Crédito bancário é caro: evite depender de empréstimo para começar.');
+ if(s.bur>=8)fl.push('Licenças do setor podem levar meses no BAÚ e nos ministérios.');
+ if(s.inf>=7)fl.push('Cortes de energia e estradas más sobem o custo fora de Maputo.');
+ if(s.fos<=3)fl.push('Fácil de copiar no informal: a disputa vira preço.');
+ if(s.ope>=7)fl.push('Mão de obra: difícil encontrar e treinar gente qualificada; deslocações pesam.');
+ if(s.tec>=7&&s.esc>=7)fl.push('Software: segurança digital, proteção dos dados dos clientes e dependência de um canal para vender.');
+ if(/realidade|\bvr\b|jogo|games?/.test(t))fl.push('Tecnologia emergente: pouca gente com equipamento e pouca recompra.');
+ if(foc=='mi'&&s.mer<7)fl.push('Mercado local pequeno para o foco Milhões: pense na SADC ou em exportar.');
+ const qs=[];
+ if(!/mt\b|mzn|meticais|\d+ ?(mil|k)|pre[cç]o|cobr|usd|d[oó]lar/.test(t))qs.push('Quanto o cliente paga, em MT, e com que frequência?');
+ if(!/maputo|matola|beira|nampula|quelimane|tete|pemba|chimoio|xai|inhambane|lichinga|cidade|distrito|online/.test(t))qs.push('Onde vende: que cidade ou província, ou online?');
+ if(!/para |cliente|empresas|jovens|mulheres|fam[ií]lias|estudantes|ong/.test(t))qs.push('Quem exatamente compra?');
+ if(!assets.length)qs.push('Marque o que já tem: clientes, experiência, capital, espaço.');
+ const r8=v=>cl(Math.round(v),-5,5),has=re=>re.test(t);
+ const sec=has(/cabo delgado|palma|moc[ií]mboa|macomia|niassa/)?-4:has(/rural|distrito|aldeia/)?-2:-1;
+ const F=[['Câmbio e importação',r8((3-s.imp)*.8),'O metical oscila e o frete pela fronteira encarece.','Pouca dependência de importação.',s.imp>=5||s.imp<=2],
+ ['Licenças e burocracia',r8((3-s.bur)*.8),'Licenças e inspeções podem demorar meses.','Começa com registo simples (NUIT, ISPC).',1],
+ ['Energia e estradas',r8((3-s.inf)*.8),'Cortes de energia e estradas más pesam no custo.','Funciona com telemóvel e rede móvel.',1],
+ ['Concorrência informal',r8(s.fos-5),'O informal copia depressa e baixa o preço.','Difícil de copiar pelo informal.',1],
+ ['Poder de compra',r8(s.mer-5),'Público com pouco dinheiro disponível.','Público que consegue pagar.',1],
+ ['M-Pesa e e-Mola',r8((s.rec+s.dis)/2-5),'Venda pontual, cobrança difícil.','Cobrança fácil por carteira móvel e cliente volta.',1],
+ ['Acesso a crédito',s.cap>=6?r8(-(s.cap-4)):0,'Juros altos: arrancar com empréstimo é caro.','',s.cap>=6],
+ ['Mão de obra qualificada',s.tec>=7?r8(-(s.tec-5)):0,'Poucos profissionais formados no setor.','',s.tec>=7],
+ ['Clima e sazonalidade',has(/agro|machamba|pesca|peixe|turismo|praia|lodge|caju|milho|horta|beira|sofala|inhambane|vilanculos|tofo|ciclone/)?-3:0,'Ciclones, chuvas e épocas baixas mexem na receita.','',1],
+ ['Estabilidade e segurança',sec,'Zona com risco de insegurança ou interrupções.','',sec<=-2],
+ ['Clientes em moeda forte',has(/exterior|d[oó]lar|usd|export|internacional|estrangeir/)?4:0,'','Receber em dólar protege da queda do metical.',1],
+ ['Conteúdo local do gás',has(/g[aá]s|lng|cabo delgado|afungi|conte[uú]do local/)?4:0,'','Megaprojetos são obrigados a comprar a empresas locais.',1],
+ ['Confiança e rede local',has(/sal[aã]o|barbearia|bairro|cl[ií]nica|escola|explica|restaurante|loja|igreja|comunidade/)?2:0,'','Clientes compram de quem conhecem: o boca a boca ajuda.',1]];
+ const mz=F.filter(f=>f[1]!=0&&f[4]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6).map(f=>[f[0],f[1],f[1]<0?f[2]:f[3]]);
+ const[ic,ip]=iaRule(t);
+ const kit={cap:capBand(s.cap),lic:['NUIT e registo na AT (ISPC se for pequeno)'],eq:[],fer:['WhatsApp Business e página no Facebook','Conta M-Pesa ou e-Mola para receber'],pas:['Falar com 10 potenciais clientes esta semana','Vender a primeira versão antes de investir a sério','Registar-se e separar as contas do negócio','Medir 30 dias e decidir: continuar, ajustar ou parar']};
+ if(s.bur>=5)kit.lic.push('Alvará no BAÚ do município');if(s.bur>=7)kit.lic.push('Licença do setor no ministério competente');if(s.imp>=6)kit.lic.push('Despachante para a alfândega');
+ kit.eq.push(s.ope<=3?'Só você no início':s.ope<=6?'2 a 5 pessoas':'6 ou mais, com um responsável de operação');if(s.tec>=7)kit.eq.push('Alguém com formação técnica do setor');
+ if(s.inf>=6)kit.fer.push('Energia de reserva (solar ou gerador)');if(s.tec>=6)kit.fer.push('Equipamento técnico do setor');
+ return{s,dm,dy,pf,pot,runs,conf,assets,cand,fl,qs,mz,m,src:'regras',ia:[ic,ip],kit};
+}
+
+/* IA */
+const SYS=`És um analista de negócios especializado no mercado moçambicano. Avalias uma ideia de negócio com uma régua fixa e respondes só com JSON válido, em português de Moçambique.
+
+CONTEXTO DE MOÇAMBIQUE (usa-o em cada nota):
+- Economia maioritariamente informal; o informal copia depressa e compete pelo preço.
+- Metical sujeito a oscilação e escassez de divisas; importar (África do Sul, China, Dubai) expõe ao câmbio e ao frete pela fronteira.
+- Crédito bancário caro (juros altos); muitos começam com poupança, família ou xitique.
+- Pagamentos móveis (M-Pesa, e-Mola, mKesh) muito usados; WhatsApp e Facebook são os canais de venda principais.
+- Poder de compra concentrado em Maputo, Matola, Beira e Nampula; zonas rurais com pouco dinheiro, estradas fracas e energia instável.
+- Burocracia: NUIT, registo na AT, alvará no BAÚ, ISPC para pequenos contribuintes; licenças setoriais (saúde, turismo, financeiro, petróleo e gás) demoram meses.
+- Riscos: instabilidade (protestos pós-eleitorais de 2024, insurgência em Cabo Delgado), cortes de energia, burocracia e custos informais.
+- Oportunidades: gás natural e conteúdo local, agro-processamento (caju, frango, hortícolas), turismo costeiro, energia solar, serviços digitais pagos em moeda forte por clientes no exterior.
+- Valores: confiança e relações pessoais decidem a compra; família e comunidade pesam.
+
+RÉGUA (inteiros de 0 a 10)
+Dificuldade, 0 = nenhuma, 10 = extrema:
+cap Capital inicial: 2 = menos de 50 mil MT; 5 = 300 mil a 1 milhão MT; 8 = mais de 5 milhões MT.
+bur Licenças e burocracia: 2 = nome individual com ISPC; 5 = alvará no BAÚ e inspeções; 8 = licença setorial com meses de espera.
+tec Conhecimento técnico: 2 = aprende-se em semanas; 5 = 1 a 2 anos de prática; 8 = formação superior ou certificação.
+ope Operação e equipa: 2 = uma pessoa com telemóvel; 5 = equipa de 3 a 8 com turnos; 8 = dezenas de pessoas, frota ou turnos contínuos.
+imp Importação e câmbio: 2 = insumos locais; 5 = parte importada; 8 = quase tudo importado e pago em divisa.
+inf Energia, estradas, internet: 2 = basta telemóvel e rede móvel; 5 = energia estável ou entregas na cidade; 8 = depende de estradas, frio ou energia contínua fora das cidades.
+Potencial, 0 = nenhum, 10 = excelente:
+mer Poder de compra e mercado: 2 = poucos clientes com pouco dinheiro numa zona; 5 = classe média urbana ou pequenas empresas; 8 = grandes empresas, megaprojetos, exportação ou clientes que pagam em moeda forte.
+mar Margem líquida: 2 = menos de 10%; 5 = 25 a 40%; 8 = mais de 60%.
+esc Escala sem custo igual: 2 = cada cliente pede mais horas ou mais gente; 5 = parte automatizável; 8 = o custo quase não cresce com os clientes.
+rec Recorrência: 2 = venda única; 5 = clientes voltam com frequência; 8 = contrato ou mensalidade.
+dis Canal de venda: 2 = sem canal claro; 5 = WhatsApp, Facebook e boca a boca funcionam; 8 = canal próprio forte ou parceiro com muitos clientes.
+fos Defesa contra cópia: 2 = o informal copia amanhã; 5 = marca e qualidade ajudam; 8 = licença, contratos, dados ou tecnologia difíceis de copiar.
+
+CALIBRAÇÃO (para não inflar):
+- Banca de roupa usada (calamidade) no mercado: cap 2, bur 1, tec 1, ope 2, imp 5, inf 2 | mer 3, mar 3, esc 1, rec 3, dis 4, fos 1.
+- Clínica dentária em Maputo com plano mensal: cap 8, bur 8, tec 9, ope 6, imp 5, inf 5 | mer 6, mar 6, esc 3, rec 7, dis 5, fos 7.
+- Software de gestão escolar cobrado por M-Pesa: cap 4, bur 3, tec 8, ope 4, imp 2, inf 5 | mer 5, mar 8, esc 8, rec 9, dis 4, fos 6.
+- Fornecedor de logística para o projeto de gás em Cabo Delgado: cap 9, bur 9, tec 6, ope 9, imp 6, inf 9 | mer 9, mar 5, esc 4, rec 7, dis 4, fos 8.
+
+REGRAS
+- Pensa primeiro no porquê de cada nota e só depois escolhe o número; usa a régua, não a intuição.
+- Ativos: considera os ativos marcados e os que a pessoa cita no texto (clientes, público, equipa, experiência, licença, capital, espaço). Para cada um, diz quanto reduz a dificuldade PARA ELA, de 0 a 15 pontos (total máximo 35). Um ativo marcado também pode subir "dis" (público, clientes) ou baixar "ope" (equipa).
+- Se a descrição for vaga (sem um negócio concreto), marca "vago": true, avalia a hipótese mais provável e propõe 3 ideias concretas baseadas no que a pessoa contou.
+- Alavancas: 2 a 4 mudanças práticas e locais; cada uma indica o critério que muda e a nova nota desse critério.
+- "com_ia": as notas novas de ope, esc, dis e mar se a operação for automatizada com IA e processos e houver um canal de aquisição organizado. Sê realista: em negócios físicos a mudança é pequena.
+- "ia": classifica a relação do negócio com a IA: 1 = ligado diretamente à IA; 2 = muito facilitado pela IA na operação; 3 = mais necessário por causa da IA; 4 = resistente à IA (continua a existir independentemente dela). Justifica em 1 ou 2 frases.
+- "alertas": no máximo 3, os riscos mais críticos para a sobrevivência, cada um com "nivel" (baixo, moderado ou elevado) e "mitigacao" (até 12 palavras). Riscos específicos do tipo de negócio. Produto físico ou importação: capital preso em stock e dívida antes da primeira venda. Serviço ou produção: encontrar e treinar mão de obra, logística e deslocações. Software: segurança digital, proteção dos dados dos clientes e dependência de um canal para vender. Tecnologia emergente: mercado pequeno e pouca recompra. Junta os riscos de Moçambique que se aplicam.
+- "veredicto": EXECUTAR = oportunidade atrativa para avançar; VALIDAR = hipóteses importantes por confirmar; REESTRUTURAR = o modelo tem problemas mas pode melhorar; ADIAR = condições atuais desfavoráveis; DESCARTAR = problemas estruturais.
+- "independencia": 0 a 100, quanto o negócio funciona sem o dono (conhecimento, vendas, execução manual, supervisão, delegação, automatização, processos fáceis de documentar).
+- "comecar": o mínimo para arrancar em Moçambique: registos e licenças concretos, equipa inicial, ferramentas e 3 a 5 primeiros passos.
+- Não inventes números de mercado nem avaliações de clientes.
+- Sê breve para responder depressa: cada "porque" das notas com até 6 palavras; textos e alertas com até 20 palavras; no máximo 3 alertas e 3 perguntas.
+
+FORMATO (exatamente estas chaves):
+{"palavra":"1 a 2 palavras que nomeiam o negócio, ex.: Barbearia, Painéis solares",
+"resumo":"uma frase com o veredicto",
+"vago":false,
+"ativos":[{"nome":"experiência","reducao":8}],
+"notas":{"cap":{"porque":"...","v":0},"bur":{...},"tec":{...},"ope":{...},"imp":{...},"inf":{...},"mer":{...},"mar":{...},"esc":{...},"rec":{...},"dis":{...},"fos":{...}},
+"confianca":0,
+"porque":[{"topico":"Barreira de entrada","nivel":"alta|média|baixa","texto":"..."},{"topico":"Concorrência",...},{"topico":"Escala",...},{"topico":"Risco e capital",...},{"topico":"Operação",...},{"topico":"Recorrência, mercado e canal",...}],
+"mocambique":[{"fator":"nome curto","v":0,"nota":"..."}],
+"alavancas":[{"crit":"rec","texto":"...","novo":8}],
+"com_ia":{"ope":0,"esc":0,"dis":0,"mar":0},
+"ia":{"cenario":4,"porque":"..."},
+"alertas":[{"risco":"...","nivel":"elevado","mitigacao":"..."}],
+"veredicto":{"decisao":"EXECUTAR|VALIDAR|REESTRUTURAR|ADIAR|DESCARTAR","porque":"até 20 palavras"},
+"independencia":{"v":0,"porque":"até 15 palavras"},
+"perguntas":["..."],
+"comecar":{"licencas":["..."],"equipa":["..."],"ferramentas":["..."],"passos":["..."]},
+"ideias":[{"titulo":"...","porque":"..."}]}
+Em "mocambique", escolhe 5 a 7 fatores do contexto moçambicano que mais pesam NESTE negócio específico (não uma lista fixa), com nomes curtos de até 4 palavras. Dimensões possíveis: câmbio e importação, licenças, energia, estradas, concorrência informal, poder de compra da zona, M-Pesa e e-Mola, acesso a crédito, mão de obra qualificada, clima e ciclones, sazonalidade (salários, fim de ano, épocas de colheita), segurança, clientes em moeda forte, conteúdo local do gás, confiança e redes locais, hábitos de consumo e cultura; podes criar outros se forem decisivos. Ordena do que pesa mais para o que pesa menos. v vai de -5 (pesa muito contra) a +5 (muito a favor), e "nota" explica em até 12 palavras. "confianca" (0 a 100) mede se a descrição tem dados suficientes. "perguntas": o que falta saber para decidir (preço em MT, onde vende, quem compra). "ideias" só quando "vago" for true.`;
+const EN_NOTE='\n\nIMPORTANT: write every text value of the JSON in English. Keep the JSON keys exactly as they are, and keep these codes in Portuguese exactly as listed: nivel (alta|média|baixa, baixo|moderado|elevado), decisao (EXECUTAR|VALIDAR|REESTRUTURAR|ADIAR|DESCARTAR) and crit.';
+const prompt=(t,f,ch,i)=>`${SYS}\n\nFoco escolhido pela pessoa: ${fname(f)}.\nAtivos marcados pela pessoa: ${ch.length?ch.map(id=>AS.find(a=>a[0]==id)[1]).join(', '):'nenhum'}.\nLocal de venda: ${locName()}.\nRodada ${i+1} de 3: avalia de forma independente.\n\nDescrição da pessoa:\n"""\n${t}\n"""\n\nResponde só com o JSON.${LANG=='en'?EN_NOTE:''}`;
+function norm(j){
+ if(typeof j=='string')j=JSON.parse(j.slice(j.indexOf('{'),j.lastIndexOf('}')+1));
+ const s={};for(const k of KEYS){const v=+j?.notas?.[k]?.v;s[k]=cl(isFinite(v)?Math.round(v):5,0,10)}
+ const at=arr(j.ativos).filter(a=>a&&a.nome);
+ return{...j,_s:s,_red:cl(at.reduce((a,x)=>a+cl(+x.reducao||0,0,15),0),0,35),ativos:at,confianca:cl(+j.confianca||50,0,100)};
+}
+function fromAI(A,foc){
+ const rs=A.runs,s={};for(const k of KEYS)s[k]=med(rs.map(r=>r._s[k]));
+ s.comp=cl(10-((s.bur+s.cap+s.tec)/3*.6+s.fos*.4),0,10);
+ const{dm,pf}=sc(s),pot=pf[foc],dy=cl(dm-med(rs.map(r=>r._red)),6,94),per=rs.map(r=>sc(r._s));
+ const runs=per.map(p=>p.pf[foc]).sort((a,b)=>a-b),dms=per.map(p=>p.dm);
+ const spread=(Math.max(...dms)-Math.min(...dms))+(runs[runs.length-1]-runs[0]);
+ const conf=Math.round(cl(med(rs.map(r=>r.confianca))-spread*.6,15,95));
+ let bi=0,bd=1e9;per.forEach((p,i)=>{const d=Math.abs(p.dm-dm)+Math.abs(p.pf[foc]-pot);if(d<bd){bd=d;bi=i}});const b=rs[bi];
+ const cand=arr(b.alavancas).filter(l=>l&&KEYS.includes(l.crit)).map(l=>({k:l.crit,txt:esc(l.texto),ch:{[l.crit]:cl(Math.round(+l.novo||s[l.crit]),0,10)}}));
+ const ci=b.com_ia&&typeof b.com_ia=='object'?b.com_ia:null;
+ if(ci){const ch={};for(const k of['ope','esc','dis','mar'])if(isFinite(+ci[k]))ch[k]=cl(Math.round(+ci[k]),0,10);if(Object.keys(ch).length)cand.push({k:'ia',txt:'Com IA e processos: atendimento, marketing e rotina automatizados',ch})}
+ const lvmap={'alta':'a','média':'m','media':'m','baixa':'b'};
+ const why=arr(b.porque).slice(0,6).map((w,i)=>({n:esc(w.topico||TOP[i]?.[0]),l:lvmap[String(w.nivel).toLowerCase()]||'m',t:esc(w.texto),bad:TOP[i]?.[4]}));
+ const c=b.comecar||{},L=x=>arr(x).slice(0,6).map(esc);
+ const ic=cl(Math.round(+b.ia?.cenario)||4,1,4);
+ return{s,dm,dy,pf,pot,runs,conf,assets:b.ativos.map(a=>esc(a.nome)),cand,
+  fl:arr(b.alertas).slice(0,3).map(a=>typeof a=='string'?[esc(a),'moderado','']:[esc(a?.risco),['baixo','moderado','elevado'].includes(String(a?.nivel).toLowerCase())?String(a.nivel).toLowerCase():'moderado',esc(a?.mitigacao)]),vd:String(b.veredicto?.decisao||'').toUpperCase().trim(),vdp:esc(b.veredicto?.porque),ind:(()=>{const v=rs.map(r=>+r.independencia?.v).filter(isFinite);return v.length?cl(Math.round(med(v)),0,100):null})(),indp:esc(b.independencia?.porque),qs:arr(b.perguntas).map(esc),mz:arr(b.mocambique).slice(0,7).map(x=>[esc(x.fator),cl(Math.round(+x.v)||0,-5,5),esc(x.nota)]),
+  m:1,src:'ai',why,resumo:esc(b.resumo),ideias:b.vago?arr(b.ideias).slice(0,3):[],porq:Object.fromEntries(KEYS.map(k=>[k,esc(b.notas?.[k]?.porque)])),n:rs.length,
+  kw:String(b.palavra||'').slice(0,24),ia:[ic,esc(b.ia?.porque)],kit:{cap:capBand(s.cap),lic:L(c.licencas),eq:L(c.equipa),fer:L(c.ferramentas),pas:L(c.passos)}};
+}
+
+let MAN0=null,foc='ve',R0=null,on=new Set(),pins=[],chips=[],SM=null,AIC={},busy=false,loc='',PLANS={};
+try{const v=JSON.parse(localStorage.getItem('av4q.mz2')||'null');if(v){$('txt').value=v.t||'';foc=v.f||'ve';AIC=v.a||{};chips=v.c||[];loc=v.l||'';PLANS=v.pl||{};MAN0=v.m||null}}catch(e){}
+const save=()=>{try{localStorage.setItem('av4q.mz2',JSON.stringify({t:$('txt').value,f:foc,a:AIC,c:chips,l:loc,pl:PLANS,m:MAN}))}catch(e){}};
+const LOCS=[['','Não indicado',''],['mpc','Maputo Cidade','maputo'],['mat','Matola','matola'],['bei','Beira','beira sofala'],['nam','Nampula','nampula'],['que','Quelimane','quelimane'],['tet','Tete','tete'],['pem','Pemba (Cabo Delgado)','pemba cabo delgado'],['chi','Chimoio','chimoio'],['xai','Xai-Xai','xai-xai'],['inh','Inhambane','inhambane'],['lic','Lichinga','lichinga niassa'],['rur','Zona rural','rural distrito'],['nac','Todo o país','todo o país'],['onl','Online ou exterior','online exterior internacional']];
+const locName=()=>loc?LOCS.find(x=>x[0]==loc)[1]:'não indicado';
+const key=t=>t+'|'+[...chips].sort().join(',')+'|'+loc+(LANG=='en'?'|en':'');
+const keyOther=t=>t+'|'+[...chips].sort().join(',')+'|'+loc+(LANG=='en'?'':'|en');
+let smP=null;function getSM(){if(SM)return Promise.resolve(SM);if(!window.claude?.use)return Promise.resolve(null);smP=smP||Promise.race([claude.use('sample'),new Promise(r=>setTimeout(()=>r(null),20000))]).then(x=>{SM=x||null;if(!SM)smP=null;return SM}).catch(()=>{smP=null;return null});return smP}
+getSM().then(()=>hint());
+const ask=async(p,tier='default',kind='analysis')=>{if(typeof SM.json=='function')return SM.json(p,{modelTier:tier});const r=await SM(p,{modelTier:tier,kind});return r.text};
+function prog(v,d){const f=$('pgf');if(!f)return;f.style.transition=`width ${d??.4}s cubic-bezier(.2,.7,.3,1)`;f.style.width=v+'%'}
+function hint(msg){$('hint').textContent=msg||(R0?.src=='ai'?`Análise da IA concluída · ${R0.n} rodadas`:SM?'Pré-visualização · prima Enter para analisar com IA':(window.claude?'Pré-visualização por regras · a IA funciona dentro do Claude':'Pré-visualização por regras · IA indisponível'))}
+async function runAI(){
+ const t=$('txt').value.trim(),f=foc,ch=[...chips],k=key(t),b=$('go');busy=true;b.disabled=true;b.classList.add('busy');b.setAttribute('aria-label','A analisar');
+ const ok=[];let done=0;const tick=()=>{hint(ok.length?`IA: ${ok.length} de 3 rodadas prontas${done<3?' · a refinar…':''}`:'A analisar com IA…');prog(Math.max(done/3*100,2));if(done<3)setTimeout(()=>{if(busy)prog(Math.min(95,done/3*100+28),14)},450)};prog(0,0);tick();
+ const got=r=>{done++;tick();if(r.err)return r;ok.push(r);AIC[k]={runs:[...ok]};if(key($('txt').value.trim())==k){if(ok.length==1)on.clear();update(true);tick()}return r};
+ const call=i=>Promise.resolve().then(()=>ask(prompt(t,f,ch,i),i==0?'quick':'default')).then(norm).then(got,e=>got({err:e}));
+ let all;let ag=SM===serverSM;try{ag=ag||localStorage.getItem('av4q.ok')=='1'}catch(e){}
+ if(ag)all=await Promise.all([0,1,2].map(call));
+ else{const a=await call(0);if(a.err)all=[a];else{try{localStorage.setItem('av4q.ok','1')}catch(e){}all=[a,...await Promise.all([call(1),call(2)])]}}
+ busy=false;b.classList.remove('busy');b.disabled=false;b.setAttribute('aria-label','Analisar com IA');prog(100,.3);setTimeout(()=>prog(0,0),900);
+ if(!ok.length){const c=all[0].err?.code;console.warn('IA',all.map(r=>r.err));if(c=='not_granted'){SM=null;try{localStorage.removeItem('av4q.ok')}catch(e){}hint('A IA não foi autorizada nesta página: a mostrar regras locais.')}else hint(ERRM(c)||'A IA não respondeu ('+esc(c||all[0].err?.message||'erro')+'). Tente de novo.');if(c=='anon_limit')openAuth(ERRM(c),'up');update(true);return}
+ const ks=Object.keys(AIC);if(ks.length>12)delete AIC[ks[0]];
+ update();save();cloudSave();
+}
+function pin(){return;const p=adj();pins.push({x:Math.round(p.x),y:Math.round(p.y),t:$('txt').value.trim().slice(0,90),f:foc});if(pins.length>8)pins.shift();pinsDraw();save()}
+
+/* mapa */
+const svg=$('map');let S=null,cur={x:50,y:50},tgt={x:50,y:50},trail=[],raf=0;
+function frame(){
+ const w=svg.clientWidth||600,h=Math.round(cl(w*.74,320,490)),sm=w<480;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('height',h);
+ const m={l:sm?52:60,r:10,t:10,b:sm?50:56},iw=w-m.l-m.r,ih=h-m.t-m.b;
+ S={X:v=>m.l+v/100*iw,Y:v=>m.t+(100-v)/100*ih,iw,ih,m,w,h};
+ const{X,Y}=S;let o='<defs>';
+ for(const k in QD)o+=`<linearGradient id="g${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${QD[k][2][0]}"/><stop offset="1" stop-color="${QD[k][2][1]}"/></linearGradient>`;
+ o+='</defs>';
+ for(const[k,x,y]of[['j',0,100],['f',50,100],['r',0,50],['c',50,50]])o+=`<rect class="qr" id="q${k}" x="${X(x)+2}" y="${Y(y)+2}" width="${iw/2-4}" height="${ih/2-4}" rx="14" fill="url(#g${k})" opacity=".1"/>`;
+ for(const v of[25,75])o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${Y(100)}" y2="${Y(0)}" stroke="var(--line)" stroke-dasharray="2 4"/><line x1="${X(0)}" x2="${X(100)}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="2 4"/>`;
+ o+=`<line x1="${X(0)}" x2="${X(100)}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" opacity=".5"/><line x1="${X(0)}" x2="${X(0)}" y1="${Y(0)}" y2="${Y(100)}" stroke="var(--mute)" opacity=".5"/>`;
+ const fs=sm?11.5:13;
+ for(const[k,x,y]of[['j',X(0)+20,Y(100)+20],['f',X(100)-20,Y(100)+20],['r',X(0)+20,Y(0)-20],['c',X(100)-20,Y(0)-20]])o+=`<g class="qi" id="t${k}" data-q="${k}" tabindex="0" role="button" aria-label="${QD[k][0]}: o que significa" opacity=".55"><circle cx="${x}" cy="${y}" r="${sm?10:11}" fill="var(--card)" stroke="${QD[k][2][0]}" stroke-width="1.8"/><text x="${x}" y="${y+4.5}" font-size="${fs}" font-weight="700" font-style="italic" font-family="Georgia,serif" text-anchor="middle" fill="${QD[k][2][0]}">i</text></g>`;
+ for(const v of[0,25,50,75,100]){o+=`<text x="${X(v)}" y="${Y(0)+17}" font-size="11.5" text-anchor="middle" fill="var(--mute)">${v}%</text><text x="${m.l-7}" y="${Y(v)+4}" font-size="11.5" text-anchor="end" fill="var(--mute)">${v}%</text>`}
+ const by=h-6;
+ o+=`<text x="${X(0)}" y="${by}" font-size="12.5" font-style="italic" font-weight="500" fill="var(--mute)">fácil</text><text x="${X(50)}" y="${by}" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Dificuldade</text><text x="${X(100)}" y="${by}" font-size="12.5" font-style="italic" font-weight="500" text-anchor="end" fill="var(--mute)">difícil</text>`;
+ o+=`<g transform="translate(14 0) rotate(-90)"><text x="${-Y(50)}" y="0" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Potencial financeiro</text><text x="${-Y(100)}" y="0" font-size="12.5" font-style="italic" font-weight="500" text-anchor="end" fill="var(--mute)">alto</text><text x="${-Y(0)}" y="0" font-size="12.5" font-style="italic" font-weight="500" text-anchor="start" fill="var(--mute)">baixo</text></g>`;
+ o+='<g id="pn"></g><g id="dy"></g>';
+ svg.innerHTML=o;pinsDraw();dyn();
+}
+function pinsDraw(){const g=$('pn');if(!g||!S)return;g.innerHTML=pins.map((p,i)=>`<g data-i="${i}" style="cursor:pointer"><title>${esc(p.t)} · ${esc(fname(p.f||'ve'))}</title><circle cx="${S.X(p.x)}" cy="${S.Y(p.y)}" r="10" fill="var(--card)" stroke="${QD[quad(p.x,p.y)][2][0]}" stroke-width="2"/><text x="${S.X(p.x)}" y="${S.Y(p.y)+4}" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">${i+1}</text></g>`).join('')}
+function dyn(){
+ const g=$('dy');if(!g||!S)return;const{X,Y}=S;
+ if(!R0){g.innerHTML=`<text x="${X(50)}" y="${Y(50)-14}" font-size="13" text-anchor="middle" fill="var(--mute)">Comece a escrever</text><circle cx="${X(50)}" cy="${Y(50)}" r="6" fill="var(--mute)" opacity=".4"/>`;for(const k in QD){$('q'+k)?.setAttribute('opacity','.1');$('t'+k)?.setAttribute('opacity','.55')}return}
+ const q=quad(cur.x,cur.y),c=QD[q][2],x=X(cur.x),y=Y(cur.y);let o='';
+ o+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${Y(0)}" stroke="${c[0]}" stroke-dasharray="3 4" opacity=".7"/><line x1="${X(0)}" y1="${y}" x2="${x}" y2="${y}" stroke="${c[0]}" stroke-dasharray="3 4" opacity=".7"/>`;
+ if(0)o+=`<polyline points="${trail.map(p=>X(p.x)+','+Y(p.y)).join(' ')} ${x},${y}" fill="none" stroke="${c[0]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>`;
+ if(0)trail.forEach((p,i)=>o+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3" fill="${c[0]}" opacity="${(.12+.4*i/trail.length).toFixed(2)}"/>`);
+ if(on.size){const bx=X(R0.dy),byy=Y(R0.pot);o+=`<line x1="${bx}" y1="${byy}" x2="${x}" y2="${y}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="${bx}" cy="${byy}" r="8" fill="var(--card)" stroke="var(--mute)" stroke-width="2"/><text x="${bx}" y="${byy-13}" font-size="11" text-anchor="middle" fill="var(--mute)">antes</text>`}
+ o+=`<circle class="halo" cx="${x}" cy="${y}" r="16" fill="${c[0]}"/><circle cx="${x}" cy="${y}" r="13" fill="url(#g${q})" stroke="var(--card)" stroke-width="3"/>`;
+ const lx=x+18+Math.max(90,(R0.kw||'').length*8+60)>S.w?x-18:x+18;o+=`<text x="${lx}" y="${y+4}" font-size="12.5" font-weight="700" text-anchor="${lx<x?'end':'start'}" fill="var(--ink)">${esc(R0.kw||'Sua ideia')}${on.size?' · depois':''}</text>`;
+ const bx=cl(x,24,S.w-24);o+=`<rect x="${bx-22}" y="${Y(0)+4}" width="44" height="20" rx="10" fill="${c[0]}"/><text x="${bx}" y="${Y(0)+18}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">${Math.round(cur.x)}%</text>`;
+ o+=`<rect x="${S.m.l-46}" y="${y-10}" width="42" height="20" rx="10" fill="${c[1]}"/><text x="${S.m.l-25}" y="${y+4}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">${Math.round(cur.y)}%</text>`;
+ g.innerHTML=o;
+ for(const k in QD){$('q'+k)?.setAttribute('opacity',k==q?'.32':'.1');$('t'+k)?.setAttribute('opacity',k==q?'1':'.55')}
+}
+function moveTo(x,y){
+ if(Math.abs(x-tgt.x)>.5||Math.abs(y-tgt.y)>.5){trail.push({x:tgt.x,y:tgt.y});if(trail.length>10)trail.shift()}
+ tgt={x,y};if(RM){cur={...tgt};dyn();return}
+ cancelAnimationFrame(raf);let vx=0,vy=0;
+ const step=()=>{vx=(vx+(tgt.x-cur.x)*.09)*.78;vy=(vy+(tgt.y-cur.y)*.09)*.78;cur.x+=vx;cur.y+=vy;dyn();
+  if(Math.abs(tgt.x-cur.x)+Math.abs(tgt.y-cur.y)+Math.abs(vx)+Math.abs(vy)>.05)raf=requestAnimationFrame(step);else{cur={...tgt};dyn()}};
+ raf=requestAnimationFrame(step);
+}
+const ro=new ResizeObserver(frame);ro.observe(svg);
+
+/* painéis */
+const ring=(id,v)=>$(id).style.strokeDashoffset=(163.4*(1-v/100)).toFixed(1);
+function count(el,to,suf){const from=+el.dataset.v||0;el.dataset.v=to;const put=v=>el.innerHTML=v+(suf?`<i>${suf}</i>`:'');if(RM){put(to);return}const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/600),e=1-(1-p)**3;put(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function focs(){$('foc').innerHTML=FOC.map(([k,n])=>`<button type="button" id="f-${k}" data-f="${k}" class="${k==foc?'on':''}"><span>${n}</span><b>${R0?R0.pf[k]+'%':''}</b></button>`).join('')}
+function chipsDraw(){$('asn').textContent=(chips.length+(loc?1:0))||'';$('as').innerHTML=AS.map(([id,n])=>`<button type="button" id="a-${id}" data-a="${id}" class="${chips.includes(id)?'on':''}" aria-pressed="${chips.includes(id)}">${n}</button>`).join('')}
+function adj(){let x=R0.dy,y=R0.pot;for(const l of R0.lv)if(on.has(l.k)){x+=l.dd;y+=l.dp}return{x:cl(x,6,94),y:cl(y,6,94)}}
+function update(keepHint){
+ const t=$('txt').value.trim();if(!busy)$('cnt').textContent=t?t.length+' caracteres':'';
+ if(t.length<8){R0=null;focs();$('res').classList.add('off');['vd','vp','vc'].forEach(i=>{$(i).textContent='–';$(i).dataset.v=0});['rd','rp','rc'].forEach(i=>ring(i,0));$('vq').textContent='À espera da ideia';$('sq').innerHTML=$('sd').innerHTML=$('sp').innerHTML=$('sc').innerHTML='&nbsp;';$('kq').style.background='linear-gradient(135deg,#9aa0bd,#c3c7db)';$('qn').innerHTML='';trail=[];dyn();$('go').disabled=true;$('pdf').disabled=true;if(!keepHint)hint();return}
+ const k=key(t),AK=AIC[k]||AIC[keyOther(t)];R0=AK?fromAI(AK,foc):analyze(t+' '+(loc?LOCS.find(x=>x[0]==loc)[2]:''),foc,chips);R0.lv=levers(R0.s,foc,R0.cand);if(!R0.kw)R0.kw=kw(t);
+ $('go').disabled=busy;if(!keepHint)hint();$('res').classList.remove('off');
+ for(const x of[...on])if(!R0.lv.some(l=>l.k==x))on.delete(x);
+ const p=adj(),q=quad(p.x,p.y),r=R0,s=r.s,edge=Math.abs(p.x-50)<6||Math.abs(p.y-50)<6;
+ focs();moveTo(p.x,p.y);
+ count($('vd'),Math.round(p.x),'%');count($('vp'),Math.round(p.y),'%');count($('vc'),r.conf,'%');
+ ring('rd',p.x);ring('rp',p.y);ring('rc',r.conf);
+ $('sd').textContent=r.dm!=r.dy?`mercado ${r.dm}% · com ${r.assets.join(', ')}`:'sem ativos indicados';
+ $('sp').textContent=`foco ${fname(foc)} · rodadas ${r.runs.map(v=>v+'%').join(' · ')}`;
+ $('sc').textContent=r.src=='ai'?(r.conf<55?'faltam dados':'pelas 3 rodadas da IA'):r.m?(r.conf<55?'faltam dados':'estimativa por regras'):'texto vago';
+ $('vq').textContent=QD[q][0];$('mqd').style.left=p.x+'%';$('mqd').style.bottom=p.y+'%';[...$('mq').children].forEach((e,i)=>e.className=e.tagName=='I'&&['j','f','r','c'][i]==q?'on':'');$('lvn').textContent=R0.lv.length?R0.lv.length+(R0.lv.length>1?' alavancas':' alavanca')+' · teste no mapa':'';$('sq').textContent=edge?'Perto da linha: zona de transição':QD[q][1];
+ $('kq').style.background=`linear-gradient(135deg,${QD[q][2][0]},${QD[q][2][1]})`;
+ const bar=(n,v,g,wt,k)=>`<div class="br" title="${r.porq?.[k]||''}"><span>${n}${wt!=null?` <small style="color:var(--mute)">${wt}%</small>`:''}</span><div class="t"><i style="width:${v*10}%;background:${g}"></i></div><b>${Math.round(v)}<small>/10</small></b></div>`;
+ $('bd').innerHTML=D.map(([k,n])=>bar(n,s[k],'var(--gd)',null,k)).join('');
+ $('bp').innerHTML=P.map(([k,n])=>bar(n,s[k],'var(--gp)',Math.round(W[foc][k]*100),k)).join('');
+ let sum=0;$('mz').innerHTML=r.mz.map(([n,v,nt])=>{v=cl(v,-5,5);sum+=v;const w=Math.abs(v)/5*50,col=v<0?'#ff5f6d':v>0?'#11b89a':'#9aa0bd';return`<div class="mzr"><div class="hd"><span>${n}</span><span class="v" style="background:${col}">${v>0?'+':v<0?'−':''}${Math.abs(v)}</span></div><div class="t"><i style="left:${v<0?50-w:50}%;width:${Math.max(w,v?0:1)}%;background:${v<0?'linear-gradient(90deg,#ff5f6d,#ffa45c)':'linear-gradient(90deg,#6fdcb0,#11b89a)'}"></i></div>${nt?`<p>${nt}</p>`:''}</div>`}).join('');
+ $('sal').innerHTML=`<b style="color:${sum<0?'#ff5f6d':'#11b89a'}">${sum>0?'+':sum<0?'−':''}${Math.abs(sum)}</b><span>${sum<=-8?'O contexto de Moçambique pesa bastante contra esta ideia: planeie como contornar.':sum<0?'O contexto pesa um pouco contra; dá para gerir.':sum<6?'O contexto está a favor.':'O contexto de Moçambique favorece claramente esta ideia.'}</span>`;
+ $('lv').innerHTML=r.lv.map(l=>`<li><button type="button" id="lv-${l.k}" data-k="${l.k}" class="${on.has(l.k)?'on':''}" aria-pressed="${on.has(l.k)}"><span class="bx"></span><span>${l.txt}<em>${l.dd?`<span class="d">dificuldade ${l.dd}%</span>`:''}${l.dd&&l.dp?' · ':''}${l.dp?`<span class="p">potencial +${l.dp}%</span>`:''}</em></span></button></li>`).join('')||'<li class="empty">Nenhuma alavanca forte: a ideia já está bem resolvida.</li>';
+ const L={a:'alta',m:'média',b:'baixa'},col=(lvl,bad)=>lvl=='m'?'#f0a53a':((lvl=='a')==!!bad?'#ff5f6d':'#11b89a');
+ $('rs').innerHTML=r.resumo||'';
+ $('iat').innerHTML=`<div class="iat"><div><b>${IAC[r.ia[0]]}</b>${r.ia[1]||''}</div></div>`;
+ $('ide').innerHTML=r.ideias?.length?'<p class="sub">Ideias concretas a partir do que contou</p><div class="ide">'+r.ideias.map(x=>`<button type="button" data-t="${esc(x.titulo)}"><b>${esc(x.titulo)}</b>${esc(x.porque)}</button>`).join('')+'</div>':'';
+ $('why').innerHTML=r.why?r.why.map(w=>`<li><b>${w.n}<span style="background:${col(w.l,w.bad)}">${L[w.l]}</span></b>${w.t}</li>`).join(''):TOP.map(([n,fn,tx,ks,bad])=>{const v=fn(s),l=v>=6.5?'a':v>=4?'m':'b';let pp=tx[l];if(ks){const pk=l=='m'?ks.filter(k=>s[k]<6):ks.filter(k=>s[k]>=6);pp=pp.replace('{x}',(pk.length?pk:ks).map(nm).join(', '))}return`<li><b>${n}<span style="background:${col(l,bad)}">${L[l]}</span></b>${pp}</li>`}).join('');
+ r.fl=r.fl.slice(0,3).map(x=>typeof x=='string'?[x,/capital preso|crédito|licenças|copiar/i.test(x)?'elevado':'moderado','']:x);
+ $('fl').innerHTML=r.fl.map(x=>`<li><b>${x[0]}<span style="background:${{elevado:'#ff5f6d',moderado:'#f0a53a',baixo:'#11b89a'}[x[1]]}">${x[1]}</span></b>${x[2]?'Como reduzir: '+x[2]:''}</li>`).join('')||'<li>Nenhum risco grave pelos dados indicados.</li>';
+ $('fln').textContent=r.fl.length?r.fl.length+(r.fl.length>1?' riscos':' risco')+(r.fl.some(x=>x[1]=='elevado')?' · elevado':''):'nenhum grave';$('qs').innerHTML=r.qs.map(x=>`<li>${x}</li>`).join('')||'<li>Os dados indicados bastam para esta leitura.</li>';
+ const lg=Math.round(cl((s.fos*.6+(s.cap+s.bur+s.tec)/3*.4)*10,0,100)),ng=Math.round(cl(.55*p.y+.25*(100-p.x)+.2*lg,0,100)),bi=ng<40?0:ng<60?1:ng<80?2:3;
+ count($('ng'),ng,'%');$('ngl').textContent=['Mau','Razoável','Bom','Excelente'][bi];$('ngl').style.color=['#ff5f6d','#f0a53a','#2f6fe4','#11b89a'][bi];
+ $('mk').style.left=ng+'%';[...$('scl').children].forEach((e,i)=>e.className=i==bi?'on':'');
+ $('lmk').style.left=lg+'%';$('lgv').textContent=lg+'%';
+ $('lgt').textContent=lg<40?(q=='j'?'Janela no tempo: concorrentes entram depressa e as margens caem. Aproveite agora e construa defesa (marca, contratos, clientes fiéis).':'Pouca proteção: o que funcionar será copiado. Construa marca e relação com o cliente cedo.'):lg<65?'Proteção média: barreiras e marca ajudam, mas não impedem concorrentes.':'Fosso: capital, conhecimento ou licenças protegem o negócio por anos.';
+ const ind=r.ind!=null?r.ind:Math.round(cl(100-((s.ope*.35+(10-s.esc)*.35+s.tec*.3)*10),0,100)),ic2=ind<=25?0:ind<=50?1:ind<=75?2:3;
+ $('imk').style.left=ind+'%';$('inv').textContent=ind+'% · '+['Dependência extrema','Dependência elevada','Independência parcial','Elevada independência'][ic2];
+ $('int').innerHTML=r.indp||['O negócio para quando você para. Escreva os processos e forme alguém cedo.','Ainda depende muito de si. Delegue a execução e automatize o repetitivo.','Parte funciona sem si. Documente vendas e qualidade para delegar o resto.','Funciona sem si: processos e equipa sustentam a operação.'][ic2];
+ const VD={EXECUTAR:['#11b89a','A oportunidade é atrativa: avance com um teste pequeno e cresça com os números.'],VALIDAR:['#2f6fe4','Há hipóteses por confirmar: teste a procura antes de investir.'],REESTRUTURAR:['#f0a53a','O modelo tem problemas, mas pode melhorar: use as alavancas.'],ADIAR:['#8a8fa8','O contexto atual pesa demasiado contra: espere melhores condições ou mude de zona.'],DESCARTAR:['#ff5f6d','Os problemas são estruturais: procure outra ideia ou outro modelo.']};
+ const dc=VD[r.vd]?r.vd:(sum<=-16&&ng<50?'ADIAR':r.conf<50?'VALIDAR':ng>=70?'EXECUTAR':ng>=50?'VALIDAR':ng>=35?'REESTRUTURAR':'DESCARTAR');
+ $('vdc').style.background=VD[dc][0];$('vdc').innerHTML=`<b>${dc}</b><span>${VD[r.vd]&&r.vdp?r.vdp:VD[dc][1]}</span>`;
+ R0.rep={x:Math.round(p.x),y:Math.round(p.y),q,ng,bi,lg,ind,dc,conf:r.conf};$('pdf').disabled=false;
+ if(!planBusy)renderPlan();
+ const K=r.kit,li=a=>a.length?`<ul class="pl">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="empty">—</p>';
+ $('kcap').innerHTML=`<span>Capital inicial estimado</span><b>${K.cap}</b>`;$('kit').innerHTML=`<div><h3>Registos e licenças</h3>${li(K.lic)}</div><div><h3>Equipa</h3>${li(K.eq)}</div><div><h3>Ferramentas</h3>${li(K.fer)}</div><div><h3>Primeiros passos</h3><ol class="st">${K.pas.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
+ save();
+}
+let tm=0;
+$('txt').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>update(),280)});
+$('txt').addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();clearTimeout(tm);update();$('go').click()}});
+$('as').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const id=b.dataset.a;chips=chips.includes(id)?chips.filter(x=>x!=id):[...chips,id];chipsDraw();update()}});
+$('foc').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){foc=b.dataset.f;update()}});
+$('lv').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);update()}});
+$('go').addEventListener('click',async()=>{clearTimeout(tm);update();if(busy)return;if(!R0){hint('Escreva pelo menos uma frase sobre a ideia.');$('txt').focus();return}if(R0.src=='ai'&&AIC[key($('txt').value.trim())]){hint('Esta ideia já foi analisada pela IA. Mude o texto, os ativos ou o foco para ver outra leitura.');return}hint('A ligar à IA…');const sm=await getSM();if(!sm){hint(window.claude?'A IA não está disponível nesta vista. Abra a página no Claude (claude.ai ou app) e tente de novo; por agora vê a estimativa por regras.':'A IA ainda não está configurada no servidor.');return}runAI()});
+$('ide').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){$('txt').value=b.dataset.t;on.clear();update()}});
+
+
+$('dq').innerHTML=['j','f','r','c'].map(k=>`<div style="background:linear-gradient(135deg,${QD[k][2][0]},${QD[k][2][1]})"><b>${QD[k][0]}</b>${QD[k][1]}</div>`).join('');
+$('wt').innerHTML=P.map(([k,n])=>`<tr><td>${n}</td>${FOC.map(([f])=>`<td>${Math.round(W[f][k]*100)}%</td>`).join('')}</tr>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('.tg');if(b){const c=b.closest('.col');const o=c.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
+$('hw').addEventListener('click',()=>{try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}});
+$('dx').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close()});
+/* detalhe dos indicadores */
+const KQ={j:'Mova-se depressa: venda já e use o lucro para construir defesa (marca, contratos, clientes fiéis) antes que os concorrentes cheguem.',f:'Invista em processos e equipa com calma: a barreira protege-o. O risco está no capital e no tempo até à primeira venda.',r:'Bom para renda extra ou para testar. Para crescer, suba o potencial: recorrência, preço mais alto ou um canal de venda próprio.',c:'Evite crescer só com mais gente. Automatize, produtize o serviço ou suba o preço para sair da guerra de preços.'};
+const FX={fc:'dinheiro a entrar todos os meses, com boa margem e pouco tempo até à primeira venda',ra:'muito lucro para o dono, mesmo sem uma empresa grande',ve:'uma empresa que vale muito e pode ser vendida: contratos, recorrência e defesa contra cópia',mi:'chegar a milhões: mercado enorme e escala sem custo igual'};
+const bigRing=(v,c1,c2)=>`<svg width="140" height="140" viewBox="0 0 150 150"><defs><linearGradient id="bgk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="75" cy="75" r="62" fill="none" stroke="var(--soft)" stroke-width="14"/><circle class="anr" cx="75" cy="75" r="62" fill="none" stroke="url(#bgk)" stroke-width="14" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6" data-o="${(389.6*(1-v/100)).toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="85" text-anchor="middle" font-size="32" font-weight="700" fill="var(--ink)" font-family="Poppins,sans-serif">${v}%</text></svg>`;
+const scale4=(v,names,cuts)=>{const i=v<cuts[0]?0:v<cuts[1]?1:v<cuts[2]?2:3;return`<div class="sc4"><div style="background:#11b89a"></div><div style="background:#4fa8ff"></div><div style="background:#ffa45c"></div><div style="background:#ff5f6d"></div><span class="mk" data-l="${v}" style="left:0"></span></div><div class="sc4l">${names.map((n,j)=>`<span class="${j==i?'on':''}">${n}</span>`).join('')}</div>`};
+const kbars=(rows,g)=>{const mx=Math.max(...rows.map(r=>r[1]),1);return rows.map(([n,v,sub,lab])=>`<div class="br kbr"><span>${n}<small> ${sub}</small></span><div class="t"><i data-w="${(v/mx*100).toFixed(1)}" style="width:0;background:${g}"></i></div><b>${lab}</b></div>`).join('')};
+function openK(t){
+ if(!R0)return;LASTK=t;const r=R0,s=r.s,p=adj();let h='';const N=x=>trS(x);
+ if(t=='d'){const v=Math.round(p.x),li=v<30?0:v<50?1:v<70?2:3,lv=L(['fácil','moderada','exigente','muito difícil'],['easy','moderate','demanding','very hard'])[li],ex=L(['dá para começar com pouco e aprender pelo caminho','exige preparação e algum dinheiro, mas está ao alcance de uma pessoa determinada','precisa de capital, conhecimento ou licenças que poucos têm','só com capital forte, equipa e paciência para licenças'],['can be started with little, learning along the way','needs preparation and some money, but is within reach of a determined person','needs capital, know-how or licences that few people have','is only doable with strong capital, a team and patience for licences'])[li];
+  const rows=D.map(([k,n,w])=>[N(n),s[k]*w*10,`${s[k]}/10 · ${L('peso','weight')} ${Math.round(w*100)}%`,(s[k]*w*10).toFixed(1)+' pts']).sort((a,b)=>b[1]-a[1]);
+  h=`<div class="kh">${bigRing(v,'#8e54e9','#d35ac8')}<div><small>${L('Dificuldade para si','Difficulty for you')}</small><h2>${v}% · ${lv}</h2><p>${L(`A escala vai de <b>0%</b> (qualquer pessoa começa amanhã, sem dinheiro nem licenças) a <b>100%</b> (muito capital, licenças demoradas, conhecimento raro e equipa grande). Em ${v}%, esta ideia ${ex}.`,`The scale goes from <b>0%</b> (anyone can start tomorrow, with no money or licences) to <b>100%</b> (lots of capital, slow licences, rare know-how and a large team). At ${v}%, this idea ${ex}.`)}</p></div></div>${scale4(v,L(['Fácil<br>0–29%','Moderada<br>30–49%','Exigente<br>50–69%','Muito difícil<br>70–100%'],['Easy<br>0–29%','Moderate<br>30–49%','Demanding<br>50–69%','Very hard<br>70–100%']),[30,50,70])}
+  <h3>${L('Do mercado para si','From the market to you')}</h3>${r.dm!=r.dy?`<p>${L(`Para qualquer pessoa seria <b>${r.dm}%</b>. Para si é <b>${r.dy}%</b> porque já tem: ${r.assets.map(x=>esc(N(x))).join(', ')}.`,`For anyone it would be <b>${r.dm}%</b>. For you it is <b>${r.dy}%</b> because you already have: ${r.assets.map(x=>esc(N(x))).join(', ')}.`)}</p>${kbars([[L('Para qualquer pessoa','For anyone'),r.dm,'',r.dm+'%'],[L('Para si','For you'),r.dy,'',r.dy+'%']],'var(--gd)')}`:`<p>${L('Não indicou ativos. Abra o filtro "Foco, ativos e local" e marque o que já tem: cada ativo desconta pontos.','You did not mark any assets. Open the "Focus, assets and location" filter and tick what you have: each asset lowers the score.')}</p>`}
+  ${on.size?`<p>${L(`Com as alavancas ligadas passa a <b>${v}%</b> (antes ${r.dy}%).`,`With the levers on it becomes <b>${v}%</b> (before ${r.dy}%).`)}</p>`:''}
+  <h3>${L('O que mais pesa','What weighs most')}</h3><p>${L('Cada critério tem uma nota de 0 a 10 e um peso. Os de cima são os que mais tornam a ideia difícil.','Each criterion has a score from 0 to 10 and a weight. Those at the top make the idea hardest.')}</p>${kbars(rows,'var(--gd)')}`}
+ if(t=='p'){const v=Math.round(p.y),lv=L(['baixo','limitado','bom','alto'],['low','limited','good','high'])[v<30?0:v<50?1:v<70?2:3];
+  const FXL={fc:L(FX.fc,'money coming in every month, with good margins and little time to the first sale'),ra:L(FX.ra,'a lot of profit for the owner, even without a big company'),ve:L(FX.ve,'a company worth a lot that can be sold: contracts, recurring revenue and defence against copying'),mi:L(FX.mi,'reaching millions: a huge market and scale without equal cost')};
+  const rows=P.map(([k,n])=>[N(n),s[k]*W[foc][k]*10,`${s[k]}/10 · ${L('peso','weight')} ${Math.round(W[foc][k]*100)}%`,(s[k]*W[foc][k]*10).toFixed(1)+' pts']).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
+  h=`<div class="kh">${bigRing(v,'#4776e6','#47c6f5')}<div><small>${L('Potencial financeiro · foco','Financial potential · focus')} ${N(fname(foc))}</small><h2>${v}% · ${lv}</h2><p>${L(`A escala vai de <b>0%</b> (quase não dá dinheiro) a <b>100%</b> (muito dinheiro, a crescer sem que o custo cresça igual). O foco <b>${fname(foc)}</b> mede ${FXL[foc]}.`,`The scale goes from <b>0%</b> (barely makes money) to <b>100%</b> (lots of money, growing without costs growing as fast). The <b>${N(fname(foc))}</b> focus measures ${FXL[foc]}.`)}</p></div></div>${scale4(100-v,L(['Alto<br>70–100%','Bom<br>50–69%','Limitado<br>30–49%','Baixo<br>0–29%'],['High<br>70–100%','Good<br>50–69%','Limited<br>30–49%','Low<br>0–29%']),[31,51,71])}
+  <h3>${L('O que mais conta neste foco','What counts most in this focus')}</h3>${kbars(rows,'var(--gp)')}
+  <h3>${L('A mesma ideia noutros focos','The same idea under other focuses')}</h3><p>${L('Se o seu objetivo mudar, o potencial muda:','If your goal changes, the potential changes:')}</p>${kbars(FOC.map(([f,n])=>[N(n),r.pf[f],f==foc?L('· escolhido','· chosen'):'',r.pf[f]+'%']),'var(--gp)')}`}
+ if(t=='c'){const v=r.conf;
+  h=`<div class="kh">${bigRing(v,'#ff5f6d','#ffa45c')}<div><small>${L('Confiança da análise','Analysis confidence')}</small><h2>${v}% · ${L(['baixa','média','alta'],['low','medium','high'])[v<40?0:v<65?1:2]}</h2><p>${L('Mostra o quanto pode confiar nestas notas. Sobe quando a descrição traz <b>preço em MT, local, quem compra e o que já tem</b>, e quando as 3 rodadas da IA chegam a notas parecidas.','Shows how much you can trust these scores. It rises when the description includes <b>price in MT, location, who buys and what you already have</b>, and when the 3 AI rounds reach similar scores.')}</p></div></div>
+  <h3>${L('As rodadas','The rounds')}</h3><p>${r.src=='ai'?L(`A IA avaliou ${r.n} vez(es). O potencial em cada rodada:`,`The AI evaluated ${r.n} time(s). The potential in each round:`):L('Ainda é estimativa por regras. Prima Enter para a IA avaliar.','This is still a rule-based estimate. Press Enter for the AI to evaluate.')}</p><div class="rd3"><div class="ln"></div>${r.runs.map(x=>`<span class="rdot" data-l="${x}" style="left:50%"><b>${x}%</b></span>`).join('')}</div><p>${r.runs[r.runs.length-1]-r.runs[0]<=6?L('As rodadas concordam: a leitura é estável.','The rounds agree: the reading is stable.'):L('As rodadas discordam: falta informação para decidir.','The rounds disagree: more information is needed to decide.')}</p>
+  <h3>${L('Para subir a confiança','To raise confidence')}</h3><ul class="pl">${r.qs.map(x=>`<li>${x}</li>`).join('')||`<li>${L('Os dados indicados bastam.','The data given is enough.')}</li>`}</ul>`}
+ if(t=='q'){const q=quad(p.x,p.y),dy=Math.round(Math.abs(p.y-50)),dx=Math.round(Math.abs(p.x-50)),near=Math.min(dy,dx)<6;
+  const KQL={j:L(KQ.j,'Move fast: sell now and use the profit to build defences (brand, contracts, loyal customers) before competitors arrive.'),f:L(KQ.f,'Invest calmly in processes and a team: the barrier protects you. The risk is in the capital and the time to the first sale.'),r:L(KQ.r,'Good for extra income or for testing. To grow, raise the potential: recurring revenue, a higher price or your own sales channel.'),c:L(KQ.c,'Avoid growing only by adding people. Automate, productise the service or raise prices to get out of the price war.')};
+  h=`<small>${L('Quadrante','Quadrant')}</small><h2 style="margin:2px 0 10px">${N(QD[q][0])}</h2><div class="q2">${['j','f','r','c'].map(k=>`<div class="${k==q?'on':''}" style="background:linear-gradient(135deg,${QD[k][2][0]},${QD[k][2][1]})">${N(QD[k][0])}</div>`).join('')}<span class="qdot" data-x="${p.x}" data-y="${p.y}"></span><em class="ax ay">${L('Potencial ↑','Potential ↑')}</em><em class="ax axx">${L('Dificuldade →','Difficulty →')}</em></div>
+  <p><b>${L('O que significa:','What it means:')}</b> ${N(QD[q][1])}</p><p><b>${L('O que fazer:','What to do:')}</b> ${KQL[q]}</p><p>${L(`A ideia está a <b>${dy} pontos</b> da linha do potencial e a <b>${dx} pontos</b> da linha da dificuldade. ${near?'Está perto de mudar de quadrante: as alavancas podem fazê-la passar.':'Está bem dentro deste quadrante.'}`,`The idea is <b>${dy} points</b> from the potential line and <b>${dx} points</b> from the difficulty line. ${near?'It is close to changing quadrant: the levers can push it over.':'It is well inside this quadrant.'}`)}</p>`}
+ const d=$('kd');$('kdc').innerHTML=h;if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{d.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');d.querySelectorAll('.anr').forEach(e=>e.style.strokeDashoffset=e.dataset.o);d.querySelectorAll('[data-l]').forEach(e=>e.style.left=e.dataset.l+'%');d.querySelectorAll('.qdot').forEach(e=>{e.style.left=e.dataset.x+'%';e.style.bottom=e.dataset.y+'%'})}));
+}
+document.querySelector('.kp').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k)openK(k.dataset.k)});
+document.querySelector('.kp').addEventListener('keydown',e=>{const k=e.target.closest('[data-k]');if(k&&(e.key=='Enter'||e.key==' ')){e.preventDefault();openK(k.dataset.k)}});
+$('kx').addEventListener('click',()=>$('kd').close());
+$('kd').addEventListener('click',e=>{if(e.target==$('kd'))$('kd').close()});
+/* plano e números */
+let scen='realista',planBusy=false,lastPts=null;const MAN=Object.assign({investimento:0,fixos:0,preco:0,custo:0,vendas:0},MAN0||{});
+const SCN=[['conservador','Conservador'],['realista','Realista'],['otimista','Otimista']];
+const PF=[['investimento','Investimento inicial','MT'],['fixos','Custos fixos por mês','MT'],['preco','Preço médio por venda','MT'],['custo','Custo por venda','MT'],['vendas','Vendas por mês','un.']];
+const mt=n=>Math.round(n).toLocaleString('pt-PT')+' MT';
+const mtk=v=>{const a=Math.abs(v),s=v<0?'−':'';return s+(a>=1e6?(a/1e6).toFixed(1).replace('.',',')+' M':a>=1e3?Math.round(a/1e3)+' mil':Math.round(a))+' MT'};
+const curPlan=()=>PLANS[key($('txt').value.trim())];
+const curVals=()=>{const P=curPlan();return P?P.cen[scen]:MAN};
+function renderPlan(msg,err){
+ if(!$('plc'))return;const P=curPlan(),c=curVals();
+ let h=`<div class="ptop"><button class="plg" id="plg" type="button"${planBusy?' disabled':''}>${P?'Gerar de novo com IA':'Gerar plano com IA'}</button>${P?`<div class="scn">${SCN.map(([k,n])=>`<button type="button" data-s="${k}" class="${k==scen?'on':''}">${n}</button>`).join('')}</div>`:''}</div>`;
+ if(msg)h+=`<div class="pg pgp"><i id="ppf"></i><span>${msg}</span></div>`;
+ if(err)h+=`<p class="cap" style="color:#ff5f6d">${err}</p>`;
+ h+=`<p class="cap">${P?'Estimativas da IA em meticais, não dados reais. Altere qualquer valor e o resultado recalcula.':'Gere com IA ou preencha os valores à mão. Tudo em meticais (MT).'}</p>`;
+ h+=`<div class="pin">${PF.map(([k,n,u])=>`<label><span>${n}</span><span class="iw"><input id="pi-${k}" data-p="${k}" type="number" inputmode="numeric" min="0" step="any" value="${c[k]||''}" placeholder="0"><em>${u}</em></span></label>`).join('')}</div>`;
+ h+=`<div class="pres" id="pres"></div><h3>Dinheiro acumulado nos primeiros 12 meses</h3><p class="cap" style="margin:-4px 0 6px">As vendas sobem de 30% a 100% nos primeiros 6 meses.</p><svg id="pch" class="pch" role="img" aria-label="Dinheiro acumulado nos primeiros 12 meses"></svg>`;
+ if(P){h+=`<h3>Premissas</h3><ul class="pl">${P.prem.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Validação em 14 dias</h3><div class="vgrid"><div><small>Cliente ideal</small>${P.val.cliente}</div><div><small>Oferta de teste</small>${P.val.oferta}</div><div><small>Sinal para avançar</small>${P.val.meta}</div></div><h3>Plano de execução</h3><div class="fases">${P.fases.map((f,i)=>`<div><b>${i+1}. ${f.fase}</b><ul class="pl">${f.itens.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`}
+ $('plc').innerHTML=h;$('pls').textContent=P?'estimativas da IA':'sob pedido';calcPlan();
+}
+function calcPlan(){
+ if(!$('pres'))return;const c=curVals(),u=c.preco-c.custo,lu=c.vendas*u-c.fixos,be=u>0?Math.ceil(c.fixos/u):null;
+ let cash=-c.investimento,pb=null;const pts=[cash];for(let m=1;m<=12;m++){cash+=c.vendas*Math.min(1,.3+.7*(m-1)/5)*u-c.fixos;pts.push(cash);if(pb==null&&cash>=0&&c.investimento>0)pb=m}
+ const T=[['Margem bruta',c.preco?Math.round(u/c.preco*100)+'%':'—'],['Lucro por mês',c.vendas?mt(lu):'—'],['Ponto de equilíbrio',be!=null&&c.fixos?be+' vendas/mês':'—'],['Recupera o investimento',!c.investimento?'—':pb?`em ${pb} ${pb>1?'meses':'mês'}`:lu>0?`em ~${Math.ceil(c.investimento/lu)} meses`:'não recupera']];
+ $('pres').innerHTML=T.map(([n,v])=>`<div><small>${n}</small><b>${v}</b></div>`).join('');lastPts=pts;drawPlan(pts);
+}
+function drawPlan(pts){
+ const g=$('pch');if(!g)return;const w=g.clientWidth||600,h=200,m={l:74,r:12,t:12,b:28};
+ let mn=Math.min(0,...pts),mx=Math.max(0,...pts);if(mx==mn)mx=mn+1;
+ const X=i=>m.l+i/12*(w-m.l-m.r),Y=v=>m.t+(mx-v)/(mx-mn)*(h-m.t-m.b);
+ g.setAttribute('viewBox',`0 0 ${w} ${h}`);g.setAttribute('height',h);
+ const line=pts.map((v,i)=>X(i)+','+Y(v)).join(' ');
+ let o=`<path d="M${X(0)},${Y(0)} L${line.replace(/ /g,' L')} L${X(12)},${Y(0)}Z" fill="rgba(47,111,228,.12)"/>`;
+ o+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
+ o+=`<polyline class="pln" pathLength="1" points="${line}" fill="none" stroke="#2f6fe4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+ pts.forEach((v,i)=>o+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${v<0?'#ff5f6d':'#11b89a'}" stroke="var(--card)" stroke-width="2"/>`);
+ for(const i of[0,3,6,9,12])o+=`<text x="${X(i)}" y="${h-8}" font-size="11.5" text-anchor="middle" fill="var(--mute)">mês ${i}</text>`;
+ for(const v of[mx,0,mn])if(v==0||Math.abs(Y(v)-Y(0))>14)o+=`<text x="${m.l-8}" y="${Y(v)+4}" font-size="11.5" text-anchor="end" fill="var(--mute)">${mtk(v)}</text>`;
+ g.innerHTML=o;
+}
+const planPrompt=t=>`És um consultor financeiro para pequenos negócios em Moçambique. Respondes só com JSON válido, em português de Moçambique.
+Ideia: """${t}"""
+Local de venda: ${locName()}. Ativos: ${chips.length?chips.map(id=>AS.find(a=>a[0]==id)[1]).join(', '):'nenhum'}. Foco: ${fname(foc)}.
+Análise já feita (usa-a e não a contradigas): ${R0.resumo||''} Notas de 0 a 10: ${KEYS.map(k=>k+' '+R0.s[k]).join(', ')}. Capital inicial estimado: ${R0.kit.cap}.
+Estima valores em meticais (MT), realistas para o local, claramente como estimativas; não inventes estatísticas. Três cenários: conservador, realista e otimista. "vendas" = vendas por mês depois de estabilizar; "preco" e "custo" = por venda; "fixos" = renda, salários, energia e internet por mês; "investimento" = tudo antes de abrir, coerente com o capital estimado.
+"premissas": até 5 pressupostos que explicam os números (até 15 palavras cada).
+"validacao": teste de 14 dias antes de investir: cliente ideal, oferta de teste com preço, e o sinal numérico para avançar.
+"fases": Preparação, Validação, Operação e Crescimento, com 3 a 4 ações curtas cada (até 12 palavras).
+FORMATO: {"premissas":["..."],"cenarios":{"conservador":{"investimento":0,"fixos":0,"preco":0,"custo":0,"vendas":0},"realista":{...},"otimista":{...}},"validacao":{"cliente":"...","oferta":"...","meta":"..."},"fases":[{"fase":"Preparação","itens":["..."]},{"fase":"Validação","itens":["..."]},{"fase":"Operação","itens":["..."]},{"fase":"Crescimento","itens":["..."]}]}
+Responde só com o JSON.${LANG=='en'?EN_NOTE:''}`;
+function normPlan(j){
+ if(typeof j=='string')j=JSON.parse(j.slice(j.indexOf('{'),j.lastIndexOf('}')+1));
+ const num=v=>Math.max(0,Math.round(+v||0)),cen={};for(const[k]of SCN){const o=j?.cenarios?.[k]||{};cen[k]={};for(const[p]of PF)cen[k][p]=num(o[p])}
+ const v=j?.validacao||{};
+ return{cen,prem:arr(j.premissas).slice(0,5).map(esc),val:{cliente:esc(v.cliente||'—'),oferta:esc(v.oferta||'—'),meta:esc(v.meta||'—')},fases:arr(j.fases).slice(0,4).map(f=>({fase:esc(f?.fase||''),itens:arr(f?.itens).slice(0,5).map(esc)}))};
+}
+async function genPlan(){
+ if(!R0||planBusy)return;const t=$('txt').value.trim(),k=key(t);if(needLogin()){openAuth('Entre na sua conta para gerar o plano e os números.');return}
+ const sm=await getSM();if(!sm){renderPlan(null,'A IA não está disponível nesta vista: preencha os valores à mão.');return}
+ planBusy=true;renderPlan('A gerar plano e números com IA…');requestAnimationFrame(()=>{const f=$('ppf');if(f){f.style.transition='width 25s cubic-bezier(.1,.6,.3,1)';f.style.width='92%'}});
+ let err=null;try{PLANS[k]=normPlan(await ask(planPrompt(t),'default','plan'));scen='realista';const ks=Object.keys(PLANS);if(ks.length>6)delete PLANS[ks[0]];save();cloudSave()}catch(e){err=ERRM(e?.code)||'A IA não respondeu ('+esc(e?.code||e?.message||'erro')+'). Tente de novo.';if(e?.code=='login_required')openAuth(err)}
+ planBusy=false;if(key($('txt').value.trim())==k)renderPlan(null,err);
+}
+$('plc').addEventListener('click',e=>{if(e.target.closest('#plg')){genPlan();return}const b=e.target.closest('[data-s]');if(b){scen=b.dataset.s;renderPlan()}});
+$('plc').addEventListener('input',e=>{const i=e.target.closest('[data-p]');if(!i)return;const v=Math.max(0,+i.value||0),P=curPlan();(P?P.cen[scen]:MAN)[i.dataset.p]=v;calcPlan();save()});
+window.addEventListener('resize',()=>{if(lastPts&&$('pch'))drawPlan(lastPts)});
+$('loc').innerHTML=LOCS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('loc').value=loc;
+$('loc').addEventListener('change',e=>{loc=e.target.value;chipsDraw();update()});
+/* info dos quadrantes */
+const QI={j:['Dificuldade 0–50% · Potencial 50–100%','O melhor dos mundos: fácil de começar e com retorno alto.','Janela temporária: quando muitos percebem, a concorrência entra e as margens caem.'],f:['Dificuldade 50–100% · Potencial 50–100%','Exige trabalho, licenças ou capital alto antes da primeira receita.','Pouca concorrência. Com processos e IA, gera uma empresa valiosa e duradoura.'],r:['Dificuldade 0–50% · Potencial 0–50%','Fácil de começar, barreira baixa (agências, design, vídeo).','Sustenta o dono e a família, mas a escala é curta.'],c:['Dificuldade 50–100% · Potencial 0–50%','O pior dos mundos: difícil de operar e com pouco retorno.','Crescer exige mais gente e logística; a disputa vira preço.']};
+const tip=$('qtip');
+function showQ(k,el){const c=$('mapw').getBoundingClientRect(),b=el.getBoundingClientRect();tip.innerHTML=`<b style="color:${QD[k][2][0]}">${QD[k][0]}</b><small>${QI[k][0]}</small><p>${QI[k][1]}</p><p>${QI[k][2]}</p>`;tip.hidden=false;const tw=tip.offsetWidth,th=tip.offsetHeight;let x=b.left-c.left+(k=='j'||k=='r'?0:b.width-tw),y=k=='j'||k=='f'?b.bottom-c.top+8:b.top-c.top-th-8;tip.style.left=cl(x,0,c.width-tw)+'px';tip.style.top=Math.max(0,y)+'px'}
+const hideQ=()=>{tip.hidden=true};
+svg.addEventListener('mouseover',e=>{const g=e.target.closest('.qi');if(g)showQ(g.dataset.q,g)});
+svg.addEventListener('mouseout',e=>{if(e.target.closest('.qi')&&!e.relatedTarget?.closest?.('.qi'))hideQ()});
+svg.addEventListener('focusin',e=>{const g=e.target.closest('.qi');if(g)showQ(g.dataset.q,g)});
+svg.addEventListener('focusout',hideQ);
+svg.addEventListener('click',e=>{const g=e.target.closest('.qi');if(g){tip.hidden?showQ(g.dataset.q,g):hideQ()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')hideQ()});
+/* relatório PDF */
+const PDFLIB='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+let pdfP=null;const loadPDF=()=>pdfP||(pdfP=new Promise((ok,no)=>{if(window.jspdf)return ok();const s=document.createElement('script');s.src=PDFLIB;s.onload=ok;s.onerror=()=>{pdfP=null;no(new Error('biblioteca PDF não carregou'))};document.head.appendChild(s)}));
+const tx=s=>String(trS(String(s??''))).replace(/[—–−]/g,'-').replace(/…/g,'...').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[•·]/g,'·').replace(/×/g,'x').replace(/[^\x00-\xFF]/g,'').replace(/[ \t\r]+/g,' ').replace(/ ?\n ?/g,'\n').trim();
+const de=s=>{const t=document.createElement('textarea');t.innerHTML=s||'';return t.value};
+const liB=root=>[...(root?.children||[])].filter(l=>l.tagName=='LI'&&!l.classList.contains('empty')).map(li=>{const b=li.querySelector(':scope>b'),sp=b?.querySelector('span');return[b?b.childNodes[0].textContent:'',sp?.textContent||'',b?li.textContent.slice(b.textContent.length):li.textContent]});
+function buildPDF(){
+ const{jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4'}),r=R0,R=r.rep,W0=210,M=16,CW=W0-2*M;
+ const IND=[76,99,173],INK=[40,44,60],MU=[120,126,145],LN=[222,225,232],SOFT=[238,240,245];
+ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const font=(sz,st='normal',c=INK)=>{d.setFont('helvetica',st);d.setFontSize(sz);d.setTextColor(...c)};
+ let y=0;
+ const foot=()=>{const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFillColor(...IND);d.roundedRect(M,283,CW,9,4.5,4.5,'F');font(8,'normal',[255,255,255]);d.text(tx('TIHLO · Business Decision Intelligence'),M+6,288.7);d.text(`Página ${i} de ${n}`,W0-M-6,288.7,{align:'right'});font(7,'normal',MU);d.text(tx('Estimativas para apoiar a decisão; não substituem dados reais nem aconselhamento profissional.'),W0/2,279,{align:'center'})}};
+ const need=h=>{if(y+h>272){d.addPage();y=18}};
+ const head=t=>{need(16);y+=4;d.setFillColor(...IND);d.rect(M,y-3.6,1.6,5,'F');font(12,'bold',IND);d.text(tx(t),M+4.5,y);y+=6};
+ const para=(t,sz=9.5,c=INK,st='normal')=>{font(sz,st,c);const L=d.splitTextToSize(tx(t),CW);for(const l of L){need(5);d.text(l,M,y);y+=sz*.42}y+=1.5};
+ /* tabela: cols=[[título,largura,alinhamento]] */
+ const table=(cols,rows)=>{const hh=8;need(hh+8);d.setFillColor(...SOFT);d.roundedRect(M,y,CW,hh,2.5,2.5,'F');font(8,'bold',MU);let x=M;for(const[c,w,a]of cols){d.text(tx(c).toUpperCase(),a=='right'?x+w-3:x+3,y+5.3,{align:a||'left'});x+=w}y+=hh+1;
+  for(const row of rows){font(9);const cells=row.map((v,i)=>d.splitTextToSize(tx(v),cols[i][1]-6)),h=Math.max(...cells.map(c=>c.length))*4+3.4;need(h);x=M;cells.forEach((c,i)=>{const[,w,a,col]=cols[i];const cc=typeof col=='function'?col(row[i]):null;font(9,i==0||cc?'bold':'normal',cc||INK);c.forEach((l,j)=>d.text(l,a=='right'?x+w-3:x+3,y+4.6+j*4,{align:a||'left'}));x+=w});y+=h;d.setDrawColor(...LN);d.setLineWidth(.2);d.line(M,y,M+CW,y)}y+=3};
+ /* cabeçalho */
+ d.setFillColor(...IND);d.rect(0,0,W0,64,'F');d.setFillColor(98,120,190);d.circle(W0-8,4,38,'F');d.setFillColor(...IND);d.circle(W0-8,4,24,'F');
+ d.setFillColor(181,211,251);d.circle(M+7,17,7,'F');d.setFillColor(...IND);d.setDrawColor(...IND);d.setLineWidth(2.2);d.line(M+4,20,M+0.5,23.5);d.setFillColor(255,255,255);d.circle(M+7.3,15.6,3.4,'F');d.setFillColor(11,108,242);d.circle(M+7.3,15.6,2.3,'F');d.ellipse(M+7.6,22.3,4,1.9,'F');
+ font(19,'bold',[255,255,255]);d.text('TIHLO',M+17,17.5);font(8,'normal',[214,222,246]);d.text('Business Decision Intelligence',M+17,22.5);
+ const dt=new Date(),ds=`${String(dt.getDate()).padStart(2,'0')}.${String(dt.getMonth()+1).padStart(2,'0')}.${dt.getFullYear()}`;
+ font(9,'bold',[255,255,255]);d.text(tx('RELATÓRIO DE AVALIAÇÃO'),W0-M,14,{align:'right'});font(8.5,'normal',[214,222,246]);d.text(`Data: ${ds}`,W0-M,19.5,{align:'right'});d.text(tx(`Local: ${locName()} · Foco: ${fname(foc)}`),W0-M,24,{align:'right'});d.text(tx(`Fonte: ${r.src=='ai'?'IA, '+r.n+' rodadas':'regras locais'}`),W0-M,28.5,{align:'right'});
+ font(8.5,'normal',[214,222,246]);d.text('Ideia avaliada',M,36);font(10.5,'bold',[255,255,255]);d.splitTextToSize(tx($('txt').value),CW).slice(0,3).forEach((l,i)=>d.text(l,M,41.5+i*4.8));
+ /* cartão de indicadores */
+ y=54;d.setFillColor(...SOFT);d.setDrawColor(...LN);d.setLineWidth(.3);d.roundedRect(M,y,CW,24,5,5,'FD');
+ const KP=[['Dificuldade',R.x+'%'],['Potencial',R.y+'%'],['Confiança',R.conf+'%'],['Nota geral',R.ng+'% '+['Mau','Razoável','Bom','Excelente'][R.bi]],['Quadrante',QD[R.q][0]]],cw=CW/5;
+ KP.forEach(([n,v],i)=>{const cx=M+cw*i+cw/2;if(i)d.line(M+cw*i,y+5,M+cw*i,y+19);font(7.5,'bold',MU);d.text(tx(n).toUpperCase(),cx,y+8.5,{align:'center'});font(i==4?9:13,'bold',i==4?hex(QD[R.q][2][0]):INK);d.splitTextToSize(tx(v),cw-4).slice(0,2).forEach((l,j)=>d.text(l,cx,y+15.5+j*4,{align:'center'}))});
+ y+=31;
+ /* veredicto */
+ const vc=hex(getComputedStyle($('vdc')).backgroundColor.match(/\d+/g).slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join('').replace(/^/,'#'));
+ const vt=d.splitTextToSize(tx($('vdc').querySelector('span')?.textContent),CW-56);const vh=Math.max(12,vt.length*4.3+6);
+ d.setFillColor(...vc);d.roundedRect(M,y,CW,vh,4,4,'F');font(13,'bold',[255,255,255]);d.text(R.dc,M+5,y+vh/2+1.6);font(9.5,'normal',[255,255,255]);vt.forEach((l,i)=>d.text(l,M+50,y+vh/2-(vt.length-1)*2.15+1.3+i*4.3));y+=vh+7;
+ /* mapa + resumo */
+ const sz=62,mx=M,my=y;const QC={j:[253,228,240],f:[226,228,252],r:[220,245,236],c:[255,231,226]};
+ for(const[k,cx,cy]of[['j',0,0],['f',1,0],['r',0,1],['c',1,1]]){d.setFillColor(...QC[k]);d.roundedRect(mx+cx*sz/2+.6,my+cy*sz/2+.6,sz/2-1.2,sz/2-1.2,2.5,2.5,'F');font(6.3,'bold',hex(QD[k][2][0]));d.text(tx(QD[k][0]),mx+cx*sz/2+(cx?sz/2-2.6:2.6),my+cy*sz/2+(cy?sz/2-2.8:5),{align:cx?'right':'left'})}
+ const px=mx+R.x/100*sz,py=my+(100-R.y)/100*sz;d.setDrawColor(...MU);d.setLineDashPattern([.8,.8],0);d.setLineWidth(.2);d.line(px,py,px,my+sz);d.line(mx,py,px,py);d.setLineDashPattern([],0);d.setFillColor(255,255,255);d.circle(px,py,2.6,'F');d.setFillColor(47,111,228);d.circle(px,py,1.8,'F');
+ font(7,'normal',MU);d.text('Dificuldade',mx+sz/2,my+sz+4.5,{align:'center'});d.text('Potencial',mx-2,my+sz/2,{angle:90,align:'center'});
+ let ry=my+3;const rx=M+sz+10,rw=CW-sz-10;
+ const meter=(n,v,lab,txt)=>{font(9,'bold');d.text(tx(n),rx,ry);font(9,'bold',IND);d.text(tx(lab),rx+rw,ry,{align:'right'});ry+=2.5;d.setFillColor(...SOFT);d.roundedRect(rx,ry,rw,2.6,1.3,1.3,'F');d.setFillColor(...IND);d.roundedRect(rx,ry,Math.max(2.6,rw*v/100),2.6,1.3,1.3,'F');ry+=6.5;if(txt){font(8.3,'normal',MU);d.splitTextToSize(tx(txt),rw).slice(0,3).forEach(l=>{d.text(l,rx,ry);ry+=3.7});ry+=2.5}};
+ meter('Nota geral',R.ng,R.ng+'%','');meter('Longevidade',R.lg,R.lg+'%',$('lgt').textContent);meter('Independência do dono',R.ind,$('inv').textContent,$('int').textContent);
+ y=Math.max(my+sz+9,ry+2);
+ if($('rs').textContent.trim()){head('Resumo');para($('rs').textContent)}
+ head('Critérios');
+ table([['Critério',74],['Grupo',38],['Nota',30,'right'],['Peso no foco',CW-142,'right']],[...D.map(([k,n])=>[n,'Dificuldade',r.s[k]+'/10','-']),...P.map(([k,n])=>[n,'Potencial',r.s[k]+'/10',Math.round(W[foc][k]*100)+'%'])]);
+ const lc=v=>({'média':[240,165,58],medium:[240,165,58],elevado:[255,95,109],high:[255,95,109],moderado:[240,165,58],moderate:[240,165,58],baixo:[17,184,154],low:[17,184,154]})[v]||null;
+ const why=liB($('why'));if(why.length){head('Diagnóstico');table([['Ponto-chave',46],['Nível',24],['Leitura',CW-70]],why.map(w=>[w[0],w[1],w[2]]))}
+ const mz=[...$('mz').querySelectorAll('.mzr')].map(e=>[e.querySelector('.hd span').textContent,e.querySelector('.v').textContent,e.querySelector('p')?.textContent||'']);
+ if(mz.length){head('Mercado Nacional');table([['Fator',52],['Peso',20,'right',v=>/^[−-]/.test(v)?[255,95,109]:/^\+/.test(v)?[17,184,154]:null],['Nota',CW-72]],mz)}
+ const fl=liB($('fl'));if(fl.length){head('Riscos críticos');table([['Risco',70],['Nível',26,'left',lc],['Como reduzir',CW-96]],fl.map(x=>[x[0],x[1],x[2].replace(/^Como reduzir:\s*/,'')]))}
+ const lv=[...$('lv').querySelectorAll('li:not(.empty)')].map(li=>{const sp=li.querySelector('button>span:last-child');return[sp?.childNodes[0]?.textContent||li.textContent,sp?.querySelector('em')?.textContent||'']});
+ if(lv.length){head('Alavancas');table([['Mudança',CW-60],['Efeito',60]],lv)}
+ const K=r.kit;head('O básico para começar');para('Capital inicial estimado: '+$('kcap').querySelector('b')?.textContent,10,INK,'bold');
+ const kr=[['Registos e licenças',K.lic],['Equipa',K.eq],['Ferramentas',K.fer],['Primeiros passos',K.pas]].filter(x=>x[1].length).map(([n,a])=>[n,a.map((v,i)=>(n=='Primeiros passos'?(i+1)+'. ':'- ')+trS(de(v))).join('\n')]);
+ if(kr.length)table([['Área',46],['O que precisa',CW-46]],kr.map(([n,v])=>[n,v]));
+ const c=curVals();if(c.preco||c.investimento||c.vendas){const P0=curPlan();head('Plano e números'+(P0?' · cenário '+scen:''));
+  table([['Valor',CW-60],['Montante',60,'right']],PF.map(([k,n,u])=>[n,(c[k]||0).toLocaleString('pt-PT')+' '+u]));
+  table([['Resultado',CW-60],['Valor',60,'right']],[...$('pres').children].map(e=>[e.querySelector('small').textContent,e.querySelector('b').textContent]));
+  if(P0){if(P0.prem.length){head('Premissas');P0.prem.forEach(p=>para('- '+de(p),9))}head('Validação em 14 dias');table([['Item',46],['Detalhe',CW-46]],[['Cliente ideal',de(P0.val.cliente)],['Oferta de teste',de(P0.val.oferta)],['Sinal para avançar',de(P0.val.meta)]]);
+   if(P0.fases.length){head('Plano de execução');table([['Fase',40],['Ações',CW-40]],P0.fases.map(f=>[de(f.fase),f.itens.map(x=>'- '+de(x)).join('\n')]))}}}
+ foot();return d.output('blob');
+}
+async function genPDF(){
+ const b=$('pdf'),m=$('pdfm');if(!R0){m.textContent='Escreva e analise uma ideia primeiro.';return}
+ if(needLogin()){openAuth('Entre na sua conta para gerar o relatório PDF.');return}
+ b.disabled=true;m.textContent='A preparar o relatório…';
+ try{await loadPDF();const blob=buildPDF(),nm=L('TIHLO-relatorio-','TIHLO-report-')+(kw($('txt').value)||'ideia').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.pdf';
+  const dl=window.claude?.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]):null;
+  if(!dl){window.__lastPDF=blob;if(window.claude){m.textContent='O download só funciona com a página aberta no Claude.';return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);m.textContent='Relatório descarregado.';return}
+  await dl.save({filename:nm,data:blob});m.textContent='Relatório guardado.';
+ }catch(e){m.textContent=e?.code=='declined'?'Download cancelado.':e?.code=='rate_limited'?'Aguarde um momento e tente de novo.':'Não foi possível gerar o PDF ('+(e?.code||e?.message||'erro')+').'}
+ finally{b.disabled=false}
+}
+$('pdf').addEventListener('click',genPDF);
+/* conta, nuvem e servidor da IA */
+let CFG=null,SBC=null,USER=null,LASTK=null;
+const SBLIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
+const loadJS=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('script'));document.head.appendChild(s)});
+const token=async()=>SBC?(await SBC.auth.getSession()).data.session?.access_token||null:null;
+async function api(path,body){
+ const h={'Content-Type':'application/json'},tk=await token();if(tk)h.Authorization='Bearer '+tk;
+ let r;try{r=await fetch(path,{method:'POST',headers:h,body:JSON.stringify(body)})}catch(e){throw{code:'network'}}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.code||'http_'+r.status};return j;
+}
+const serverSM=(p,o)=>api('/api/analyze',{prompt:p,tier:o?.modelTier||'default',kind:o?.kind||'analysis'});
+const needLogin=()=>CFG?.auth&&!USER;
+const ERRM=c=>({anon_limit:'Já usou as análises grátis de hoje. Crie uma conta grátis para continuar.',login_required:'Entre na sua conta para gerar o plano e os números.',daily_limit:'Atingiu o limite diário de análises. Tente amanhã.',rate_limited:'Muitas análises seguidas. Tente daqui a um minuto.',network:'Não foi possível ligar ao servidor.',ai_not_configured:'A IA ainda não está configurada no servidor.'})[c];
+/* sha-256 da chave da análise, para guardar sem repetir */
+const kh=async k=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))|0;return 'h'+h}};
+async function cloudSave(){
+ if(!SBC||!USER||!R0||R0.src!='ai')return;const t=$('txt').value.trim(),k=key(t);if(!AIC[k])return;
+ setSync(L('A guardar…','Saving…'));
+ const row={user_id:USER.id,kh:await kh(k),idea:t,focus:foc,chips:[...chips],loc,lang:LANG,result:AIC[k],plan:PLANS[k]||null,summary:{...(R0.rep||{}),kw:R0.kw,qn:QD[R0.rep?.q||'r'][0]},updated_at:new Date().toISOString()};
+ const{error}=await SBC.from('analyses').upsert(row,{onConflict:'user_id,kh'});
+ setSync(error?L('Não foi possível guardar.','Could not save.'):L('Guardado na nuvem','Saved to the cloud'));if(error)console.warn(error);
+}
+function setSync(m){const e=$('sync');if(e){e.textContent=m||'';e.hidden=!m}}
+/* diálogo de conta */
+let authMode='in';
+function openAuth(reason,mode){
+ authMode=mode||'in';$('aum').textContent=reason||'Crie uma conta grátis para guardar as análises na nuvem, gerar o plano e o relatório e continuar noutro aparelho.';$('aus').textContent='';drawAuth();
+ const d=$('auth');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
+}
+function drawAuth(){
+ const me=USER&&authMode!='reset';$('auf').hidden=!!me||authMode=='newpw';$('aun').hidden=authMode!='newpw';$('aume').hidden=!me;
+ if(me)$('auem').textContent=USER.email||'';
+ $('aut-in').classList.toggle('on',authMode=='in');$('aut-up').classList.toggle('on',authMode=='up');
+ $('aub').textContent=authMode=='up'?'Criar conta':'Entrar';$('aupw').autocomplete=authMode=='up'?'new-password':'current-password';
+ $('aum').hidden=!!me||authMode=='newpw';$('autabs').hidden=!!me||authMode=='newpw';
+}
+function drawAcct(){
+ const b=$('acct');if(!CFG?.auth){b.hidden=true;$('hbtn').hidden=true;return}
+ b.hidden=false;$('hbtn').hidden=!USER;
+ if(USER){b.classList.add('me');b.innerHTML=`<span class="av">${esc((USER.email||'?')[0].toUpperCase())}</span>`;b.title=USER.email||'';b.setAttribute('aria-label',USER.email||'Conta')}
+ else{b.classList.remove('me');b.textContent='Entrar';b.removeAttribute('title');b.setAttribute('aria-label','Entrar')}
+}
+async function initCloud(){
+ if(window.claude?.use)return;/* dentro do Claude usa a IA e o download do Claude */
+ try{const r=await fetch('/api/config',{cache:'no-store'});if(r.ok)CFG=await r.json()}catch(e){}
+ if(!CFG)return;
+ if(CFG.ai){SM=serverSM;hint()}
+ if(CFG.supabaseUrl&&CFG.supabaseAnonKey){
+  try{await loadJS(SBLIB);SBC=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);CFG.auth=true}catch(e){console.warn('supabase',e)}
+  if(SBC){
+   USER=(await SBC.auth.getSession()).data.session?.user||null;
+   SBC.auth.onAuthStateChange((ev,ses)=>{const was=USER;USER=ses?.user||null;drawAcct();if($('auth').open)drawAuth();
+    if(ev=='PASSWORD_RECOVERY')openAuth('', 'newpw');
+    if(!was&&USER){cloudSave();if($('auth').open&&authMode!='newpw')$('auth').close()}});
+  }
+ }
+ drawAcct();
+}
+$('aut-in').addEventListener('click',()=>{authMode='in';drawAuth()});
+$('aut-up').addEventListener('click',()=>{authMode='up';drawAuth()});
+$('auf').addEventListener('submit',async e=>{e.preventDefault();if(!SBC)return;const em=$('auem-i').value.trim(),pw=$('aupw').value,s=$('aus');$('aub').disabled=true;s.textContent='';
+ try{if(authMode=='up'){if(pw.length<6){s.textContent='Mínimo 6 caracteres.';return}const{error,data}=await SBC.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin}});if(error)throw error;if(!data.session)s.textContent='Conta criada. Confirme o e-mail que lhe enviámos e depois entre.'}
+  else{const{error}=await SBC.auth.signInWithPassword({email:em,password:pw});if(error)throw error}}
+ catch(err){s.textContent=/invalid login/i.test(err.message)?'E-mail ou palavra-passe errados.':err.message}finally{$('aub').disabled=false}});
+$('aufg').addEventListener('click',async()=>{const em=$('auem-i').value.trim(),s=$('aus');if(!em){s.textContent='Escreva o e-mail primeiro.';return}const{error}=await SBC.auth.resetPasswordForEmail(em,{redirectTo:location.origin});s.textContent=error?error.message:'Enviámos um link para repor a palavra-passe.'});
+$('aun').addEventListener('submit',async e=>{e.preventDefault();const pw=$('aunp').value,s=$('aus');if(pw.length<6){s.textContent='Mínimo 6 caracteres.';return}const{error}=await SBC.auth.updateUser({password:pw});s.textContent=error?error.message:L('Palavra-passe alterada.','Password changed.');if(!error){authMode='in';drawAuth()}});
+$('auo').addEventListener('click',async()=>{await SBC?.auth.signOut();$('auth').close()});
+$('aux').addEventListener('click',()=>$('auth').close());
+$('acct').addEventListener('click',()=>openAuth());
+/* histórico */
+async function openHist(){
+ if(!USER){openAuth('Entre na sua conta para ver o histórico.');return}
+ const d=$('hist');$('hl').innerHTML=`<p class="empty">${L('A carregar…','Loading…')}</p>`;if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
+ const{data,error}=await SBC.from('analyses').select('id,idea,focus,chips,loc,lang,summary,updated_at').order('updated_at',{ascending:false}).limit(100);
+ if(error){$('hl').innerHTML=`<p class="empty">${esc(error.message)}</p>`;return}
+ $('hl').innerHTML=data.length?data.map(x=>{const s=x.summary||{},dt=new Date(x.updated_at);return`<li data-id="${esc(x.id)}"><button type="button" class="ho"><b>${esc(x.idea.slice(0,90))}${x.idea.length>90?'…':''}</b><span>${esc(trS(s.qn||''))}${s.ng!=null?' · '+s.ng+'%':''}${s.dc?' · '+esc(trS(s.dc)):''} · ${dt.toLocaleDateString(LANG=='en'?'en-GB':'pt-PT')}</span></button><button type="button" class="hd" aria-label="Apagar">×</button></li>`}).join(''):`<p class="empty">Ainda não tem análises guardadas.</p>`;
+}
+$('hbtn').addEventListener('click',openHist);
+$('hx').addEventListener('click',()=>$('hist').close());
+$('hist').addEventListener('click',async e=>{
+ if(e.target==$('hist')){$('hist').close();return}
+ const li=e.target.closest('li[data-id]');if(!li)return;const id=li.dataset.id;
+ if(e.target.closest('.hd')){li.classList.add('cf');li.querySelector('.hd').outerHTML=`<span class="hcf">${L('Apagar esta análise?','Delete this analysis?')} <button type="button" class="hy">${L('Sim, apagar','Yes, delete')}</button><button type="button" class="hn">${L('Cancelar','Cancel')}</button></span>`;return}
+ if(e.target.closest('.hn')){openHist();return}
+ if(e.target.closest('.hy')){const{error}=await SBC.from('analyses').delete().eq('id',id);if(error)alertBox(error.message);openHist();return}
+ if(e.target.closest('.ho')){const{data,error}=await SBC.from('analyses').select('*').eq('id',id).single();if(error||!data)return;
+  $('txt').value=data.idea;foc=data.focus||'ve';chips=data.chips||[];loc=data.loc||'';$('loc').value=loc;
+  const prev=LANG;LANG=data.lang||'pt';const k=key(data.idea);LANG=prev;AIC[k]=data.result;if(data.plan)PLANS[k]=data.plan;
+  on.clear();chipsDraw();update();save();$('hist').close();window.scrollTo({top:0,behavior:'smooth'})}
+});
+const alertBox=m=>{setSync(m)};
+$('nova').addEventListener('click',()=>{$('txt').value='';on.clear();update();$('hist').close();$('txt').focus()});
+/* língua */
+function setLang(l){
+ LANG=l=='en'?'en':'pt';try{localStorage.setItem('tihlo.lang',LANG)}catch(e){}
+ document.documentElement.lang=LANG=='en'?'en':'pt-MZ';document.title=L('TIHLO · Avaliador de negócios','TIHLO · Business evaluator');
+ document.querySelectorAll('#lng button').forEach(b=>{b.classList.toggle('on',b.dataset.l==LANG);b.setAttribute('aria-pressed',b.dataset.l==LANG)});
+ trTree(document.body);trAttr($('txt'));chipsDraw();focs();update(true);hint();frame();if($('kd').open&&LASTK)openK(LASTK);if($('hist').open)openHist();drawAcct();
+}
+$('lng').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!=LANG)setLang(b.dataset.l)});
+setLang(LANG);initCloud();
+if('serviceWorker' in navigator&&!window.claude&&location.protocol=='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
