@@ -1,13 +1,20 @@
-// Teste local do /api/analyze sem gastar: chaves falsas → deve responder "ai_not_configured".
-process.env.GEMINI_API_KEY ||= 'chave-falsa-gemini';
-process.env.GROQ_API_KEY ||= 'chave-falsa-groq';
-const { default: handler } = await import('../api/analyze.js');
-const { default: config } = await import('../api/config.js');
-const run = (h, body) => new Promise((ok) => {
-  const res = { h: {}, setHeader(k, v) { this.h[k] = v }, status(c) { this.c = c; return this }, json(j) { ok([this.c, j]) } };
-  h({ method: 'POST', headers: {}, body }, res);
-});
-console.log('config:', await run(config, {}));
-console.log('curto:', await run(handler, { prompt: 'oi' }));
-console.log('plano sem conta:', await run(handler, { prompt: 'x'.repeat(40), kind: 'plan' }));
-console.log('chaves falsas:', await run(handler, { prompt: 'Responde só com o JSON {"ok":true}', tier: 'quick' }));
+// Teste local das rotas da IA sem gastar: chaves falsas → "ai_not_configured".
+// node tools/test-api.mjs
+import worker from '../worker.js';
+const env = { GEMINI_API_KEY: 'chave-falsa-gemini', ASSETS: { fetch: () => new Response('site') } };
+const call = async (path, body) => {
+  const r = await worker.fetch(new Request('https://tihlo.test' + path, body ? { method: 'POST', body: JSON.stringify(body) } : {}), env);
+  return [r.status, await r.text()];
+};
+console.log('Cloudflare config:', await call('/api/config'));
+console.log('Cloudflare página:', await call('/'));
+console.log('Cloudflare curto:', await call('/api/analyze', { prompt: 'oi' }));
+console.log('Cloudflare plano sem conta:', await call('/api/analyze', { prompt: 'x'.repeat(40), kind: 'plan' }));
+console.log('Cloudflare chave falsa:', await call('/api/analyze', { prompt: 'Responde só com o JSON {"ok":true}' }));
+console.log('Cloudflare sem chave:', await worker.fetch(new Request('https://tihlo.test/api/config'), { ASSETS: env.ASSETS }).then((r) => r.text()));
+
+process.env.GEMINI_API_KEY = 'chave-falsa-gemini';
+const { default: vercel } = await import('../api/analyze.js');
+const res = await new Promise((ok) => vercel({ method: 'POST', headers: {}, body: { prompt: 'Responde só com o JSON {"ok":true}' } },
+  { setHeader() {}, status(c) { this.c = c; return this; }, json(j) { ok([this.c, j]); } }));
+console.log('Vercel chave falsa:', res);

@@ -10,7 +10,9 @@ Avaliador de ideias de negócio para Moçambique. Dá uma nota de **Dificuldade*
 | Parte | Onde | O quê |
 | --- | --- | --- |
 | Página | `index.html`, `i18n-en.js` | A app inteira (HTML, CSS e JS) e o dicionário inglês |
-| IA | `api/analyze.js`, `api/_ai.js` | Função de servidor que chama a IA (Gemini ou Groq, grátis; Claude, pago, opcional). As chaves nunca vão para a página |
+| IA | `lib/core.js` | O servidor da IA (Gemini ou Groq, grátis) e o contador diário. As chaves nunca vão para a página |
+| Cloudflare | `functions/` (Pages), `worker.js` + `wrangler.jsonc` (Workers) | As rotas `/api/config` e `/api/analyze` no Cloudflare |
+| Vercel | `api/` | As mesmas rotas no Vercel, com o Claude (pago) como opção |
 | Configuração | `api/config.js` | Diz à página se a IA e as contas estão ligadas |
 | Contas e histórico | Supabase | Login por e-mail e a tabela `analyses`. Cada pessoa só vê as suas análises |
 | Base de dados | `supabase/schema.sql` | Tabelas, regras de acesso e o contador diário |
@@ -37,7 +39,27 @@ Avaliador de ideias de negócio para Moçambique. Dá uma nota de **Dificuldade*
 Basta uma das duas. Com as duas, quando o Gemini atingir o limite do dia, o Groq responde.
 No plano grátis do Gemini, o Google pode usar os textos para melhorar os produtos dele: avise que não se escrevam dados pessoais.
 
-### 3. Vercel (o site)
+### 3. Cloudflare (o site)
+O repositório já está ligado ao Cloudflare: cada `git push` publica sozinho.
+
+**Pôr a chave da IA**
+1. Entre em https://dash.cloudflare.com.
+2. No menu da esquerda: **Workers & Pages** (em alguns painéis: **Compute → Workers & Pages**). Clique no projeto **tihlo**.
+3. Separador **Settings**, depois:
+   - projeto **Pages**: **Variables and Secrets** (ou *Environment variables*), em **Production**;
+   - projeto **Worker**: **Variables and Secrets**.
+4. **Add** → tipo **Secret** → nome `GEMINI_API_KEY` → cole a chave → **Save** (ou **Deploy**).
+5. Publique de novo para a chave entrar:
+   - Pages: **Deployments** → na publicação de cima, **⋯ → Retry deployment**;
+   - Worker: ao guardar já publica; se não, **Deployments → Deploy** ou um novo `git push`.
+
+Teste: abra `https://<o-seu-site>/api/config`. Deve aparecer `"ai":true`.
+
+**Definições de build** (Settings → Build), se pedir: *Build command* vazio, *Build output directory* `/` (Pages) ou nada (Worker).
+
+As outras variáveis (Supabase, `IP_SALT`, `GROQ_API_KEY`) põem-se no mesmo sítio, com os mesmos nomes da tabela abaixo. O Claude pago só funciona na versão Vercel.
+
+### 3b. Vercel (alternativa ao Cloudflare)
 1. Crie conta em https://vercel.com com o GitHub e faça **Add New → Project → Import** deste repositório.
 2. Em **Environment Variables** ponha:
 
@@ -54,7 +76,7 @@ Opcionais: `ANTHROPIC_API_KEY` (Claude, pago), `AI_PROVIDERS` (ordem, por omiss�
 
 **Depois de mudar uma variável no Vercel, faça Deployments → ⋯ → Redeploy**: as variáveis só entram numa publicação nova.
 
-3. Prima **Deploy**. O endereço fica algo como `tihlo.vercel.app`. Volte ao passo 1.3 e ponha este endereço no Supabase.
+3. Prima **Deploy**. O endereço fica algo como `tihlo.vercel.app` (no Cloudflare, `tihlo.pages.dev` ou `tihlo.<nome>.workers.dev`). Volte ao passo 1.3 e ponha este endereço no Supabase.
 
 Cada `git push` para `main` publica a nova versão sozinho.
 
@@ -70,7 +92,7 @@ Abre em http://localhost:3000.
 
 ## Notas
 - **Modelo**: com o Gemini ou o Groq não há custos nem se gastam os seus créditos da Claude. Cada análise faz 1 pedido. Se quiser mais qualidade, ponha `ANTHROPIC_API_KEY` (pago): o Claude Opus 5.5 faz 3 rodadas por análise e, se recusar um pedido, a Anthropic responde com outro modelo.
-- **"A IA ainda não está configurada no servidor"**: falta a chave no Vercel, a chave está errada, ou não fez Redeploy depois de a pôr. Os detalhes aparecem em Vercel → o projeto → **Logs**, nas linhas `[IA]`.
+- **"A IA ainda não está configurada no servidor"**: falta a chave no Cloudflare (ou no Vercel), a chave está errada, ou não publicou de novo depois de a pôr. Abra `/api/config` no site: `"ai":false` = a chave não chegou. Os detalhes aparecem nos registos (Cloudflare: o projeto → **Logs** / *Real-time logs*; Vercel: **Logs**), nas linhas `[IA]`.
 - **Supabase**: em Authentication → Sign In / Providers → Email, deixe *Confirm email* ligado, para evitar contas falsas.
 - **Dentro do Claude** a mesma `index.html` continua a funcionar como artifact: usa a IA do Claude e esconde o login.
 - **Segredos**: o `.env` está no `.gitignore`. Só `.env.example`, sem valores, vai para o GitHub.

@@ -1,0 +1,13 @@
+// Configuração do Cloudflare Workers. (Num projeto Cloudflare Pages este ficheiro é ignorado e vale a pasta functions/.)
+{
+  "name": "tihlo",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}
