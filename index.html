@@ -498,7 +498,7 @@ let smP=null;function getSM(){if(SM)return Promise.resolve(SM);if(!window.claude
 getSM().then(()=>hint());
 const ask=async(p,tier='default',kind='analysis')=>{if(typeof SM.json=='function')return SM.json(p,{modelTier:tier});const r=await SM(p,{modelTier:tier,kind});return r.text};
 function prog(v,d){const f=$('pgf');if(!f)return;f.style.transition=`width ${d??.4}s cubic-bezier(.2,.7,.3,1)`;f.style.width=v+'%'}
-function hint(msg){$('hint').textContent=msg||(R0?.src=='ai'?`Análise da IA concluída · ${R0.n} rodadas`:SM?'Pré-visualização · prima Enter para analisar com IA':(window.claude?'Pré-visualização por regras · a IA funciona dentro do Claude':'Pré-visualização por regras · IA indisponível'))}
+function hint(msg){$('hint').textContent=msg||(R0?.src=='ai'?(R0.n==1?'Análise da IA concluída':`Análise da IA concluída · ${R0.n} rodadas`):SM?'Pré-visualização · prima Enter para analisar com IA':(window.claude?'Pré-visualização por regras · a IA funciona dentro do Claude':'Pré-visualização por regras · IA indisponível'))}
 async function runAI(){
  const t=$('txt').value.trim(),f=foc,ch=[...chips],k=key(t),b=$('go');busy=true;b.disabled=true;b.classList.add('busy');b.setAttribute('aria-label','A analisar');
  const ok=[];let done=0;const NR=CFG?.rounds||3;const tick=()=>{hint(ok.length?(NR==1?'A concluir…':`IA: ${ok.length} de ${NR} rodadas prontas${done<NR?' · a refinar…':''}`):'A analisar com IA…');prog(Math.max(done/NR*100,2));if(done<NR)setTimeout(()=>{if(busy)prog(Math.min(95,done/NR*100+(NR==1?80:28)),NR==1?20:14)},450)};prog(0,0);tick();
