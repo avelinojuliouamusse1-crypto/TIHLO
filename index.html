@@ -136,6 +136,12 @@ dialog.side{margin:0 0 0 auto;height:100dvh;max-height:100dvh;max-width:min(440p
 .capi{flex-basis:100%;list-style:none;margin:4px 0 0;padding:8px 0 0;border-top:1px dashed var(--line)}.capi li{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:3px 0}.capi em{font-style:normal;font-weight:600;white-space:nowrap}
 .sig{text-align:right;font-style:italic;font-size:12.5px;color:var(--mute);margin:18px 2px 6px;opacity:.85}
 .qi:hover,.qi:focus-visible{opacity:1!important}
+.pneed{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:var(--bsoft)}.pneed:empty{display:none}.pneed span{font-size:13px;color:var(--mute);flex:1}.pneed b{font-size:20px;color:var(--blue)}.pneed small{flex-basis:100%;font-size:12px;color:var(--mute)}
+.tw{overflow-x:auto}.sct{width:100%;border-collapse:collapse;font-size:13.5px}.sct th,.sct td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.sct thead th{font-size:12px;color:var(--mute);font-weight:500}.sct tbody th{text-align:left;font-weight:600}.sct tbody th small{display:block;font-weight:400;font-size:11.5px;color:var(--mute);white-space:normal}.sct .neg{color:#ff5f6d}
+.vin{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.vin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vdec{border-left:4px solid var(--vc);background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.vdec b{color:var(--vc);letter-spacing:.04em}.vdec span{font-size:14px}
+.vst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.vst div{background:var(--soft);border-radius:12px;padding:10px 12px}.vst small{display:block;font-size:12px;color:var(--mute)}.vst b{font-size:17px}
+.vreal{margin:8px 0 0;font-size:13px;color:var(--mute)}.vreal b{color:var(--vc)}
 .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
 @media(max-width:900px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .k{border-radius:18px;padding:18px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:118px;box-shadow:var(--sh);transition:background .5s}
@@ -241,12 +247,18 @@ dialog::backdrop{background:rgba(16,18,38,.5)}
 <div class="res off" id="res">
 <section class="card dec"><div class="d1"><div class="ch"><h2>Nota geral</h2><span class="adv">potencial, facilidade e longevidade</span></div>
 <div class="vd" id="vdc"></div><div class="big"><strong id="ng">–</strong><span id="ngl"></span></div>
-<div class="sc4" style="--c:40fr 20fr 20fr 20fr"><div style="background:#ff5f6d"></div><div style="background:#ffa45c"></div><div style="background:#4fa8ff"></div><div style="background:#11b89a"></div><span class="mk" id="mk" style="left:0"></span></div>
+<p class="vreal" id="vreal" hidden></p><div class="sc4" style="--c:40fr 20fr 20fr 20fr"><div style="background:#ff5f6d"></div><div style="background:#ffa45c"></div><div style="background:#4fa8ff"></div><div style="background:#11b89a"></div><span class="mk" id="mk" style="left:0"></span></div>
 <div class="sc4l" id="scl" style="--c:40fr 20fr 20fr 20fr"><span>Mau</span><span>Razoável</span><span>Bom</span><span>Excelente</span></div>
 </div><div class="d2 adv"><div class="lg2"><div class="ch" style="margin:0 0 8px"><h2 style="font-size:14px">Longevidade</h2><span id="lgv"></span></div><div class="t"><span class="mk" id="lmk" style="left:50%"></span></div><div class="ends"><span>Janela no tempo</span><span>Fosso duradouro</span></div><p id="lgt"></p></div></div><div class="d3 adv"><div class="lg2"><div class="ch" style="margin:0 0 8px"><h2 style="font-size:14px">Independência do dono</h2><span id="inv"></span></div><div class="t ti"><span class="mk" id="imk" style="left:50%"></span></div><div class="ends"><span>Depende de si</span><span>Funciona sem si</span></div><p id="int"></p></div>
 </div></section>
 <div class="cols"><div class="stk adv"><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Diagnóstico</h2><span class="sm">6 pontos-chave</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><p class="rs" id="rs" style="margin:10px 0 0"></p><div class="bd"><div class="in"><div id="iat"></div><ul class="why" id="why"></ul></div></div></section><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Critérios</h2><span class="sm">12 notas de 0 a 10</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><p class="cap" style="margin:0 0 10px">Nota de 0 a 10 em cada critério · % = peso no foco escolhido</p><div class="two"><div><h3>Dificuldade</h3><div id="bd"></div></div><div><h3>Potencial</h3><div id="bp"></div></div></div></div></div></section><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Alavancas</h2><span class="sm" id="lvn"></span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><ul class="lv" id="lv"></ul></div></div></section></div><div class="stk"><section class="card col auto"><button class="tg" type="button" aria-expanded="false"><h2>Riscos críticos</h2><span class="sm" id="fln">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><ul class="why" id="fl"></ul><p class="sub adv">Para subir a confiança</p><ul class="pl adv" id="qs"></ul><div id="ide"></div></div></div></section><section class="card col adv"><button class="tg" type="button" aria-expanded="false"><h2>Mercado Nacional</h2><span class="sm">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="sal" id="sal"></div><div class="bd"><div class="in"><div class="mzh"><span class="c">← Pesa contra</span><span class="f">A favor →</span></div><div id="mz"></div></div></div></section><section class="card col auto"><button class="tg" type="button" aria-expanded="false"><h2>O básico para começar</h2><span class="sm">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="kc" id="kcap" style="margin-top:12px"></div><div class="bd"><div class="in"><div class="kit" id="kit"></div></div></div></section></div></div>
 <div class="full"><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Plano e números</h2><span class="sm" id="pls">os seus números</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in" id="plc"></div></div></section></div>
+<div class="full"><section class="card col" id="valc"><button class="tg" type="button" aria-expanded="false"><h2>Validar antes de investir</h2><span class="sm" id="vls">14 dias</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in">
+<p class="cap">Antes de gastar o capital, prove que há quem pague. Em 14 dias, fale com potenciais clientes e tente vender: pré-venda, sinal ou primeiro serviço. Registe aqui os números reais.</p>
+<div class="pin vin" id="vin"><label><span>Pessoas contactadas</span><span class="iw"><input data-v="cont" type="number" inputmode="numeric" min="0" placeholder="0"></span></label><label><span>Mostraram interesse</span><span class="iw"><input data-v="int" type="number" inputmode="numeric" min="0" placeholder="0"></span></label><label><span>Vendas pagas</span><span class="iw"><input data-v="ven" type="number" inputmode="numeric" min="0" placeholder="0"></span></label><label><span>Dinheiro recebido</span><span class="iw"><input data-v="rec" type="number" inputmode="numeric" min="0" placeholder="0"><em>MT</em></span></label></div>
+<div class="vres" id="vres"></div>
+<div class="adv"><h3>Perguntas para fazer aos clientes</h3><ul class="pl" id="vqq"></ul></div>
+</div></div></section></div>
 <div class="repb"><button class="plg" id="pdf" type="button" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"/></svg>Gerar relatório PDF</button><span id="pdfm" aria-live="polite">Relatório estruturado com tudo o que vê acima.</span></div>
 </div>
 <footer class="sig notr">© 2026 Developed &amp; Enhanced by Avelino Uamusse</footer>
@@ -631,7 +643,7 @@ function update(keepHint){
  $('why').innerHTML=r.why?r.why.map(w=>`<li><b>${w.n}<span style="background:${col(w.l,w.bad)}">${L[w.l]}</span></b>${w.t}</li>`).join(''):TOP.map(([n,fn,tx,ks,bad])=>{const v=fn(s),l=v>=6.5?'a':v>=4?'m':'b';let pp=tx[l];if(ks){const pk=l=='m'?ks.filter(k=>s[k]<6):ks.filter(k=>s[k]>=6);pp=pp.replace('{x}',(pk.length?pk:ks).map(nm).join(', '))}return`<li><b>${n}<span style="background:${col(l,bad)}">${L[l]}</span></b>${pp}</li>`}).join('');
  r.fl=r.fl.slice(0,3).map(x=>typeof x=='string'?[x,/capital preso|crédito|licenças|copiar/i.test(x)?'elevado':'moderado','']:x);
  $('fl').innerHTML=r.fl.map(x=>`<li><b>${x[0]}<span style="background:${{elevado:'#ff5f6d',moderado:'#f0a53a',baixo:'#11b89a'}[x[1]]}">${x[1]}</span></b>${x[2]?'Como reduzir: '+x[2]:''}</li>`).join('')||'<li>Nenhum risco grave pelos dados indicados.</li>';
- $('fln').textContent=r.fl.length?r.fl.length+(r.fl.length>1?' riscos':' risco')+(r.fl.some(x=>x[1]=='elevado')?' · elevado':''):'nenhum grave';$('qs').innerHTML=r.qs.map(x=>`<li>${x}</li>`).join('')||'<li>Os dados indicados bastam para esta leitura.</li>';
+ $('fln').textContent=r.fl.length?r.fl.length+(r.fl.length>1?' riscos':' risco')+(r.fl.some(x=>x[1]=='elevado')?' · elevado':''):'nenhum grave';$('qs').innerHTML=r.qs.map(x=>`<li>${x}</li>`).join('')||'<li>Os dados indicados bastam para esta leitura.</li>';$('vqq').innerHTML=[...r.qs,'Quanto paga hoje para resolver isto?','Compraria esta semana a este preço?'].slice(0,5).map(x=>`<li>${x}</li>`).join('');
  const lg=Math.round(cl((s.fos*.6+(s.cap+s.bur+s.tec)/3*.4)*10,0,100)),ng=Math.round(cl(.55*p.y+.25*(100-p.x)+.2*lg,0,100)),bi=ng<40?0:ng<60?1:ng<80?2:3;
  count($('ng'),ng,'%');$('ngl').textContent=['Mau','Razoável','Bom','Excelente'][bi];$('ngl').style.color=['#ff5f6d','#f0a53a','#2f6fe4','#11b89a'][bi];
  $('mk').style.left=ng+'%';[...$('scl').children].forEach((e,i)=>e.className=i==bi?'on':'');
@@ -644,7 +656,7 @@ function update(keepHint){
  const dc=VD[r.vd]?r.vd:(sum<=-16&&ng<50?'ADIAR':r.conf<50?'VALIDAR':ng>=70?'EXECUTAR':ng>=50?'VALIDAR':ng>=35?'REESTRUTURAR':'DESCARTAR');
  $('vdc').style.background=VD[dc][0];$('vdc').innerHTML=`<b>${dc}</b><span>${VD[r.vd]&&r.vdp?r.vdp:VD[dc][1]}</span>`;
  R0.rep={x:Math.round(p.x),y:Math.round(p.y),q,ng,bi,lg,ind,dc,conf:r.conf};$('pdf').disabled=false;
- if(!planBusy)renderPlan();
+ if(!planBusy)renderPlan();valDraw();
  const K=r.kit,li=a=>a.length?`<ul class="pl">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="empty">—</p>';
  $('kcap').innerHTML=`<span>Capital inicial estimado</span><b>${K.cap}</b>${K.capi?.length?`<ul class="capi">${K.capi.map(x=>`<li><span>${x.item}</span><em class="notr">${x.mt.toLocaleString('pt-PT')} MT</em></li>`).join('')}</ul>`:`<small class="kcs">${K.cape?'Estimativa geral. Analise com a IA para ver a conta item a item.':''}</small>`}${K.capr||K.capw?`<small class="adv kcs">${K.capr?`<span>${K.capr}</span>`:''}${K.capr&&K.capw?' · ':''}${K.capw?`<span>${K.capw}</span>`:''}</small>`:''}`;$('kit').innerHTML=`<div><h3>Registos e licenças</h3>${li(K.lic)}</div><div class="adv"><h3>Equipa</h3>${li(K.eq)}</div><div class="adv"><h3>Ferramentas</h3>${li(K.fer)}</div><div><h3>Primeiros passos</h3><ol class="st">${K.pas.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
  save();
@@ -716,15 +728,22 @@ function renderPlan(msg,err){
  if(err)h+=`<p class="cap" style="color:#ff5f6d">${err}</p>`;
  h+=`<p class="cap">Escreva os seus números em meticais (MT). O investimento começa pelo capital estimado acima; mude-o se souber o valor real.</p>`;
  h+=`<div class="pin">${PF.map(([k,n,u])=>`<label><span>${n}</span><span class="iw"><input id="pi-${k}" data-p="${k}" type="number" inputmode="numeric" min="0" step="any" value="${c[k]||''}" placeholder="0"><em>${u}</em></span></label>`).join('')}</div>`;
- h+=`<div class="pres" id="pres"></div><h3>Dinheiro acumulado nos primeiros 12 meses</h3><p class="cap" style="margin:-4px 0 6px">As vendas sobem de 30% a 100% nos primeiros 6 meses.</p><svg id="pch" class="pch" role="img" aria-label="Dinheiro acumulado nos primeiros 12 meses"></svg>`;
+ h+=`<div class="pres" id="pres"></div><div class="pneed" id="pneed"></div><div class="adv" id="pscn"></div><h3>Dinheiro acumulado nos primeiros 12 meses</h3><p class="cap" style="margin:-4px 0 6px">As vendas sobem de 30% a 100% nos primeiros 6 meses.</p><svg id="pch" class="pch" role="img" aria-label="Dinheiro acumulado nos primeiros 12 meses"></svg>`;
  if(P){h+=`<h3>Premissas</h3><ul class="pl">${P.prem.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Validação em 14 dias</h3><div class="vgrid"><div><small>Cliente ideal</small>${P.val.cliente}</div><div><small>Oferta de teste</small>${P.val.oferta}</div><div><small>Sinal para avançar</small>${P.val.meta}</div></div><h3>Plano de execução</h3><div class="fases">${P.fases.map((f,i)=>`<div><b>${i+1}. ${f.fase}</b><ul class="pl">${f.itens.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`}
  $('plc').innerHTML=h;$('pls').textContent='os seus números';calcPlan();
 }
+/* simulação determinística: mesma fórmula para todos os cenários */
+const sim=(c,fv=1,fc=1)=>{const v=c.vendas*fv,cu=c.custo*fc,u=c.preco-cu,lu=v*u-c.fixos,be=u>0?Math.ceil(c.fixos/u):null;
+ let cash=-c.investimento,pb=null,lo=cash;const pts=[cash];for(let m=1;m<=12;m++){cash+=v*Math.min(1,.3+.7*(m-1)/5)*u-c.fixos;pts.push(cash);lo=Math.min(lo,cash);if(pb==null&&cash>=0&&c.investimento>0)pb=m}
+ return{u,lu,be,pts,pb,need:Math.max(0,-lo),end:cash}};
+const rec=(r,c)=>!c.investimento?'—':r.pb?`${r.pb} ${r.pb>1?'meses':'mês'}`:r.lu>0?`~${Math.ceil(c.investimento/r.lu)} meses`:'não recupera';
 function calcPlan(){
- if(!$('pres'))return;const c=curVals(),u=c.preco-c.custo,lu=c.vendas*u-c.fixos,be=u>0?Math.ceil(c.fixos/u):null;
- let cash=-c.investimento,pb=null;const pts=[cash];for(let m=1;m<=12;m++){cash+=c.vendas*Math.min(1,.3+.7*(m-1)/5)*u-c.fixos;pts.push(cash);if(pb==null&&cash>=0&&c.investimento>0)pb=m}
+ if(!$('pres'))return;const c=curVals(),S=sim(c),{u,lu,be,pts,pb}=S;
  const T=[['Margem bruta',c.preco?Math.round(u/c.preco*100)+'%':'—'],['Lucro por mês',c.vendas?mt(lu):'—'],['Ponto de equilíbrio',be!=null&&c.fixos?be+' vendas/mês':'—'],['Recupera o investimento',!c.investimento?'—':pb?`em ${pb} ${pb>1?'meses':'mês'}`:lu>0?`em ~${Math.ceil(c.investimento/lu)} meses`:'não recupera']];
  $('pres').innerHTML=T.map(([n,v])=>`<div><small>${n}</small><b>${v}</b></div>`).join('');lastPts=pts;drawPlan(pts);
+ const ok=c.preco&&c.vendas;$('pneed').innerHTML=ok?`<span>Dinheiro de que precisa até o negócio se pagar</span><b>${mt(S.need)}</b><small>Investimento inicial mais o que falta nos primeiros meses, enquanto as vendas crescem.</small>`:'';
+ const SC=[['Conservador','vendas 40% abaixo e custo por venda 10% acima',.6,1.1],['Realista','os seus números',1,1],['Otimista','vendas 30% acima',1.3,1]];
+ $('pscn').innerHTML=ok?`<h3>Três cenários</h3><div class="tw"><table class="sct"><thead><tr><th></th><th>Lucro por mês</th><th>Recupera em</th><th>Dinheiro necessário</th></tr></thead><tbody>${SC.map(([n,h,fv,fc])=>{const r=sim(c,fv,fc);return`<tr><th>${n}<small>${h}</small></th><td class="${r.lu<0?'neg':''}">${mt(r.lu)}</td><td>${rec(r,c)}</td><td>${mt(r.need)}</td></tr>`}).join('')}</tbody></table></div>`:'';
 }
 function drawPlan(pts){
  const g=$('pch');if(!g)return;const w=g.clientWidth||600,h=200,m={l:74,r:12,t:12,b:28};
@@ -833,7 +852,7 @@ function buildPDF(){
  const fl=liB($('fl'));if(fl.length){head('Riscos críticos');table([['Risco',70],['Nível',26,'left',lc],['Como reduzir',CW-96]],fl.map(x=>[x[0],x[1],x[2].replace(/^Como reduzir:\s*/,'')]))}
  const lv=[...$('lv').querySelectorAll('li:not(.empty)')].map(li=>{const sp=li.querySelector('button>span:last-child');return[sp?.childNodes[0]?.textContent||li.textContent,sp?.querySelector('em')?.textContent||'']});
  if(lv.length){head('Alavancas');table([['Mudança',CW-60],['Efeito',60]],lv)}
- const K=r.kit;head('O básico para começar');para('Capital inicial estimado: '+$('kcap').querySelector('b')?.textContent,10,INK,'bold');if(K.capi?.length)para(K.capi.map(x=>'- '+de(x.item)+': '+x.mt.toLocaleString('pt-PT')+' MT').join('\n'),9,INK);
+ const K=r.kit;if(R0.val){head('Validação real');para(R0.val.d+': '+R0.val.t,10,INK,'bold');para(`Contactos: ${R0.val.cont} · Interessados: ${R0.val.int} · Vendas pagas: ${R0.val.ven} · Conversão: ${R0.val.conv} · Recebido: ${R0.val.rec.toLocaleString('pt-PT')} MT`,9)}head('O básico para começar');para('Capital inicial estimado: '+$('kcap').querySelector('b')?.textContent,10,INK,'bold');if(K.capi?.length)para(K.capi.map(x=>'- '+de(x.item)+': '+x.mt.toLocaleString('pt-PT')+' MT').join('\n'),9,INK);
  const kr=[['Registos e licenças',K.lic],['Equipa',K.eq],['Ferramentas',K.fer],['Primeiros passos',K.pas]].filter(x=>x[1].length).map(([n,a])=>[n,a.map((v,i)=>(n=='Primeiros passos'?(i+1)+'. ':'- ')+trS(de(v))).join('\n')]);
  if(kr.length)table([['Área',46],['O que precisa',CW-46]],kr.map(([n,v])=>[n,v]));
  const c=curVals();if(c.preco||c.investimento||c.vendas){const P0=curPlan();head('Plano e números'+(P0?' · cenário '+scen:''));
@@ -955,8 +974,32 @@ function setLang(l){
  trTree(document.body);trAttr($('txt'));chipsDraw();focs();update(true);hint();frame();if($('kd').open&&LASTK)openK(LASTK);if($('hist').open)openHist();drawAcct();
 }
 $('lng').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!=LANG)setLang(b.dataset.l)});
+
+/* validação com números reais: a decisão sai de regras fixas, não da IA.
+   Só vendas pagas contam como prova; interesse e opiniões não chegam. */
+let VAL={};try{VAL=JSON.parse(localStorage.getItem('tihlo.val')||'{}')||{}}catch(e){}
+const vkey=()=>$('txt').value.trim().toLowerCase().slice(0,200);
+const valGet=()=>Object.assign({cont:0,int:0,ven:0,rec:0},VAL[vkey()]||{});
+function valJudge(v){
+ if(!v.cont&&!v.ven)return null;
+ const conv=v.cont?v.ven/v.cont:0,pc=v.cont?Math.round(conv*100)+'%':'—';
+ if(v.ven>=3&&(v.cont<10||conv>=.05))return['AVANÇAR','#11b89a',`${v.ven} vendas pagas: há prova real de procura. Avance em pequeno e reinvista o que entra.`,pc];
+ if(v.cont<10)return['EM CURSO','#7a8099',`Fale com pelo menos 10 pessoas antes de tirar conclusões (faltam ${10-v.cont}).`,pc];
+ if(v.ven>0||v.int>=Math.max(2,v.cont*.2))return['AJUSTAR','#ffa45c',v.ven?`Há vendas, mas poucas (${v.ven}). Mude o preço, a oferta ou o público e teste mais 14 dias.`:`Há interesse (${v.int}), mas ninguém pagou ainda. Peça um sinal ou mude a oferta.`,pc];
+ if(v.cont>=20)return['PARAR','#ff5f6d',`${v.cont} contactos e nenhuma venda. Nesta forma, o negócio não convence. Não invista o capital: mude a ideia ou o público.`,pc];
+ return['AJUSTAR','#ffa45c','Pouco interesse até agora. Reveja a oferta e continue a contactar.',pc];
+}
+function valDraw(){
+ const v=valGet();document.querySelectorAll('#vin [data-v]').forEach(i=>{if(document.activeElement!==i)i.value=v[i.dataset.v]||''});
+ const j=valJudge(v),cap=R0?.kit?.capt||0;
+ $('vres').innerHTML=j?`<div class="vdec" style="--vc:${j[1]}"><b>${j[0]}</b><span>${j[2]}</span></div><div class="vst"><div><small>Taxa de conversão</small><b>${j[3]}</b></div><div><small>Dinheiro recebido</small><b>${mt(v.rec)}</b></div>${cap?`<div><small>Já cobre do capital</small><b>${Math.min(100,Math.round(v.rec/cap*100))}%</b></div>`:''}</div>`:'<p class="empty">Quando tiver os primeiros números, escreva-os acima. A decisão aparece aqui.</p>';
+ $('vls').textContent=j?j[0].toLowerCase():'14 dias';
+ const vr=$('vreal');if(j&&j[0]!='EM CURSO'){vr.hidden=false;vr.style.setProperty('--vc',j[1]);vr.innerHTML=`<b>Teste real: ${j[0]}</b> · ${v.ven} ${v.ven==1?'venda paga':'vendas pagas'} em ${v.cont} contactos`}else vr.hidden=true;
+ if(R0)R0.val=j?{d:j[0],t:j[2],cont:v.cont,int:v.int,ven:v.ven,rec:v.rec,conv:j[3]}:null;
+}
+$('vin').addEventListener('input',e=>{const i=e.target.closest('[data-v]');if(!i)return;const k=vkey();if(!k)return;const v=valGet();v[i.dataset.v]=Math.max(0,Math.round(+i.value||0));VAL[k]=v;const ks=Object.keys(VAL);if(ks.length>30)delete VAL[ks[0]];try{localStorage.setItem('tihlo.val',JSON.stringify(VAL))}catch(e){}valDraw()});
 /* definições: modo simples/avançado e tema */
-let MODE='simple',PAL='azul';try{MODE=localStorage.getItem('tihlo.mode')=='adv'?'adv':'simple';PAL=['orig','escuro','azul','rosa','violeta'].includes(localStorage.getItem('tihlo.pal'))?localStorage.getItem('tihlo.pal'):'azul'}catch(e){}
+let MODE='simple',PAL='orig';try{MODE=localStorage.getItem('tihlo.mode')=='adv'?'adv':'simple';PAL=['orig','escuro','azul','rosa','violeta'].includes(localStorage.getItem('tihlo.pal'))?localStorage.getItem('tihlo.pal'):'orig'}catch(e){}
 function applyCfg(){const r=document.documentElement;r.dataset.mode=MODE;r.dataset.pal=PAL;r.dataset.theme=PAL=='escuro'?'dark':'light';document.querySelector('meta[name=theme-color]')?.setAttribute('content',PAL=='escuro'?'#101226':'#0b6cf2');
  document.querySelectorAll('#mode [data-m]').forEach(b=>{b.classList.toggle('on',b.dataset.m==MODE);b.setAttribute('aria-pressed',b.dataset.m==MODE)});
  document.querySelectorAll('#pal [data-p]').forEach(b=>{b.classList.toggle('on',b.dataset.p==PAL);b.setAttribute('aria-pressed',b.dataset.p==PAL)});

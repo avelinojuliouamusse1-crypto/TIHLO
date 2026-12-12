@@ -236,6 +236,8 @@ const D={
 "Outros vão copiar em breve. Aproveite agora e ganhe clientes fiéis.":"Others will copy you soon. Make the most of it now and win loyal customers.",
 "Bem protegido: dinheiro, conhecimento ou licenças afastam a concorrência por anos.":"Well protected: money, know-how or licences keep competitors away for years.",
 "Original":"Original","Original escuro":"Original dark","os seus números":"your numbers","Escreva os seus números em meticais (MT). O investimento começa pelo capital estimado acima; mude-o se souber o valor real.":"Enter your own numbers in meticais (MT). The investment starts from the estimated capital above; change it if you know the real amount.","Estimativa geral. Analise com a IA para ver a conta item a item.":"General estimate. Analyse with AI to see the item-by-item breakdown.",
+"Dinheiro de que precisa até o negócio se pagar":"Money you need until the business pays for itself","Investimento inicial mais o que falta nos primeiros meses, enquanto as vendas crescem.":"Starting investment plus the shortfall in the first months while sales grow.","Três cenários":"Three scenarios","Conservador":"Conservative","Realista":"Realistic","Otimista":"Optimistic","vendas 40% abaixo e custo por venda 10% acima":"sales 40% lower and cost per sale 10% higher","os seus números":"your numbers","vendas 30% acima":"sales 30% higher","Recupera em":"Pays back in","Dinheiro necessário":"Money needed","não recupera":"does not pay back",
+"Validar antes de investir":"Validate before investing","14 dias":"14 days","Antes de gastar o capital, prove que há quem pague. Em 14 dias, fale com potenciais clientes e tente vender: pré-venda, sinal ou primeiro serviço. Registe aqui os números reais.":"Before spending the capital, prove that people will pay. In 14 days, talk to potential customers and try to sell: pre-sale, deposit or first job. Record the real numbers here.","Pessoas contactadas":"People contacted","Mostraram interesse":"Showed interest","Vendas pagas":"Paid sales","Dinheiro recebido":"Money received","Taxa de conversão":"Conversion rate","Já cobre do capital":"Capital already covered","Perguntas para fazer aos clientes":"Questions to ask customers","Quanto paga hoje para resolver isto?":"How much do you pay today to solve this?","Compraria esta semana a este preço?":"Would you buy this week at this price?","Quando tiver os primeiros números, escreva-os acima. A decisão aparece aqui.":"When you have the first numbers, enter them above. The decision appears here.","AVANÇAR":"GO","AJUSTAR":"ADJUST","PARAR":"STOP","EM CURSO":"IN PROGRESS","avançar":"go","ajustar":"adjust","parar":"stop","em curso":"in progress",
 "A concluir…":"Finishing…","Análise da IA concluída":"AI analysis complete","A IA grátis está sobrecarregada neste momento. Tente daqui a um minuto.":"The free AI is overloaded right now. Try again in a minute.","pela análise da IA":"from the AI analysis","faltam dados":"missing data","estimativa por regras":"rule-based estimate","texto vago":"vague text",
 "Pré-visualização por regras · IA indisponível":"Rule-based preview · AI unavailable",
 "Não foi possível guardar.":"Could not save.","Nova palavra-passe":"New password","Guardar":"Save","Sessão iniciada como":"Signed in as","Conta":"Account",
@@ -250,6 +252,17 @@ const lst=x=>{for(const k of Object.keys(nameEN).sort((a,b)=>b.length-a.length))
 const pl=(n,a,b)=>n==1?a:b;
 const mtEN=x=>x.replace(/^(\d+) mil MT$/,'$1k MT').replace(/^([\d,]+) milh(?:ão|ões) MT$/,(m,a)=>a.replace(',','.')+' million MT');
 const RX=[
+[/^(\d+) vendas pagas: há prova real de procura\. Avance em pequeno e reinvista o que entra\.$/,(m,n)=>`${n} paid sales: there is real proof of demand. Grow small and reinvest what comes in.`],
+[/^Fale com pelo menos 10 pessoas antes de tirar conclusões \(faltam (\d+)\)\.$/,(m,n)=>`Talk to at least 10 people before drawing conclusions (${n} to go).`],
+[/^Há vendas, mas poucas \((\d+)\)\. Mude o preço, a oferta ou o público e teste mais 14 dias\.$/,(m,n)=>`There are sales, but few (${n}). Change the price, the offer or the audience and test 14 more days.`],
+[/^Há interesse \((\d+)\), mas ninguém pagou ainda\. Peça um sinal ou mude a oferta\.$/,(m,n)=>`There is interest (${n}), but nobody has paid yet. Ask for a deposit or change the offer.`],
+[/^(\d+) contactos e nenhuma venda\. Nesta forma, o negócio não convence\. Não invista o capital: mude a ideia ou o público\.$/,(m,n)=>`${n} contacts and no sales. In this form the business does not convince. Do not invest the capital: change the idea or the audience.`],
+[/^Pouco interesse até agora\. Reveja a oferta e continue a contactar\.$/,()=>'Little interest so far. Review the offer and keep contacting people.'],
+[/^Teste real: (.+)$/,(m,d)=>'Real test: '+({'AVANÇAR':'GO','AJUSTAR':'ADJUST','PARAR':'STOP'}[d]||d)],
+[/^· (\d+) vendas? pagas? em (\d+) contactos$/,(m,a,b)=>`· ${a} paid sale${a==1?'':'s'} out of ${b} contacts`],
+[/^(\d+) (meses|mês)$/,(m,n)=>`${n} month${n==1?'':'s'}`],
+[/^~(\d+) meses$/,(m,n)=>`~${n} months`],
+
 [/^cerca de (.+)$/,(m,x)=>'about '+mtEN(x)],
 [/^entre (.+) e (.+ MT)$/,(m,a,b)=>'between '+mtEN(a+' MT').replace(/ MT$/,'')+' and '+mtEN(b)],
 
