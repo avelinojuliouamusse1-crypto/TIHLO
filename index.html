@@ -831,7 +831,7 @@ async function api(path,body){
 }
 const serverSM=(p,o)=>api('/api/analyze',{prompt:p,tier:o?.modelTier||'default',kind:o?.kind||'analysis'});
 const needLogin=()=>CFG?.auth&&!USER;
-const ERRM=c=>({anon_limit:'Já usou as análises grátis de hoje. Crie uma conta grátis para continuar.',login_required:'Entre na sua conta para gerar o plano e os números.',daily_limit:'Atingiu o limite diário de análises. Tente amanhã.',rate_limited:'Muitas análises seguidas. Tente daqui a um minuto.',network:'Não foi possível ligar ao servidor.',ai_not_configured:'A IA ainda não está configurada no servidor.'})[c];
+const ERRM=c=>({anon_limit:'Já usou as análises grátis de hoje. Crie uma conta grátis para continuar.',login_required:'Entre na sua conta para gerar o plano e os números.',daily_limit:'Atingiu o limite diário de análises. Tente amanhã.',rate_limited:'Muitas análises seguidas. Tente daqui a um minuto.',network:'Não foi possível ligar ao servidor.',ai_not_configured:'A IA ainda não está configurada no servidor.',ai_busy:'A IA grátis está sobrecarregada neste momento. Tente daqui a um minuto.'})[c];
 /* sha-256 da chave da análise, para guardar sem repetir */
 const kh=async k=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))|0;return 'h'+h}};
 async function cloudSave(){

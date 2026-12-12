@@ -226,7 +226,7 @@ const D={
 "Não foi possível ligar ao servidor.":"Could not reach the server.",
 "Relatório descarregado.":"Report downloaded.",
 "A IA ainda não está configurada no servidor.":"The AI is not configured on the server yet.",
-"A concluir…":"Finishing…","pela análise da IA":"from the AI analysis","faltam dados":"missing data","estimativa por regras":"rule-based estimate","texto vago":"vague text",
+"A concluir…":"Finishing…","A IA grátis está sobrecarregada neste momento. Tente daqui a um minuto.":"The free AI is overloaded right now. Try again in a minute.","pela análise da IA":"from the AI analysis","faltam dados":"missing data","estimativa por regras":"rule-based estimate","texto vago":"vague text",
 "Pré-visualização por regras · IA indisponível":"Rule-based preview · AI unavailable",
 "Não foi possível guardar.":"Could not save.","Nova palavra-passe":"New password","Guardar":"Save","Sessão iniciada como":"Signed in as","Conta":"Account",
 "Grupo":"Group","Nota":"Score","Peso no foco":"Weight in focus","Ponto-chave":"Key point","Nível":"Level","Leitura":"Reading","Fator":"Factor","Peso":"Weight","Risco":"Risk","Como reduzir":"How to reduce it","Mudança":"Change","Efeito":"Effect","Área":"Area","O que precisa":"What you need","Valor":"Item","Montante":"Amount","Resultado":"Result","Item":"Item","Detalhe":"Detail","Fase":"Phase","Ações":"Actions","Resumo":"Summary",
