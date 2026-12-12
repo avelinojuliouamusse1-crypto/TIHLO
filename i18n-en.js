@@ -226,6 +226,15 @@ const D={
 "Não foi possível ligar ao servidor.":"Could not reach the server.",
 "Relatório descarregado.":"Report downloaded.",
 "A IA ainda não está configurada no servidor.":"The AI is not configured on the server yet.",
+"Definições":"Settings","Modo de análise":"Analysis mode","Simples":"Simple","Avançado":"Advanced","Só o essencial para decidir":"Only the essentials to decide","Todos os critérios, alavancas e o mercado":"All criteria, levers and the market","Tema":"Theme","Azul":"Blue","Rosa":"Pink","Violeta":"Violet",
+"Fácil de começar e dá bom dinheiro. Aproveite agora, antes que outros copiem.":"Easy to start and makes good money. Make the most of it now, before others copy you.",
+"Custa mais a começar, mas poucos conseguem entrar. Por isso dura mais.":"Harder to start, but few can get in. That is why it lasts longer.",
+"Fácil de começar e dá bom retorno.":"Easy to start, with a good return.",
+"Mas não dura para sempre: quando muitos virem, chegam concorrentes e os preços descem.":"But it does not last forever: once many people notice, competitors arrive and prices drop.",
+"Pede mais dinheiro, licenças ou conhecimento antes da primeira venda.":"Needs more money, licences or know-how before the first sale.",
+"Em troca, há pouca concorrência. Bem organizado, vira uma empresa sólida e duradoura.":"In return there is little competition. Well organised, it becomes a solid, lasting company.",
+"Outros vão copiar em breve. Aproveite agora e ganhe clientes fiéis.":"Others will copy you soon. Make the most of it now and win loyal customers.",
+"Bem protegido: dinheiro, conhecimento ou licenças afastam a concorrência por anos.":"Well protected: money, know-how or licences keep competitors away for years.",
 "A concluir…":"Finishing…","Análise da IA concluída":"AI analysis complete","A IA grátis está sobrecarregada neste momento. Tente daqui a um minuto.":"The free AI is overloaded right now. Try again in a minute.","pela análise da IA":"from the AI analysis","faltam dados":"missing data","estimativa por regras":"rule-based estimate","texto vago":"vague text",
 "Pré-visualização por regras · IA indisponível":"Rule-based preview · AI unavailable",
 "Não foi possível guardar.":"Could not save.","Nova palavra-passe":"New password","Guardar":"Save","Sessão iniciada como":"Signed in as","Conta":"Account",
@@ -238,7 +247,11 @@ const D={
 const nameEN={"capital inicial":"starting capital","licenças e burocracia":"licences and red tape","conhecimento técnico":"technical know-how","operação e equipa":"operations and team","importação e câmbio":"imports and exchange rate","energia, estradas, internet":"power, roads, internet","poder de compra e mercado":"purchasing power and market","margem":"margin","escala sem custo igual":"scale without equal cost","recorrência":"recurring revenue","canal de venda":"sales channel","defesa contra cópia":"defence against copying"};
 const lst=x=>{for(const k of Object.keys(nameEN).sort((a,b)=>b.length-a.length))x=x.split(k).join(nameEN[k]);return x.replace(/ e /g,' and ')};
 const pl=(n,a,b)=>n==1?a:b;
+const mtEN=x=>x.replace(/^(\d+) mil MT$/,'$1k MT').replace(/^([\d,]+) milh(?:ão|ões) MT$/,(m,a)=>a.replace(',','.')+' million MT');
 const RX=[
+[/^cerca de (.+)$/,(m,x)=>'about '+mtEN(x)],
+[/^entre (.+) e (.+ MT)$/,(m,a,b)=>'between '+mtEN(a+' MT').replace(/ MT$/,'')+' and '+mtEN(b)],
+
 [/^Entrar custa caro \((.+)\)\. Afasta curiosos e protege quem está dentro\.$/,(m,x)=>`Entry is expensive (${lst(x)}). It keeps out the curious and protects those inside.`],
 [/^Barreira moderada \((.+)\); dá para começar pequeno\.$/,(m,x)=>`Moderate barrier (${lst(x)}); you can start small.`],
 [/^Parte resolvida; falta trabalhar (.+)\.$/,(m,x)=>`Partly solved; ${lst(x)} still needs work.`],
