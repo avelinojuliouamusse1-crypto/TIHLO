@@ -598,8 +598,8 @@ const keyOther=t=>t+'|'+[...chips].sort().join(',')+'|'+loc+(LANG=='en'?'':'|en'
 let smP=null;function getSM(){if(SM)return Promise.resolve(SM);if(!window.claude?.use)return Promise.resolve(null);smP=smP||Promise.race([claude.use('sample'),new Promise(r=>setTimeout(()=>r(null),20000))]).then(x=>{SM=x||null;if(!SM)smP=null;return SM}).catch(()=>{smP=null;return null});return smP}
 getSM().then(()=>hint());
 /* lê um JSON ainda a meio: fica com os campos que já chegaram inteiros */
-function partJSON(s){const a=s.indexOf('{');if(a<0)return null;let d=0,q=false,e=false,cut=-1;for(let i=a;i<s.length;i++){const c=s[i];if(q){if(e)e=false;else if(c=='\\')e=true;else if(c=='"')q=false;continue}if(c=='"')q=true;else if(c=='{'||c=='[')d++;else if(c=='}'||c==']')d--;else if(c==','&&d==1)cut=i}
- if(cut<0)return null;try{return JSON.parse(s.slice(a,cut)+'}')}catch(x){return null}}
+function partJSON(s){const a=s.indexOf('{');if(a<0)return null;let d=0,q=false,e=false;const cut=[];for(let i=a;i<s.length;i++){const c=s[i];if(q){if(e)e=false;else if(c=='\\')e=true;else if(c=='"')q=false;continue}if(c=='"')q=true;else if(c=='{'||c=='[')d++;else if(c=='}'||c==']')d--;else if(c==','&&d==1)cut.push(i)}
+ while(cut.length)try{return JSON.parse(s.slice(a,cut.pop())+'}')}catch(x){}return null}
 const ask=async(p,tier='default',kind='analysis',onPart)=>{if(SM===serverSM)return(await SM(p,{modelTier:tier,kind,onPart})).text;if(typeof SM.json=='function')return SM.json(p,{modelTier:tier});const r=await SM(p,{modelTier:tier,kind});return r.text};
 function prog(v,d){const f=$('pgf');if(!f)return;f.style.transition=`width ${d??.4}s cubic-bezier(.2,.7,.3,1)`;f.style.width=v+'%'}
 function hint(msg){$('hint').textContent=msg||(R0?.src=='ai'?(R0.n==1?'Análise da IA concluída':`Análise da IA concluída · ${R0.n} rodadas`):SM?'Pré-visualização · prima Enter para analisar com IA':(window.claude?'Pré-visualização por regras · a IA funciona dentro do Claude':'Pré-visualização por regras · IA indisponível'))}
@@ -1051,7 +1051,7 @@ const serverSM=async(p,o)=>{
  try{r=await fetch('/api/analyze',{method:'POST',headers:h,body:JSON.stringify({...body,stream:true})})}catch(e){if(best)break;throw{code:'network'}}
  if(!r.ok||/json/.test(r.headers.get('content-type')||'')){const j=await r.json().catch(()=>({}));if(r.ok)return j;if(best)break;throw{code:j.code||'http_'+r.status}}
  let text='';try{const rd=r.body.pipeThrough(new TextDecoderStream()).getReader();for(;;){const{done,value}=await rd.read();if(done)break;text+=value;o.onPart(text)}JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));return{text}}
- catch(e){console.warn('IA cortada',text.length,text.slice(-40));if(text.length>best.length)best=text}}
+ catch(e){console.warn('IA cortada',text.length,text.slice(-40));if(text.length>best.length)best=text;if(partJSON(best)?.mocambique)break}}
  const pj=partJSON(best);if(pj?.notas&&pj.veredicto)return{text:JSON.stringify(pj)};throw{code:'ai_busy'};
 };
 /* etiqueta do link (?de=…) e primeira abertura neste aparelho, para o contador de uso. Sem nome, sem IP, sem a ideia. */
