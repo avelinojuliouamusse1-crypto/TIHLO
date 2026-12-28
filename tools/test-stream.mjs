@@ -19,7 +19,7 @@ const obj = new Contador({ storage });
 const env = { GEMINI_API_KEY: 'falsa', PAINEL_KEY: 'segredo-de-teste', USO: { idFromName: () => 1, get: () => ({ fetch: (u, o) => obj.fetch(new Request(u, o)) }) } };
 const ps = [], ctx = { waitUntil: (p) => ps.push(p) };
 const post = (p, b) => worker.fetch(new Request('https://t.test' + p, { method: 'POST', body: JSON.stringify(b) }), env, ctx);
-const ask = async () => { const t = Date.now(), r = await post('/api/analyze', { prompt: 'x'.repeat(40), stream: true, de: 'Grupo-A!' }); return [Date.now() - t, r.headers.get('x-modelo'), JSON.parse(await r.text())]; };
+const ask = async () => { const t = Date.now(), r = await post('/api/analyze', { prompt: 'x'.repeat(40), stream: true, de: 'Grupo-A!' }); return [Date.now() - t, r.headers.get('x-modelo'), JSON.parse((await r.text()).replace(/\n#\w+$/, ''))]; };
 let r = await ask(); console.log('1.º pedido (modelo parado):', r); assert(r[0] < 3700 && r[1] === 'gemini-3.5-flash' && r[2].palavra === 'Café é bom');
 mode = '503'; r = await ask(); console.log('2.º pedido (503 passa logo ao seguinte):', r); assert(r[0] < 400);
 await worker.fetch(new Request('https://t.test/api/config?v=1&de=grupo-a&novo=1'), env, ctx); await Promise.all(ps);
