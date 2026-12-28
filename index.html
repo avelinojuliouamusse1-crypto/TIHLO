@@ -137,6 +137,13 @@ dialog.side{margin:0 0 0 auto;height:100dvh;max-height:100dvh;max-width:min(440p
 .sig{text-align:right;font-style:italic;font-size:12.5px;color:var(--mute);margin:18px 2px 6px;opacity:.85}
 .qi:hover,.qi:focus-visible{opacity:1!important}
 .clr{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--mute);font:500 13px Poppins,sans-serif;cursor:pointer}.clr:hover{color:#ff5f6d;border-color:#ff5f6d}@media(max-width:420px){.clr span{display:none}.clr{padding:0 12px}}
+.hws{list-style:none;counter-reset:h;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hws li{counter-increment:h;position:relative;background:var(--soft);border-radius:14px;padding:12px 14px 12px 52px}.hws li:before{content:counter(h);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:600;font-size:13px;display:grid;place-items:center}
+.hws b,.hws span{display:block}.hws span{color:var(--mute);font-size:13px;margin-top:2px}
+.hwv{list-style:none;padding:0;margin:0;display:grid;gap:8px}.hwv li{display:flex;align-items:center;gap:12px}.hwv b{flex:none;width:122px;text-align:center;color:#fff;font-size:12px;font-weight:600;line-height:24px;border-radius:999px}
+.hwk{padding-left:18px;margin:0;display:grid;gap:6px}
+.hwd{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}.hwd summary{cursor:pointer;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px}.hwd summary:before{content:"+";color:var(--blue);font-size:18px;width:14px}.hwd[open] summary:before{content:"−"}.hwd summary::-webkit-details-marker{display:none}
+@media(max-width:560px){.hws{grid-template-columns:minmax(0,1fr)}}
 .pneed{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:var(--bsoft)}.pneed:empty{display:none}.pneed span{font-size:13px;color:var(--mute);flex:1}.pneed b{font-size:20px;color:var(--blue)}.pneed small{flex-basis:100%;font-size:12px;color:var(--mute)}
 .tw{overflow-x:auto}.sct{width:100%;border-collapse:collapse;font-size:13.5px}.sct th,.sct td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.sct thead th{font-size:12px;color:var(--mute);font-weight:500}.sct tbody th{text-align:left;font-weight:600}.sct tbody th small{display:block;font-weight:400;font-size:11.5px;color:var(--mute);white-space:normal}.sct .neg{color:#ff5f6d}
 .vin{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.vin{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -283,16 +290,29 @@ dialog::backdrop{background:rgba(16,18,38,.5)}
 <dialog id="kd"><div class="dl"><button class="x" type="button" id="kx" aria-label="Fechar">×</button><div id="kdc"></div></div></dialog>
 <dialog id="dlg"><div class="dl"><button class="x" type="button" id="dx" aria-label="Fechar">×</button>
 <h2>Como funciona</h2>
-<p>Inspirado no método de avaliação de veículos de negócio de Alex Hormozi, adaptado à realidade de Moçambique. Cada ideia é medida em dois eixos e cai num de quatro quadrantes.</p>
-<h3>Os dois eixos</h3>
+<p>Escreva uma ideia de negócio e saiba se vale a pena arriscar o seu dinheiro. São 6 passos.</p>
+<ol class="hws"><li><b>Escreva a sua ideia</b><span>Diga o que quer vender, a quem e onde. Se já sabe o preço, escreva-o. Quanto mais concreto, melhor a análise.</span></li><li><b>Afine, se quiser</b><span>Em "Foco, ativos e local" escolha o seu objetivo, o que já tem e onde vai vender. O que já tem torna o negócio mais fácil para si.</span></li><li><b>Carregue na seta</b><span>Enquanto escreve, vê uma estimativa simples. Com a seta, a IA lê a sua ideia e faz a análise completa em poucos segundos.</span></li><li><b>Leia a decisão</b><span>Comece pelo veredicto e pela nota geral. Depois veja os riscos e o que fazer para os reduzir.</span></li><li><b>Faça as contas</b><span>Em "Plano e números" escreva os seus preços e custos. Vê logo o lucro por mês, quando recupera o investimento e de quanto dinheiro precisa.</span></li><li><b>Teste com clientes reais</b><span>Em "Validar antes de investir" registe contactos e vendas pagas durante 14 dias. A plataforma diz se deve avançar, ajustar ou parar.</span></li></ol>
+<h3>O que quer dizer cada veredicto</h3>
+<ul class="hwv"><li><b style="background:#0c8f77">EXECUTAR</b><span>Avance com um teste pequeno.</span></li><li><b style="background:#2f6fe4">VALIDAR</b><span>Confirme primeiro se há quem pague.</span></li><li><b style="background:#b8720a">REESTRUTURAR</b><span>Mude alguma coisa no modelo antes de avançar.</span></li><li><b style="background:#6b7090">ADIAR</b><span>Espere por melhores condições.</span></li><li><b style="background:#e0404f">DESCARTAR</b><span>Procure outra ideia ou outro modelo.</span></li></ul>
+<h3>O mapa</h3>
+<p>Cada ideia fica num ponto do mapa, conforme a dificuldade de começar e o dinheiro que pode dar. O sítio onde cai diz que tipo de negócio é.</p>
+<div class="dq" id="dq"></div>
+<h3>Bom saber</h3>
+<ul class="hwk">
+<li><b>Os resultados são estimativas.</b> <span>A IA pode errar. Confirme preços, licenças e procura antes de gastar dinheiro.</span></li>
+<li><b>Modo Simples ou Avançado.</b> <span>O Simples mostra o essencial. Na engrenagem pode passar ao Avançado e mudar as cores.</span></li>
+<li><b>Guarde o relatório.</b> <span>"Gerar relatório PDF" cria um documento para imprimir ou partilhar.</span></li>
+<li><b>Para começar de novo,</b> <span>use o botão Limpar, na caixa da ideia. Apaga a ideia e os números que escreveu.</span></li>
+<li><b>Os seus dados.</b> <span>A ideia é enviada a um serviço de IA para ser analisada. Não escreva dados pessoais nem segredos do negócio.</span></li>
+</ul>
+<details class="hwd"><summary>Como são feitas as contas</summary><h3>Os dois eixos</h3>
 <ul><li><b>Dificuldade (0% fácil, 100% difícil):</b> capital, licenças, conhecimento técnico, equipa, importação e infraestrutura. O que você já tem desconta pontos.</li>
 <li><b>Potencial financeiro (0% baixo, 100% alto):</b> poder de compra, margem, escala, recorrência, canal de venda e defesa contra cópia, pesados pelo foco escolhido.</li></ul>
-<h3>Os quatro quadrantes</h3><div class="dq" id="dq"></div>
 <h3>O que cada foco valoriza</h3><p>A % mostra quanto cada critério pesa no potencial de cada foco.</p><div class="wt"><table><thead><tr><th>Critério</th><th>Fluxo de caixa</th><th>Renda alta</th><th>Valor de empresa</th><th>Milhões</th></tr></thead><tbody id="wt"></tbody></table></div>
 <h3>Como a IA dá as notas</h3>
-<p>A IA dá nota de 0 a 10 a cada critério, com uma régua fixa e exemplos moçambicanos. A conta final é feita pela página, por isso a mesma nota dá sempre o mesmo resultado. Envie com Enter ou com a seta azul (Shift+Enter muda de linha). A IA avalia 3 vezes e vale a mediana; se as 3 discordam, a confiança desce.</p>
+<p>A IA dá nota de 0 a 10 a cada critério, com uma régua fixa e exemplos moçambicanos. A conta final é feita pela página, por isso a mesma nota dá sempre o mesmo resultado.</p>
 <h3>Nota geral</h3><p>55% potencial, 25% facilidade para si e 20% longevidade (barreiras e defesa contra cópia). Mau abaixo de 40%, razoável até 59%, bom até 79%, excelente a partir de 80%.</p>
-<h3>Veredicto e independência</h3><p>O veredicto resume a decisão: executar, validar, reestruturar, adiar ou descartar. A independência do dono mede quanto o negócio funciona sem si (0% depende totalmente de si, 100% funciona sozinho).</p>
+<h3>Veredicto e independência</h3><p>O veredicto resume a decisão: executar, validar, reestruturar, adiar ou descartar. A independência do dono mede quanto o negócio funciona sem si (0% depende totalmente de si, 100% funciona sozinho).</p><p>Método inspirado na avaliação de veículos de negócio de Alex Hormozi, adaptado à realidade de Moçambique.</p></details>
 </div></dialog>
 
 <script src="i18n-en.js"></script>
