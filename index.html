@@ -1045,11 +1045,14 @@ async function api(path,body){
 }
 const serverSM=async(p,o)=>{
  const body={prompt:p,tier:o?.modelTier||'default',kind:o?.kind||'analysis',de:DE};if(!o?.onPart)return api('/api/analyze',body);
- const h={'Content-Type':'application/json'},tk=await token();if(tk)h.Authorization='Bearer '+tk;let r;
- try{r=await fetch('/api/analyze',{method:'POST',headers:h,body:JSON.stringify({...body,stream:true})})}catch(e){throw{code:'network'}}
- if(!r.ok||/json/.test(r.headers.get('content-type')||'')){const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.code||'http_'+r.status};return j}
+ const h={'Content-Type':'application/json'},tk=await token();if(tk)h.Authorization='Bearer '+tk;let best='';
+ /* resposta cortada ou mal formada: tenta mais uma vez; se voltar a falhar, fica com os campos que chegaram inteiros */
+ for(let n=0;n<2;n++){let r;
+ try{r=await fetch('/api/analyze',{method:'POST',headers:h,body:JSON.stringify({...body,stream:true})})}catch(e){if(best)break;throw{code:'network'}}
+ if(!r.ok||/json/.test(r.headers.get('content-type')||'')){const j=await r.json().catch(()=>({}));if(r.ok)return j;if(best)break;throw{code:j.code||'http_'+r.status}}
  let text='';try{const rd=r.body.pipeThrough(new TextDecoderStream()).getReader();for(;;){const{done,value}=await rd.read();if(done)break;text+=value;o.onPart(text)}JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));return{text}}
- catch(e){return api('/api/analyze',body)}/* ligação cortada a meio: pede de novo, inteiro */
+ catch(e){console.warn('IA cortada',text.length,text.slice(-40));if(text.length>best.length)best=text}}
+ const pj=partJSON(best);if(pj?.notas&&pj.veredicto)return{text:JSON.stringify(pj)};throw{code:'ai_busy'};
 };
 /* etiqueta do link (?de=…) e primeira abertura neste aparelho, para o contador de uso. Sem nome, sem IP, sem a ideia. */
 let DE='',NOVO=false;try{const q=new URLSearchParams(location.search).get('de');if(q){DE=q.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);localStorage.setItem('tihlo.de',DE)}else DE=localStorage.getItem('tihlo.de')||'';NOVO=!localStorage.getItem('tihlo.ja')}catch(e){}

@@ -6,9 +6,9 @@ const wait = (ms, sig) => new Promise((r, j) => { const t = setTimeout(r, ms); s
 let mode = 'parado';
 globalThis.fetch = async (u, o) => {
   u = String(u);
-  if (u.includes('/models?')) return Response.json({ models: ['gemini-3.5-flash', 'gemini-3.1-flash-lite'].map((n) => ({ name: 'models/' + n, supportedGenerationMethods: ['generateContent'] })) });
+  if (u.includes('/models?')) throw new Error('não devia pedir a lista'); if (0) return Response.json({ models: ['gemini-3.5-flash', 'gemini-3.5-flash-lite'].map((n) => ({ name: 'models/' + n, supportedGenerationMethods: ['generateContent'] })) });
   const m = u.match(/models\/([^:]+):/)[1]; calls.push(m);
-  if (m === 'gemini-3.1-flash-lite') { if (mode === '503') return new Response('cheio', { status: 503 }); await wait(9000, o.signal); }
+  if (m === 'gemini-3.5-flash-lite') { if (mode === '503') return new Response('cheio', { status: 503 }); await wait(9000, o.signal); }
   await wait(50, o.signal);
   const ev = ['{"palavra":"Café', ' é bom",', '"vago":false}'].map((t) => 'data: ' + JSON.stringify({ candidates: [{ content: { parts: [{ text: t }] } }] }) + '\r\n\r\n').join('');
   const b = new TextEncoder().encode(ev); // corta a meio de um acento de propósito
