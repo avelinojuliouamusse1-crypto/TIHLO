@@ -11,5 +11,8 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
+  // contador de uso (lib/uso.js); o Cloudflare cria-o sozinho ao publicar
+  "durable_objects": { "bindings": [{ "name": "USO", "class_name": "Contador" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Contador"] }],
   "observability": { "enabled": true }
 }

@@ -96,3 +96,9 @@ Abre em http://localhost:3000.
 - **Supabase**: em Authentication → Sign In / Providers → Email, deixe *Confirm email* ligado, para evitar contas falsas.
 - **Dentro do Claude** a mesma `index.html` continua a funcionar como artifact: usa a IA do Claude e esconde o login.
 - **Segredos**: o `.env` está no `.gitignore`. Só `.env.example`, sem valores, vai para o GitHub.
+
+## Contador de uso
+
+`/api/uso` mostra aberturas, aparelhos novos, análises e tempo médio da IA, por dia e por link enviado (`/?de=etiqueta`).
+Não guarda nomes, IP nem ideias. Abre com o segredo `PAINEL_KEY` (8 ou mais caracteres), criado no painel do Cloudflare.
+Testes: `node tools/test-stream.mjs` e `node tools/test-api.mjs`.

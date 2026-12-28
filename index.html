@@ -101,8 +101,14 @@ button:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
 .lay .kp{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .lay .k{min-height:104px;padding:16px}
 .dec{margin-top:18px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-.dec .lg2{margin-top:0}.dec .d2,.dec .d3{padding-top:4px}
-@media(min-width:960px){.dec{grid-template-columns:minmax(0,5fr) minmax(0,3.5fr) minmax(0,3.5fr)}.dec .d2,.dec .d3{border-left:1px solid var(--line);padding-left:22px}}
+.dec .lg2{margin-top:0}
+@media(min-width:960px){.dec{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.dec{grid-template-rows:auto 1fr;row-gap:0}.dec .d2{border-left:1px solid var(--line);padding-left:24px;grid-column:2;grid-row:1/3}.dec .sf{grid-column:1;grid-row:2}:root[data-mode=simple] .dec .d2{grid-row:1}:root[data-mode=simple] .dec .sf{grid-column:1/-1}}
+.dec .d2{display:flex;flex-direction:column;gap:22px}.act{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:a}.act li{counter-increment:a;position:relative;padding-left:36px;font-size:14px;line-height:1.4}.act li:before{content:counter(a);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:var(--bsoft);color:var(--ink);font-weight:700;font-size:13px;display:grid;place-items:center}.act b{display:block;font-weight:600}.act small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.eug{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}@media(min-width:960px){.eug{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.eug>div+div{border-left:1px solid var(--line);padding-left:24px}}
+.euq{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.euq:first-child{border-top:0}.euq>span:first-child{flex:1;min-width:0}.seg{display:flex;flex:none;background:var(--soft);border-radius:11px;padding:3px}.seg button{border:0;background:none;color:var(--mute);font:500 12.5px Poppins,sans-serif;min-height:38px;min-width:58px;padding:0 9px;border-radius:9px;cursor:pointer}.seg button.on{background:#2563d9;color:#fff;font-weight:600}@media(max-width:520px){.euq{flex-direction:column;align-items:stretch;gap:6px}.seg button{flex:1}}
+.euh{display:flex;align-items:center;gap:14px}.euh>strong{font-size:34px;line-height:1;flex:none}.euh p{margin:0;font-size:14px}.eub{height:8px;border-radius:4px;background:var(--soft);margin:10px 0 16px;overflow:hidden}.eub i{display:block;height:100%;border-radius:4px;background:var(--blue)}.eus{background:var(--bsoft);border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 14px}.eus b{display:block}
+.eu3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:520px){.eu3{grid-template-columns:minmax(0,1fr)}}.eu3 h3,.sw h3{font-size:13.5px;margin:0 0 4px}.eu3 ul,.sw ul{list-style:none;padding:0;margin:0;font-size:13px;display:grid;gap:6px}
+.sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:480px){.sw{grid-template-columns:minmax(0,1fr)}}.sw>div{background:var(--soft);border-radius:14px;padding:12px}.sw small{display:block;color:var(--mute);font-size:12px}.sw .no,.eu3 .no{color:var(--mute)}
 .cols{display:grid;gap:18px;margin-top:18px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:960px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 .stk{display:flex;flex-direction:column;gap:18px}
@@ -121,7 +127,7 @@ dialog.side{margin:0 0 0 auto;height:100dvh;max-height:100dvh;max-width:min(440p
 /* modo simples: esconde o que um leigo não precisa */
 :root[data-mode=simple] .adv{display:none!important}
 :root[data-mode=simple] .cols{grid-template-columns:minmax(0,1fr)}
-@media(min-width:960px){:root[data-mode=simple] .dec{grid-template-columns:minmax(0,1fr)}:root[data-mode=simple] .cols>.stk:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(min-width:960px){:root[data-mode=simple] .cols>.stk:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 :root[data-mode=simple] .lay .kp .k[data-k=q]{grid-column:1/-1}
 /* temas (paletas das referências) */
 :root[data-pal=azul]{--blue:#3d6ff2;--bsoft:light-dark(#e6eeff,#1e2f63);--bg:light-dark(#f1f5fd,#0f1426);--gb:linear-gradient(135deg,#4f8bff,#2f5fe0);--gd:linear-gradient(135deg,#6a6cf6,#9a6cf3);--gp:linear-gradient(135deg,#3cc6f0,#4a8cf7);--gc:linear-gradient(135deg,#ff5a6e,#ffa34d)}
@@ -260,9 +266,10 @@ dialog::backdrop{background:rgba(16,18,38,.5)}
 <div class="vd" id="vdc"></div><div class="big"><strong id="ng">–</strong><span id="ngl"></span></div>
 <p class="vreal" id="vreal" hidden></p><div class="sc4" style="--c:40fr 20fr 20fr 20fr"><div style="background:#ff5f6d"></div><div style="background:#ffa45c"></div><div style="background:#4fa8ff"></div><div style="background:#11b89a"></div><span class="mk" id="mk" style="left:0"></span></div>
 <div class="sc4l" id="scl" style="--c:40fr 20fr 20fr 20fr"><span>Mau</span><span>Razoável</span><span>Bom</span><span>Excelente</span></div>
-<div class="sf" id="sf"></div></div><div class="d2 adv"><div class="lg2"><div class="ch" style="margin:0 0 8px"><h2 style="font-size:14px">Longevidade</h2><span id="lgv"></span></div><div class="t"><span class="mk" id="lmk" style="left:50%"></span></div><div class="ends"><span>Janela no tempo</span><span>Fosso duradouro</span></div><p id="lgt"></p></div></div><div class="d3 adv"><div class="lg2"><div class="ch" style="margin:0 0 8px"><h2 style="font-size:14px">Independência do dono</h2><span id="inv"></span></div><div class="t ti"><span class="mk" id="imk" style="left:50%"></span></div><div class="ends"><span>Depende de si</span><span>Funciona sem si</span></div><p id="int"></p></div>
+</div><div class="sf" id="sf"></div><div class="d2"><div><div class="ch" style="margin:0 0 12px"><h2 style="font-size:15px">O que fazer primeiro</h2></div><ol class="act" id="act"></ol></div><div class="lg2 adv"><div class="ch" style="margin:0 0 8px"><h2 style="font-size:14px">Longevidade</h2><span id="lgv"></span></div><div class="t"><span class="mk" id="lmk" style="left:50%"></span></div><div class="ends"><span>Janela no tempo</span><span>Fosso duradouro</span></div><p id="lgt"></p></div><div class="lg2 adv"><div class="ch" style="margin:0 0 8px"><h2 style="font-size:14px">Independência do dono</h2><span id="inv"></span></div><div class="t ti"><span class="mk" id="imk" style="left:50%"></span></div><div class="ends"><span>Depende de si</span><span>Funciona sem si</span></div><p id="int"></p></div>
 </div></section>
-<div class="cols"><div class="stk adv"><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Diagnóstico</h2><span class="sm">6 pontos-chave</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><p class="rs" id="rs" style="margin:10px 0 0"></p><div class="bd"><div class="in"><div id="iat"></div><ul class="why" id="why"></ul></div></div></section><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Critérios</h2><span class="sm">12 notas de 0 a 10</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><p class="cap" style="margin:0 0 10px">Nota de 0 a 10 em cada critério · % = peso no foco escolhido</p><div class="two"><div><h3>Dificuldade</h3><div id="bd"></div></div><div><h3>Potencial</h3><div id="bp"></div></div></div></div></div></section><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Alavancas</h2><span class="sm" id="lvn"></span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><ul class="lv" id="lv"></ul></div></div></section></div><div class="stk"><section class="card col auto"><button class="tg" type="button" aria-expanded="false"><h2>Riscos críticos</h2><span class="sm" id="fln">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><ul class="why" id="fl"></ul><div id="ide"></div></div></div></section><section class="card col adv"><button class="tg" type="button" aria-expanded="false"><h2>Mercado Nacional</h2><span class="sm">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="sal" id="sal"></div><div class="bd"><div class="in"><div class="mzh"><span class="c">← Pesa contra</span><span class="f">A favor →</span></div><div id="mz"></div></div></div></section><section class="card col auto"><button class="tg" type="button" aria-expanded="false"><h2>O básico para começar</h2><span class="sm">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="kc adv" id="kcap" style="margin-top:12px"></div><div class="bd"><div class="in"><div class="kit" id="kit"></div></div></div></section></div></div>
+<div class="full"><section class="card col open" id="euc"><button class="tg" type="button" aria-expanded="true"><h2>Você e este negócio</h2><span class="sm" id="eun"></span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><div class="eug"><div id="euq"></div><div id="eur" aria-live="polite"></div></div></div></div></section></div>
+<div class="cols"><div class="stk adv"><section class="card col open"><button class="tg" type="button" aria-expanded="true"><h2>SWOT</h2><span class="sm">forças, fraquezas, oportunidades e ameaças</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><div class="sw" id="sw"></div></div></div></section><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Diagnóstico</h2><span class="sm">6 pontos-chave</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><p class="rs" id="rs" style="margin:10px 0 0"></p><div class="bd"><div class="in"><div id="iat"></div><ul class="why" id="why"></ul></div></div></section><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Critérios</h2><span class="sm">12 notas de 0 a 10</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><p class="cap" style="margin:0 0 10px">Nota de 0 a 10 em cada critério · % = peso no foco escolhido</p><div class="two"><div><h3>Dificuldade</h3><div id="bd"></div></div><div><h3>Potencial</h3><div id="bp"></div></div></div></div></div></section><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Alavancas</h2><span class="sm" id="lvn"></span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><ul class="lv" id="lv"></ul></div></div></section></div><div class="stk"><section class="card col auto"><button class="tg" type="button" aria-expanded="false"><h2>Riscos críticos</h2><span class="sm" id="fln">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in"><ul class="why" id="fl"></ul><div id="ide"></div></div></div></section><section class="card col adv"><button class="tg" type="button" aria-expanded="false"><h2>Mercado Nacional</h2><span class="sm">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="sal" id="sal"></div><div class="bd"><div class="in"><div class="mzh"><span class="c">← Pesa contra</span><span class="f">A favor →</span></div><div id="mz"></div></div></div></section><section class="card col auto"><button class="tg" type="button" aria-expanded="false"><h2>O básico para começar</h2><span class="sm">detalhes</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="kc adv" id="kcap" style="margin-top:12px"></div><div class="bd"><div class="in"><div class="kit" id="kit"></div></div></div></section></div></div>
 <div class="full"><section class="card col"><button class="tg" type="button" aria-expanded="false"><h2>Plano e números</h2><span class="sm" id="pls">os seus números</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in" id="plc"></div></div></section></div>
 <div class="full"><section class="card col" id="valc"><button class="tg" type="button" aria-expanded="false"><h2>Validar antes de investir</h2><span class="sm" id="vls">14 dias</span><span class="cv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="bd"><div class="in">
 <p class="cap">Antes de gastar o capital, prove que há quem pague. Em 14 dias, fale com potenciais clientes e tente vender: pré-venda, sinal ou primeiro serviço. Registe aqui os números reais.</p>
@@ -281,6 +288,8 @@ dialog::backdrop{background:rgba(16,18,38,.5)}
 <div class="opts" id="mode"><button type="button" data-m="simple"><b>Simples</b><span>Só o essencial para decidir</span></button><button type="button" data-m="adv"><b>Avançado</b><span>Todos os critérios, alavancas e o mercado</span></button></div>
 <h3>Tema</h3>
 <div class="opts pal" id="pal"><button type="button" data-p="orig"><i style="background:linear-gradient(135deg,#8e54e9,#3b82f6 55%,#47c6f5)"></i><b>Original</b></button><button type="button" data-p="escuro"><i style="background:linear-gradient(135deg,#101226,#1a1d38 60%,#3b82f6)"></i><b>Original escuro</b></button><button type="button" data-p="azul"><i style="background:linear-gradient(135deg,#5b7cfa,#3cc6f0)"></i><b>Azul</b></button><button type="button" data-p="rosa"><i style="background:linear-gradient(135deg,#ec4c8c,#9b51e0)"></i><b>Rosa</b></button><button type="button" data-p="violeta"><i style="background:linear-gradient(135deg,#8b5cf6,#3b6ef5)"></i><b>Violeta</b></button></div>
+<button class="plg wide" id="inst" type="button" style="margin-top:18px" hidden>Instalar no telemóvel</button>
+<p class="cap">O site conta aberturas e análises, e por que link chegou. Não guarda o seu nome, o IP nem a sua ideia.</p>
 </div></dialog>
 <dialog id="auth" class="sm"><div class="dl"><button class="x" type="button" id="aux" aria-label="Fechar">×</button>
 <h2>TIHLO</h2><p id="aum" class="cap"></p>
@@ -315,6 +324,7 @@ dialog::backdrop{background:rgba(16,18,38,.5)}
 <h3>Como a IA dá as notas</h3>
 <p>A IA dá nota de 0 a 10 a cada critério, com uma régua fixa e exemplos moçambicanos. A conta final é feita pela página, por isso a mesma nota dá sempre o mesmo resultado.</p>
 <h3>Nota geral</h3><p>55% potencial, 25% facilidade para si e 20% longevidade (barreiras e defesa contra cópia). Mau abaixo de 40%, razoável até 59%, bom até 79%, excelente a partir de 80%.</p>
+<h3>Você e este negócio</h3><p>São 7 perguntas sobre a sua experiência, o tempo e a rotina. Mostram a melhor forma de começar, o que aprender e o que pagar a outros. Não mudam o mapa nem o veredicto.</p>
 <h3>Confiança</h3><p>É uma soma fixa do que já é facto: preço, cliente, local, custos, pessoas contactadas e vendas pagas. A IA não escolhe este número.</p>
 <h3>Veredicto e independência</h3><p>A IA sugere, mas as regras mandam. Prejuízo nas contas ou um teste sem vendas dá REESTRUTURAR. Sem vendas pagas nunca passa de VALIDAR. A independência do dono mede quanto o negócio funciona sem si (0% depende totalmente de si, 100% funciona sozinho).</p><p>Método inspirado na avaliação de veículos de negócio de Alex Hormozi, adaptado à realidade de Moçambique.</p></details>
 </div></dialog>
@@ -362,6 +372,7 @@ const TOP=[['Barreira de entrada',s=>(s.cap+s.bur+s.tec)/3,{a:'Entrar custa caro
 ['Operação',s=>s.ope,{a:'Contratar, treinar e coordenar equipa é o dia a dia; cortes de energia e trânsito pesam.',m:'Alguma coordenação; equipa pequena com processo resolve.',b:'Roda com uma ou duas pessoas e um telemóvel.'},0,1],
 ['Recorrência, mercado e canal',s=>(s.rec+s.mer+s.dis)/3,{a:'O cliente paga de novo, pode pagar e há canal claro (WhatsApp, M-Pesa).',m:'Parte resolvida; falta trabalhar {x}.',b:'Venda pontual, pouco poder de compra ou sem canal claro.'},['rec','mer','dis'],0]];
 const $=id=>document.getElementById(id);
+const de=s=>{const t=document.createElement('textarea');t.innerHTML=s||'';return t.value};
 /* língua (PT / EN) */
 let LANG='pt';try{if(localStorage.getItem('tihlo.lang')=='en')LANG='en'}catch(e){}
 const L=(pt,en)=>LANG=='en'?en:pt;
@@ -508,6 +519,7 @@ REGRAS
 - "veredicto": EXECUTAR = oportunidade atrativa para avançar; VALIDAR = hipóteses importantes por confirmar; REESTRUTURAR = o modelo tem problemas mas pode melhorar; ADIAR = condições atuais desfavoráveis; DESCARTAR = problemas estruturais.
 - "independencia": 0 a 100, quanto o negócio funciona sem o dono (conhecimento, vendas, execução manual, supervisão, delegação, automatização, processos fáceis de documentar).
 - "capital": o dinheiro REAL para arrancar, item a item, com preços de mercado em Moçambique hoje (em MT) no local indicado. Arranque enxuto e sem luxo: o mínimo que funciona. Inclui só o que este negócio precisa mesmo: equipamento (usado quando é comum comprar usado), primeiro stock para 2 a 4 semanas, registos e licenças com as taxas habituais, divulgação inicial, e um fundo para pagar 1 mês de custos fixos. NÃO incluas o que a pessoa já tem (ativos marcados ou citados no texto, ex.: "já tenho uma mota"). 3 a 8 itens. Em cada item, "mt" é o preço habitual que se paga hoje (nem o mais barato nem o mais caro), inteiro, sem intervalos. Não somes: a página soma. A nota "cap" tem de bater com essa soma. "porque": até 12 palavras.
+- "competencias": 4 a 6 competências concretas que ESTE negócio pede (até 4 palavras cada). "area": tec = fazer o trabalho; com = vender e atender; fin = dinheiro e custos; org = pessoas, fornecedores e prazos. "peso": essencial = sem ela não funciona; importante = melhora muito; delegavel = outra pessoa pode fazer. O dono não precisa de dominar todas.
 - "comecar": o mínimo para arrancar em Moçambique: registos e licenças concretos, equipa inicial, ferramentas e 3 a 5 primeiros passos.
 - Não inventes números de mercado nem avaliações de clientes.
 - Sê breve para responder depressa: cada "porque" das notas com até 6 palavras; textos e alertas com até 20 palavras; no máximo 3 alertas e 3 perguntas.
@@ -519,20 +531,21 @@ FORMATO (exatamente estas chaves):
 "ativos":[{"nome":"experiência","reducao":8}],
 "notas":{"cap":{"porque":"...","v":0},"bur":{...},"tec":{...},"ope":{...},"imp":{...},"inf":{...},"mer":{...},"mar":{...},"esc":{...},"rec":{...},"dis":{...},"fos":{...}},
 "dados":{"preco":false,"local":false,"cliente":false},
+"veredicto":{"decisao":"EXECUTAR|VALIDAR|REESTRUTURAR|ADIAR|DESCARTAR","porque":"até 20 palavras"},
+"independencia":{"v":0,"porque":"até 15 palavras"},
+"alertas":[{"risco":"...","nivel":"elevado","mitigacao":"..."}],
 "porque":[{"topico":"Barreira de entrada","nivel":"alta|média|baixa","texto":"..."},{"topico":"Concorrência",...},{"topico":"Escala",...},{"topico":"Risco e capital",...},{"topico":"Operação",...},{"topico":"Recorrência, mercado e canal",...}],
 "mocambique":[{"fator":"nome curto","v":0,"nota":"..."}],
 "alavancas":[{"crit":"rec","texto":"...","novo":8}],
 "com_ia":{"ope":0,"esc":0,"dis":0,"mar":0},
 "ia":{"cenario":4,"porque":"..."},
-"alertas":[{"risco":"...","nivel":"elevado","mitigacao":"..."}],
-"veredicto":{"decisao":"EXECUTAR|VALIDAR|REESTRUTURAR|ADIAR|DESCARTAR","porque":"até 20 palavras"},
-"independencia":{"v":0,"porque":"até 15 palavras"},
 "perguntas":["..."],
 "capital":{"itens":[{"item":"Hidrolavadora portátil usada","mt":0}],"porque":"..."},
 "comecar":{"licencas":["..."],"equipa":["..."],"ferramentas":["..."],"passos":["..."]},
+"competencias":[{"nome":"...","area":"tec|com|fin|org","peso":"essencial|importante|delegavel"}],
 "ideias":[{"titulo":"...","porque":"..."}]}
 Em "mocambique", escolhe 5 a 7 fatores do contexto moçambicano que mais pesam NESTE negócio específico (não uma lista fixa), com nomes curtos de até 4 palavras. Dimensões possíveis: câmbio e importação, licenças, energia, estradas, concorrência informal, poder de compra da zona, M-Pesa e e-Mola, acesso a crédito, mão de obra qualificada, clima e ciclones, sazonalidade (salários, fim de ano, épocas de colheita), segurança, clientes em moeda forte, conteúdo local do gás, confiança e redes locais, hábitos de consumo e cultura; podes criar outros se forem decisivos. Ordena do que pesa mais para o que pesa menos. v vai de -5 (pesa muito contra) a +5 (muito a favor), e "nota" explica em até 12 palavras. "dados": true só quando a própria pessoa escreveu esse dado na descrição: "preco" = quanto cobra ou quanto o cliente paga; "local" = onde vende; "cliente" = quem compra. Nunca true por suposição tua. "perguntas": o que falta saber para decidir (preço em MT, onde vende, quem compra). "ideias" só quando "vago" for true.`;
-const EN_NOTE='\n\nIMPORTANT: write every text value of the JSON in English. Keep the JSON keys exactly as they are, and keep these codes in Portuguese exactly as listed: nivel (alta|média|baixa, baixo|moderado|elevado), decisao (EXECUTAR|VALIDAR|REESTRUTURAR|ADIAR|DESCARTAR) and crit.';
+const EN_NOTE='\n\nIMPORTANT: write every text value of the JSON in English. Keep the JSON keys exactly as they are, and keep these codes in Portuguese exactly as listed: area, peso (essencial|importante|delegavel), nivel (alta|média|baixa, baixo|moderado|elevado), decisao (EXECUTAR|VALIDAR|REESTRUTURAR|ADIAR|DESCARTAR) and crit.';
 const prompt=(t,f,ch,i)=>`${SYS}\n\nFoco escolhido pela pessoa: ${fname(f)}.\nAtivos marcados pela pessoa: ${ch.length?ch.map(id=>AS.find(a=>a[0]==id)[1]).join(', '):'nenhum'}.\nLocal de venda: ${locName()}.\nRodada ${i+1} de 3: avalia de forma independente.\n\nDescrição da pessoa:\n"""\n${t}\n"""\n\nResponde só com o JSON.${LANG=='en'?EN_NOTE:''}`;
 function norm(j){
  if(typeof j=='string')j=JSON.parse(j.slice(j.indexOf('{'),j.lastIndexOf('}')+1));
@@ -555,13 +568,14 @@ function fromAI(A,foc){
  const ic=cl(Math.round(+b.ia?.cenario)||4,1,4);
  return{s,dm,dy,pf,pot,runs,dados:{preco:dd('preco'),local:dd('local'),cliente:dd('cliente')},vago:rs.filter(r=>r.vago===true).length*2>rs.length,assets:b.ativos.map(a=>esc(a.nome)),cand,
   fl:arr(b.alertas).slice(0,3).map(a=>typeof a=='string'?[esc(a),'moderado','']:[esc(a?.risco),['baixo','moderado','elevado'].includes(String(a?.nivel).toLowerCase())?String(a.nivel).toLowerCase():'moderado',esc(a?.mitigacao)]),vd:String(b.veredicto?.decisao||'').toUpperCase().trim(),vdp:esc(b.veredicto?.porque),ind:(()=>{const v=rs.map(r=>+r.independencia?.v).filter(isFinite);return v.length?cl(Math.round(med(v)),0,100):null})(),indp:esc(b.independencia?.porque),qs:arr(b.perguntas).map(esc),mz:arr(b.mocambique).slice(0,7).map(x=>[esc(x.fator),cl(Math.round(+x.v)||0,-5,5),esc(x.nota)]),
+  comps:arr(b.competencias).filter(x=>x?.nome&&['tec','com','fin','org'].includes(x.area)).slice(0,6).map(x=>({n:String(x.nome).slice(0,48),a:x.area,w:['essencial','importante','delegavel'].includes(x.peso)?x.peso:'importante'})),part:!!A.part,
   m:1,src:'ai',why,resumo:esc(b.resumo),ideias:b.vago?arr(b.ideias).slice(0,3):[],porq:Object.fromEntries(KEYS.map(k=>[k,esc(b.notas?.[k]?.porque)])),n:rs.length,
   kw:String(b.palavra||'').slice(0,24),ia:[ic,esc(b.ia?.porque)],kit:{...capKit(s.cap,b.capital),lic:L(c.licencas),eq:L(c.equipa),fer:L(c.ferramentas),pas:L(c.passos)}};
 }
 
 let MAN0=null,foc='ve',R0=null,on=new Set(),pins=[],chips=[],SM=null,AIC={},busy=false,loc='',PLANS={};
 try{const v=JSON.parse(localStorage.getItem('av4q.mz2')||'null');if(v){$('txt').value=v.t||'';foc=v.f||'ve';AIC=v.a||{};chips=v.c||[];loc=v.l||'';PLANS=v.pl||{};MAN0=v.m||null}}catch(e){}
-const save=()=>{try{localStorage.setItem('av4q.mz2',JSON.stringify({t:$('txt').value,f:foc,a:AIC,c:chips,l:loc,pl:PLANS,m:MAN0}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('av4q.mz2',JSON.stringify({t:$('txt').value,f:foc,a:Object.fromEntries(Object.entries(AIC).filter(e=>!e[1].part)),c:chips,l:loc,pl:PLANS,m:MAN0}))}catch(e){}};
 /* números, custos confirmados e teste real: um registo por ideia.
    Se a pessoa só acrescenta detalhes ao texto, o registo acompanha a ideia; numa ideia nova começa vazio. */
 const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -583,19 +597,24 @@ const key=t=>t+'|'+[...chips].sort().join(',')+'|'+loc+(LANG=='en'?'|en':'');
 const keyOther=t=>t+'|'+[...chips].sort().join(',')+'|'+loc+(LANG=='en'?'':'|en');
 let smP=null;function getSM(){if(SM)return Promise.resolve(SM);if(!window.claude?.use)return Promise.resolve(null);smP=smP||Promise.race([claude.use('sample'),new Promise(r=>setTimeout(()=>r(null),20000))]).then(x=>{SM=x||null;if(!SM)smP=null;return SM}).catch(()=>{smP=null;return null});return smP}
 getSM().then(()=>hint());
-const ask=async(p,tier='default',kind='analysis')=>{if(typeof SM.json=='function')return SM.json(p,{modelTier:tier});const r=await SM(p,{modelTier:tier,kind});return r.text};
+/* lê um JSON ainda a meio: fica com os campos que já chegaram inteiros */
+function partJSON(s){const a=s.indexOf('{');if(a<0)return null;let d=0,q=false,e=false,cut=-1;for(let i=a;i<s.length;i++){const c=s[i];if(q){if(e)e=false;else if(c=='\\')e=true;else if(c=='"')q=false;continue}if(c=='"')q=true;else if(c=='{'||c=='[')d++;else if(c=='}'||c==']')d--;else if(c==','&&d==1)cut=i}
+ if(cut<0)return null;try{return JSON.parse(s.slice(a,cut)+'}')}catch(x){return null}}
+const ask=async(p,tier='default',kind='analysis',onPart)=>{if(SM===serverSM)return(await SM(p,{modelTier:tier,kind,onPart})).text;if(typeof SM.json=='function')return SM.json(p,{modelTier:tier});const r=await SM(p,{modelTier:tier,kind});return r.text};
 function prog(v,d){const f=$('pgf');if(!f)return;f.style.transition=`width ${d??.4}s cubic-bezier(.2,.7,.3,1)`;f.style.width=v+'%'}
 function hint(msg){$('hint').textContent=msg||(R0?.src=='ai'?(R0.n==1?'Análise da IA concluída':`Análise da IA concluída · ${R0.n} rodadas`):SM?'Pré-visualização · prima Enter para analisar com IA':(window.claude?'Pré-visualização por regras · a IA funciona dentro do Claude':'Pré-visualização por regras · IA indisponível'))}
 async function runAI(){
  const t=$('txt').value.trim(),f=foc,ch=[...chips],k=key(t),b=$('go');busy=true;b.disabled=true;b.classList.add('busy');b.setAttribute('aria-label','A analisar');
  const ok=[];let done=0;const NR=CFG?.rounds||3;const tick=()=>{hint(ok.length?(NR==1?'A concluir…':`IA: ${ok.length} de ${NR} rodadas prontas${done<NR?' · a refinar…':''}`):'A analisar com IA…');prog(Math.max(done/NR*100,2));if(done<NR)setTimeout(()=>{if(busy)prog(Math.min(95,done/NR*100+(NR==1?80:28)),NR==1?20:14)},450)};prog(0,0);tick();
  const got=r=>{done++;tick();if(r.err)return r;ok.push(r);AIC[k]={runs:[...ok]};if(key($('txt').value.trim())==k){if(ok.length==1)on.clear();update(true);tick()}return r};
- const call=i=>Promise.resolve().then(()=>ask(prompt(t,f,ch,i),i==0?'quick':'default')).then(norm).then(got,e=>got({err:e}));
+ /* as notas aparecem mal chegam; o resto vai-se completando (no máximo 1 desenho por segundo) */
+ const had=AIC[k];let shown=0;const part=txt=>{if(performance.now()-shown<1000)return;const j=partJSON(txt);if(!j?.notas||!j.veredicto||!KEYS.every(x=>isFinite(+j.notas[x]?.v)))return;if(!shown)on.clear();shown=performance.now();AIC[k]={runs:[norm(j)],part:true};if(key($('txt').value.trim())==k){update(true);hint('A completar os detalhes…')}};
+ const call=i=>Promise.resolve().then(()=>ask(prompt(t,f,ch,i),i==0?'quick':'default','analysis',i==0&&NR==1?part:null)).then(norm).then(got,e=>got({err:e}));
  let all;let ag=SM===serverSM;try{ag=ag||localStorage.getItem('av4q.ok')=='1'}catch(e){}
  if(ag)all=await Promise.all([...Array(NR).keys()].map(call));
  else{const a=await call(0);if(a.err)all=[a];else{try{localStorage.setItem('av4q.ok','1')}catch(e){}all=[a,...await Promise.all([...Array(NR).keys()].slice(1).map(call))]}}
  busy=false;b.classList.remove('busy');b.disabled=false;b.setAttribute('aria-label','Analisar com IA');prog(100,.3);setTimeout(()=>prog(0,0),900);
- if(!ok.length){const c=all[0].err?.code;console.warn('IA',all.map(r=>r.err));if(c=='not_granted'){SM=null;try{localStorage.removeItem('av4q.ok')}catch(e){}hint('A IA não foi autorizada nesta página: a mostrar regras locais.')}else hint(ERRM(c)||'A IA não respondeu ('+esc(c||all[0].err?.message||'erro')+'). Tente de novo.');if(c=='anon_limit')openAuth(ERRM(c),'up');update(true);return}
+ if(!ok.length){if(AIC[k]?.part){if(had)AIC[k]=had;else delete AIC[k]}const c=all[0].err?.code;console.warn('IA',all.map(r=>r.err));if(c=='not_granted'){SM=null;try{localStorage.removeItem('av4q.ok')}catch(e){}hint('A IA não foi autorizada nesta página: a mostrar regras locais.')}else hint(ERRM(c)||'A IA não respondeu ('+esc(c||all[0].err?.message||'erro')+'). Tente de novo.');if(c=='anon_limit')openAuth(ERRM(c),'up');update(true);return}
  const ks=Object.keys(AIC);if(ks.length>12)delete AIC[ks[0]];
  update();save();cloudSave();
 }
@@ -681,7 +700,7 @@ function update(keepHint){
  $('ide').innerHTML=r.ideias?.length?'<p class="sub">Ideias concretas a partir do que contou</p><div class="ide">'+r.ideias.map(x=>`<button type="button" data-t="${esc(x.titulo)}"><b>${esc(x.titulo)}</b>${esc(x.porque)}</button>`).join('')+'</div>':'';
  $('why').innerHTML=r.why?r.why.map(w=>`<li><b>${w.n}<span style="background:${col(w.l,w.bad)}">${L[w.l]}</span></b>${w.t}</li>`).join(''):TOP.map(([n,fn,tx,ks,bad])=>{const v=fn(s),l=v>=6.5?'a':v>=4?'m':'b';let pp=tx[l];if(ks){const pk=l=='m'?ks.filter(k=>s[k]<6):ks.filter(k=>s[k]>=6);pp=pp.replace('{x}',(pk.length?pk:ks).map(nm).join(', '))}return`<li><b>${n}<span style="background:${col(l,bad)}">${L[l]}</span></b>${pp}</li>`}).join('');
  r.fl=r.fl.slice(0,3).map(x=>typeof x=='string'?[x,/capital preso|crédito|licenças|copiar/i.test(x)?'elevado':'moderado','']:x);
- $('fl').innerHTML=r.fl.map(x=>`<li><b>${x[0]}<span style="background:${{elevado:'#ff5f6d',moderado:'#f0a53a',baixo:'#11b89a'}[x[1]]}">${x[1]}</span></b>${x[2]?'Como reduzir: '+x[2]:''}</li>`).join('')||'<li>Nenhum risco grave pelos dados indicados.</li>';
+ $('fl').innerHTML=r.fl.map(x=>`<li><b>${x[0]}<span style="background:${{elevado:'#ff5f6d',moderado:'#f0a53a',baixo:'#11b89a'}[x[1]]}">${x[1]}</span></b>${x[2]?(LANG=='en'?'How to reduce: ':'Como reduzir: ')+x[2]:''}</li>`).join('')||(r.part?'<li>A completar os detalhes…</li>':'<li>Nenhum risco grave pelos dados indicados.</li>');
  $('fln').textContent=r.fl.length?r.fl.length+(r.fl.length>1?' riscos':' risco')+(r.fl.some(x=>x[1]=='elevado')?' · elevado':''):'nenhum grave';$('vqq').innerHTML=[...r.qs,'Quanto paga hoje para resolver isto?','Compraria esta semana a este preço?'].slice(0,5).map(x=>`<li>${x}</li>`).join('');
  const lg=Math.round(cl((s.fos*.6+(s.cap+s.bur+s.tec)/3*.4)*10,0,100)),ng=Math.round(cl(.55*p.y+.25*(100-p.x)+.2*lg,0,100)),bi=ng<40?0:ng<60?1:ng<80?2:3;
  count($('ng'),ng,'%');$('ngl').textContent=['Mau','Razoável','Bom','Excelente'][bi];$('ngl').style.color=['#ff5f6d','#f0a53a','#2f6fe4','#11b89a'][bi];
@@ -695,7 +714,7 @@ function update(keepHint){
  if(!planBusy)renderPlan();valDraw();judge();
  const K=r.kit,li=a=>a.length?`<ul class="pl">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="empty">—</p>';
  $('kcap').innerHTML=`<span>${K.capn&&K.capn==K.capi.length?'Capital inicial confirmado':'Capital inicial estimado'}</span><b>${K.cap}</b>${K.cape?'<small class="kcs">Estimativa geral. Analise com a IA para ver a conta item a item.</small>':`<ul class="capi">${K.capi.map((x,i)=>`<li class="${x.ok?'ok':''}"><span>${x.item}</span><span class="iw"><input type="number" inputmode="numeric" min="0" data-ci="${i}" value="${x.mt}" aria-label="Preço em MT"><em>MT</em></span><button type="button" data-cb="${i}" aria-pressed="${x.ok}">${x.ok?'confirmado':'estimado'}</button></li>`).join('')}</ul>${K.capn<K.capi.length?'<small class="kcs">Os preços são estimativas da IA, sem fonte. Peça cotações, corrija o valor e ele passa a confirmado.</small>':''}`}${K.capr||K.capw?`<small class="kcs">${K.capr?`<span>${K.capr}</span>`:''}${K.capr&&K.capw?' · ':''}${K.capw?`<span>${K.capw}</span>`:''}</small>`:''}`;$('kit').innerHTML=`<div><h3>Registos e licenças</h3>${li(K.lic)}</div><div class="adv"><h3>Equipa</h3>${li(K.eq)}</div><div class="adv"><h3>Ferramentas</h3>${li(K.fer)}</div><div><h3>Primeiros passos</h3><ol class="st">${K.pas.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
- save();
+ save();locBtn();
 }
 /* DECISÃO: regras fixas, a IA só sugere.
    Confiança = soma de factos que a pessoa deu ou comprovou (nunca a opinião da IA).
@@ -724,16 +743,74 @@ function decide(A,conf){
  if(c.preco>0&&c.vendas>0&&S.lu<=0)return bad(S.be?`Perde ${mt(-S.lu)} por mês: precisa de mais de ${S.be} vendas por mês, não ${c.vendas}.`:`Perde ${mt(-S.lu)} por mês com estes números.`);
  if(T=='nao')return bad(`Falou com ${v.cont} pessoas e ninguém pagou. Mude a oferta, o preço ou o público antes de gastar dinheiro.`);
  const good=T=='sim'&&full;
+ if(T=='sim'&&!full&&d=='VALIDAR')return[d,'Há quem pague, mas falta fazer as contas: preencha "Plano e números".'];
  if(good&&d!='ADIAR'){if(d=='VALIDAR'||d=='AVANÇAR')return conf<40?['VALIDAR','Já há vendas pagas, mas ainda faltam dados básicos. Veja a lista abaixo.']:['AVANÇAR',`Há ${v.ven} vendas pagas e as contas dão lucro. Avance em pequeno e reinvista o que entra.`];
   return['VALIDAR','Há vendas pagas e as contas dão lucro, mas a análise aponta problemas. Resolva os riscos antes de crescer.']}
  if(d=='AVANÇAR'){d='VALIDAR';why=T=='sim'?'Há quem pague, mas falta fazer as contas: preencha "Plano e números".':T=='pouco'?'Boa ideia no papel, mas o teste real ainda convence pouco. Ajuste a oferta e teste mais 14 dias.':'Boa ideia no papel, mas ainda ninguém pagou. Faça o teste de 14 dias antes de gastar o capital.'}
  return[d,why];
+}
+/* A PESSOA: 7 respostas dela, soma fixa. Não mexe nos quadrantes, nas notas nem no veredicto.
+   Vender, dinheiro, organização e tempo valem para todas as ideias; setor, trabalho e dia a dia são desta ideia. */
+let PER=rd('tihlo.eu',{});
+const EUQ=[['setor',15,1,'Já trabalhou neste tipo de negócio?','Have you worked in this kind of business?'],['tec',20,1,'Sabe fazer o trabalho principal?','Can you do the main work yourself?'],['com',20,0,'Já vendeu e sabe negociar?','Have you sold before and can you negotiate?'],['fin',10,0,'Aponta o dinheiro que entra e sai?','Do you write down money in and out?'],['org',10,0,'Já organizou pessoas, compras ou prazos?','Have you organised people, purchases or deadlines?'],['tempo',10,0,'Quanto tempo por dia pode dar?','How much time a day can you give?'],['dia',5,1,'Aceita bem a rotina deste trabalho?','Are you fine with the daily routine of this work?']];
+const euGet=()=>({...PER,...(numGet().eu||{})});
+const OWN={setor:['Conhece o setor','You know the sector'],tec:['Sabe fazer o trabalho','You can do the work'],com:['Sabe vender e negociar','You can sell and negotiate'],fin:['Controla o dinheiro','You keep track of money'],org:['Sabe organizar','You can organise'],tempo:['Tem tempo para o negócio','You have time for the business'],dia:['Aceita bem a rotina','You are fine with the routine']};
+const GAP={setor:['Ainda não conhece o setor','You do not know the sector yet'],tec:['Ainda não sabe fazer o trabalho','You cannot do the work yet'],com:['Pouca prática a vender','Little practice selling'],fin:['Não aponta o dinheiro','You do not track money'],org:['Pouca prática a organizar','Little practice organising'],tempo:['Pouco tempo por dia','Little time per day'],dia:['A rotina não lhe agrada','The routine does not suit you']};
+const pl=a=>a?L(a[0],a[1]):'';
+function person(){
+ const r=R0,s=r.s,e=euGet(),done=EUQ.filter(q=>e[q[0]]!=null).length,res=Math.min(2,chips.filter(c=>c!='exp').length);
+ const pts=Math.round(EUQ.reduce((a,q)=>a+q[1]*(e[q[0]]||0)/2,0)+res*5);
+ const C=(r.comps?.length?r.comps:[['Fazer o serviço ou produto','Doing the service or product','tec','essencial'],['Vender e negociar','Selling and negotiating','com','essencial'],['Controlar dinheiro e custos','Tracking money and costs','fin','importante'],['Organizar entregas e fornecedores','Organising deliveries and suppliers','org','importante']].map(x=>({n:L(x[0],x[1]),a:x[2],w:x[3]})));
+ const learn=[],hire=[];for(const c of C){const v=e[c.a]??0;if(v==2)continue;if(c.w=='delegavel'||(c.a=='tec'&&v==0&&(s.tec>=6||c.w!='essencial')))hire.push(c.n);else learn.push(c.n)}
+ const sold=valGet().ven>=3,wait=[];if(!sold)wait.push(L('Trabalhadores fixos, até ter vendas todos os meses','Permanent staff, until you sell every month'));if(!sold&&s.cap>=4)wait.push(L('Equipamento caro: alugue ou compre usado','Expensive equipment: rent or buy used'));if(!sold)wait.push(L('Loja ou escritório próprio','Your own shop or office'));if(sold)wait.push(L('Dívida para crescer: use primeiro o lucro','Debt to grow: use the profit first'));
+ const tec=e.tec??0,com=e.com??0;
+ const st=s.bur>=7?['Com as licenças tratadas','With the licences sorted out','Este negócio pede autorização antes de vender. Confirme no BAÚ o que é preciso e só depois gaste dinheiro.','This business needs authorisation before selling. Check at BAÚ what is required before spending money.']
+  :tec==0&&com>=1?['Como intermediário','As a middleman','Venda primeiro e entregue com profissionais pagos à tarefa. Aprenda a reconhecer um bom trabalho antes de montar equipa.','Sell first and deliver with professionals paid per job. Learn to recognise good work before building a team.']
+  :tec==0?['A aprender, num teste pequeno','Learning, with a small test','Ainda falta saber fazer e saber vender. Trabalhe umas semanas com alguém do ramo antes de investir. Um sócio só se dividir mesmo o trabalho e o risco.','You still need to learn the work and how to sell. Work a few weeks with someone in the trade before investing. Take a partner only if they truly share the work and the risk.']
+  :s.ope>=7?['Com uma equipa pequena','With a small team','O trabalho pede várias mãos. Comece com 1 ou 2 pessoas pagas por serviço, não com salários fixos.','The work needs several hands. Start with 1 or 2 people paid per job, not on fixed salaries.']
+  :s.cap<=4&&s.imp<=4?['Como prestador de serviços','As a service provider','Use o que já sabe e tem. Venda pequenos trabalhos antes de montar uma estrutura.','Use what you already know and have. Sell small jobs before building a structure.']
+  :['Sozinho, em pequeno','Alone and small','Faça uma primeira compra pequena, venda e só depois reponha.','Make a small first purchase, sell it, and only then restock.'];
+ return{e,done,pts,learn:learn.slice(0,3),hire:hire.slice(0,3),wait:wait.slice(0,3),st:[L(st[0],st[1]),L(st[2],st[3])],res};
+}
+function drawEu(P){
+ const op=k=>k=='tempo'?[['Menos de 2 h','Under 2 h'],['Meio dia','Half day'],['Dia todo','Full day']]:[['Não','No'],['Um pouco','A little'],['Sim','Yes']];
+ const af=document.activeElement?.dataset?.e;
+ $('euq').innerHTML=EUQ.map(q=>`<div class="euq" role="group" aria-label="${L(q[3],q[4])}"><span>${L(q[3],q[4])}</span><span class="seg">${op(q[0]).map((o,i)=>`<button type="button" data-e="${q[0]}:${i}" class="${P.e[q[0]]===i?'on':''}" aria-pressed="${P.e[q[0]]===i}">${pl(o)}</button>`).join('')}</span></div>`).join('');
+ if(af)$('euq').querySelector(`[data-e="${af}"]`)?.focus();
+ const full=P.done==EUQ.length,li=(a,z)=>a.map(x=>`<li>${esc(x)}</li>`).join('')||`<li class="no">${z}</li>`;
+ $('eun').textContent=full?L('compatibilidade ','match ')+P.pts+'%':P.done?L(`${P.done} de 7 respostas`,`${P.done} of 7 answers`):L('7 perguntas rápidas','7 quick questions');
+ $('eur').innerHTML=full?`<div class="euh"><strong>${P.pts}%</strong><p>${P.pts>=70?L('Tem boa base para começar.','You have a good base to start.'):P.pts>=40?L('Dá para começar, com ajuda no que falta.','You can start, with help on what is missing.'):L('Ainda há caminho a fazer, mas tem solução.','There is still some way to go, but it can be done.')}</p></div><div class="eub"><i style="width:${P.pts}%"></i></div><p class="eus"><b>${L('Melhor forma de começar: ','Best way to start: ')}${P.st[0]}</b>${P.st[1]}</p><div class="eu3"><div><h3>${L('Aprender','Learn')}</h3><ul>${li(P.learn,L('Nada urgente.','Nothing urgent.'))}</ul></div><div><h3>${L('Contratar à tarefa','Hire per job')}</h3><ul>${li(P.hire,L('Ainda ninguém.','Nobody yet.'))}</ul></div><div><h3>${L('Adiar','Put off')}</h3><ul>${li(P.wait,'')}</ul></div></div>`
+ :`<div class="euh"><p><b>${L('Este negócio é para si?','Is this business for you?')}</b></p></div><p>${L('Responda às 7 perguntas. Vai saber a melhor forma de começar, o que aprender, o que pagar a outros e o que ainda não vale a pena comprar.','Answer the 7 questions. You will see the best way to start, what to learn, what to pay others for and what is not worth buying yet.')}</p><p class="cap">${L('Não muda o mapa nem as notas do negócio. As respostas ficam só neste aparelho.','It does not change the map or the business scores. Your answers stay on this device only.')}</p>`;
+}
+$('euq').addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(!b)return;const[k,i]=b.dataset.e.split(':');if(EUQ.find(q=>q[0]==k)[2]){const n=numGet();n.eu={...(n.eu||{}),[k]:+i};put('n',n)}else{PER[k]=+i;wr('tihlo.eu',PER)}judge()});
+/* até 4 ações, tiradas do que já se sabe: contas, dados em falta, maior risco e maior lacuna da pessoa */
+const TODO={desc:['Escreva melhor o que vende','Describe better what you sell','a ideia diz o produto e o cliente','the idea states the product and the customer'],cliente:['Escolha um só tipo de cliente','Choose a single type of customer','consegue nomear 10 pessoas desse grupo','you can name 10 people in that group'],preco:['Defina o preço','Set the price','o preço está em "Plano e números"','the price is in "Plan and numbers"'],cont:['Fale com 10 possíveis clientes','Talk to 10 possible customers','registou 10 contactos','you recorded 10 contacts'],ven:['Consiga 3 vendas pagas','Get 3 paid sales','3 pessoas pagaram, nem que seja um sinal','3 people paid, even just a deposit'],contas:['Faça as contas por mês e por venda','Work out costs per month and per sale','sabe quantas vendas pagam os custos','you know how many sales cover the costs'],cap:['Peça 2 cotações dos itens mais caros','Get 2 quotes for the dearest items','metade do capital está confirmada','half of the capital is confirmed'],local:['Escolha a primeira zona de venda','Choose the first sales area','sabe onde entrega os primeiros 10 pedidos','you know where the first 10 orders go']};
+function todo(A,P){
+ const r=R0,c=curVals(),S=sim(c),o=[],add=(a,b)=>o.push([a,b]),ok=L('Feito quando: ','Done when: ');
+ if(c.preco>0&&((c.custo>0&&S.u<=0)||(c.vendas>0&&S.lu<=0)))add(L('Corrija o preço ou os custos','Fix the price or the costs'),ok+L('o lucro por mês fica positivo','the monthly profit is positive'));
+ const F=Object.fromEntries(A.F.map(f=>[f[0],f[2]]));for(const k of['desc','cliente','preco','cont','ven','contas','cap','local'])if(!F[k]&&o.length<2)add(L(TODO[k][0],TODO[k][1]),ok+L(TODO[k][2],TODO[k][3]));
+ const f=r.fl.find(x=>x[1]=='elevado'&&x[2])||r.fl.find(x=>x[2]);if(f)add(de(f[2]).replace(/\.$/,''),L('Reduz o risco: ','Reduces the risk: ')+de(f[0]));
+ if(P.done==EUQ.length&&(P.learn[0]||P.hire[0]))add(P.learn[0]?L('Aprenda: ','Learn: ')+P.learn[0]:L('Encontre quem faça: ','Find someone for: ')+P.hire[0],P.learn[0]?L('Para controlar a qualidade e vender melhor','To control quality and sell better'):L('Pago à tarefa, sem salário fixo','Paid per job, no fixed salary'));
+ if(!o.length)add(L('Cresça com o lucro, não com dívida','Grow with profit, not with debt'),ok+L('tiver 3 meses seguidos com lucro','you have 3 profitable months in a row'));
+ return o.slice(0,4);
+}
+/* SWOT: junta o que já existe, com a origem de cada ponto. Interno = a pessoa; externo = o mercado. */
+function swot(P){
+ const r=R0,v=valGet(),e=P.e,yo=L('disse você','you said'),ia=r.src=='ai'?L('estimado pela IA','estimated by AI'):L('estimado por regras','estimated by rules'),S=[],W=[];
+ if(v.ven>=3)S.push([L(`${v.ven} vendas pagas`,`${v.ven} paid sales`),L('registado no teste','recorded in the test')]);
+ for(const a of r.assets)S.push([de(trS(a)),yo]);for(const q of EUQ){if(e[q[0]]===2)S.push([pl(OWN[q[0]]),yo]);if(e[q[0]]===0)W.push([pl(GAP[q[0]]),yo])}
+ const M=x=>[de(x[0]),de(x[2]||''),ia];
+ return[[L('Forças','Strengths'),S.slice(0,4),L('Marque o que já tem ou responda às perguntas.','Tick what you have or answer the questions.')],[L('Fraquezas','Weaknesses'),W.slice(0,4),P.done==EUQ.length?L('Nenhuma grave nas respostas.','None serious in your answers.'):L('Responda às 7 perguntas para saber.','Answer the 7 questions to find out.')],
+ [L('Oportunidades','Opportunities'),r.mz.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(M),L('Ainda nenhuma identificada.','None identified yet.')],[L('Ameaças','Threats'),r.mz.filter(x=>x[1]<0).sort((a,b)=>a[1]-b[1]).slice(0,3).map(M),L('Ainda nenhuma identificada.','None identified yet.')]];
 }
 function judge(){
  if(!R0?.rep)return;const A=facts(),[dc,why]=decide(A,A.conf),LV=['baixa','média','alta'][A.lv],col=['#ff5f6d','#f0a53a','#11b89a'][A.lv];
  R0.conf=A.conf;Object.assign(R0.rep,{dc,why,conf:A.conf,sei:A.F.filter(f=>f[2]).map(f=>f[3]).reverse(),falta:A.F.filter(f=>!f[2]).map(f=>f[4])});const{sei,falta}=R0.rep;
  count($('vc'),A.conf,'%');ring('rc',A.conf);$('sc').textContent=falta.length?(falta.length>1?`faltam ${falta.length} dados`:'falta 1 dado'):'nada em falta';
  $('vdc').style.background=VD[dc][0];$('vdc').innerHTML=`<b>${dc}</b><span>${why}</span>`;
+ const P=person();R0.eu=P;R0.act=todo(A,P);R0.sw=swot(P);drawEu(P);
+ $('act').innerHTML=R0.act.map((x,i)=>`<li class="${i>2?'adv':''}"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></li>`).join('');
+ $('sw').innerHTML=R0.sw.map(b=>`<div><h3>${b[0]}</h3><ul>${b[1].map(x=>`<li>${esc(x[0])}<small>${esc(x.slice(1).filter(Boolean).join(' · '))}</small></li>`).join('')||`<li class="no">${b[2]}</li>`}</ul></div>`).join('');
  const li=a=>a.map((x,i)=>`<li class="${i>3?'adv':''}">${esc(x)}</li>`).join('');
  $('sf').innerHTML=`<p class="cfl"><span>Confiança da análise</span><b style="--vc:${col}">${LV}</b></p><div class="sfg"><div class="sy"><h3>O que sabemos</h3><ul>${li(sei)||'<li class="no">Ainda nada de concreto.</li>'}</ul></div><div class="sn"><h3>O que falta saber</h3><ul>${li(falta)||'<li class="no">Tem o essencial para decidir.</li>'}</ul></div></div>`;
 }
@@ -881,7 +958,6 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')hideQ()});
 const PDFLIB='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
 let pdfP=null;const loadPDF=()=>pdfP||(pdfP=new Promise((ok,no)=>{if(window.jspdf)return ok();const s=document.createElement('script');s.src=PDFLIB;s.onload=ok;s.onerror=()=>{pdfP=null;no(new Error('biblioteca PDF não carregou'))};document.head.appendChild(s)}));
 const tx=s=>String(trS(String(s??''))).replace(/[—–−]/g,'-').replace(/…/g,'...').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[•·]/g,'·').replace(/×/g,'x').replace(/[^\x00-\xFF]/g,'').replace(/[ \t\r]+/g,' ').replace(/ ?\n ?/g,'\n').trim();
-const de=s=>{const t=document.createElement('textarea');t.innerHTML=s||'';return t.value};
 const liB=root=>[...(root?.children||[])].filter(l=>l.tagName=='LI'&&!l.classList.contains('empty')).map(li=>{const b=li.querySelector(':scope>b'),sp=b?.querySelector('span');return[b?b.childNodes[0].textContent:'',sp?.textContent||'',b?li.textContent.slice(b.textContent.length):li.textContent]});
 function buildPDF(){
  const{jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4'}),r=R0,R=r.rep,W0=210,M=16,CW=W0-2*M;
@@ -923,13 +999,16 @@ function buildPDF(){
  y=Math.max(my+sz+9,ry+2);
  if($('rs').textContent.trim()){head('Resumo');para($('rs').textContent)}
  head('O que sabemos e o que falta saber');table([['O que sabemos',70],['O que falta saber',CW-70]],[[R.sei.map(x=>'- '+trS(x)).join('\n')||'-',R.falta.map(x=>'- '+trS(x)).join('\n')||'-']]);
+ if(R0.act?.length){head(L('O que fazer primeiro','What to do first'));table([[L('Ação','Action'),80],[L('Sinal','Sign'),CW-80]],R0.act)}
+ if(R0.eu?.done==EUQ.length){const E=R0.eu,j=a=>a.map(x=>'- '+x).join('\n')||'-';head(L('Você e este negócio: ','You and this business: ')+E.pts+'%');para(L('Melhor forma de começar: ','Best way to start: ')+E.st[0]+'. '+E.st[1],9.5);table([[L('Aprender','Learn'),CW/3],[L('Contratar à tarefa','Hire per job'),CW/3],[L('Adiar','Put off'),CW/3]],[[j(E.learn),j(E.hire),j(E.wait)]])}
+ if(R0.sw?.some(b=>b[1].length)){head('SWOT');table([['',36],['',CW-36]],R0.sw.map(b=>[b[0],b[1].map(x=>'- '+x.filter(Boolean).join(' · ')).join('\n')||'-']))}
  head('Critérios');
  table([['Critério',74],['Grupo',38],['Nota',30,'right'],['Peso no foco',CW-142,'right']],[...D.map(([k,n])=>[n,'Dificuldade',r.s[k]+'/10','-']),...P.map(([k,n])=>[n,'Potencial',r.s[k]+'/10',Math.round(W[foc][k]*100)+'%'])]);
  const lc=v=>({'média':[240,165,58],medium:[240,165,58],elevado:[255,95,109],high:[255,95,109],moderado:[240,165,58],moderate:[240,165,58],baixo:[17,184,154],low:[17,184,154]})[v]||null;
  const why=liB($('why'));if(why.length){head('Diagnóstico');table([['Ponto-chave',46],['Nível',24],['Leitura',CW-70]],why.map(w=>[w[0],w[1],w[2]]))}
  const mz=[...$('mz').querySelectorAll('.mzr')].map(e=>[e.querySelector('.hd span').textContent,e.querySelector('.v').textContent,e.querySelector('p')?.textContent||'']);
  if(mz.length){head('Mercado Nacional');table([['Fator',52],['Peso',20,'right',v=>/^[−-]/.test(v)?[255,95,109]:/^\+/.test(v)?[17,184,154]:null],['Nota',CW-72]],mz)}
- const fl=liB($('fl'));if(fl.length){head('Riscos críticos');table([['Risco',70],['Nível',26,'left',lc],['Como reduzir',CW-96]],fl.map(x=>[x[0],x[1],x[2].replace(/^Como reduzir:\s*/,'')]))}
+ const fl=liB($('fl'));if(fl.length){head('Riscos críticos');table([['Risco',70],['Nível',26,'left',lc],['Como reduzir',CW-96]],fl.map(x=>[x[0],x[1],x[2].replace(/^(Como reduzir|How to reduce):\s*/,'')]))}
  const lv=[...$('lv').querySelectorAll('li:not(.empty)')].map(li=>{const sp=li.querySelector('button>span:last-child');return[sp?.childNodes[0]?.textContent||li.textContent,sp?.querySelector('em')?.textContent||'']});
  if(lv.length){head('Alavancas');table([['Mudança',CW-60],['Efeito',60]],lv)}
  const K=r.kit;if(R0.val){head('Validação real');para(trS(R0.val.d)+': '+trS(R0.val.t),10,INK,'bold');para(`Contactos: ${R0.val.cont} · Interessados: ${R0.val.int} · Vendas pagas: ${R0.val.ven} · Conversão: ${R0.val.conv} · Recebido: ${R0.val.rec.toLocaleString('pt-PT')} MT`,9)}head('O básico para começar');para('Capital inicial estimado: '+$('kcap').querySelector('b')?.textContent,10,INK,'bold');if(K.capi?.length)para(K.capi.map(x=>'- '+de(x.item)+': '+x.mt.toLocaleString('pt-PT')+' MT ('+trS(x.ok?'confirmado':'estimado')+')').join('\n'),9,INK);
@@ -964,7 +1043,16 @@ async function api(path,body){
  let r;try{r=await fetch(path,{method:'POST',headers:h,body:JSON.stringify(body)})}catch(e){throw{code:'network'}}
  const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.code||'http_'+r.status};return j;
 }
-const serverSM=(p,o)=>api('/api/analyze',{prompt:p,tier:o?.modelTier||'default',kind:o?.kind||'analysis'});
+const serverSM=async(p,o)=>{
+ const body={prompt:p,tier:o?.modelTier||'default',kind:o?.kind||'analysis',de:DE};if(!o?.onPart)return api('/api/analyze',body);
+ const h={'Content-Type':'application/json'},tk=await token();if(tk)h.Authorization='Bearer '+tk;let r;
+ try{r=await fetch('/api/analyze',{method:'POST',headers:h,body:JSON.stringify({...body,stream:true})})}catch(e){throw{code:'network'}}
+ if(!r.ok||/json/.test(r.headers.get('content-type')||'')){const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.code||'http_'+r.status};return j}
+ let text='';try{const rd=r.body.pipeThrough(new TextDecoderStream()).getReader();for(;;){const{done,value}=await rd.read();if(done)break;text+=value;o.onPart(text)}JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));return{text}}
+ catch(e){return api('/api/analyze',body)}/* ligação cortada a meio: pede de novo, inteiro */
+};
+/* etiqueta do link (?de=…) e primeira abertura neste aparelho, para o contador de uso. Sem nome, sem IP, sem a ideia. */
+let DE='',NOVO=false;try{const q=new URLSearchParams(location.search).get('de');if(q){DE=q.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,24);localStorage.setItem('tihlo.de',DE)}else DE=localStorage.getItem('tihlo.de')||'';NOVO=!localStorage.getItem('tihlo.ja')}catch(e){}
 const needLogin=()=>CFG?.auth&&!USER;
 const ERRM=c=>({anon_limit:'Já usou as análises grátis de hoje. Crie uma conta grátis para continuar.',login_required:'Entre na sua conta para gerar o plano e os números.',daily_limit:'Atingiu o limite diário de análises. Tente amanhã.',rate_limited:'Muitas análises seguidas. Tente daqui a um minuto.',network:'Não foi possível ligar ao servidor.',ai_not_configured:'A IA ainda não está configurada no servidor.',ai_busy:'A IA grátis está sobrecarregada neste momento. Tente daqui a um minuto.'})[c];
 /* sha-256 da chave da análise, para guardar sem repetir */
@@ -991,14 +1079,14 @@ function drawAuth(){
  $('aum').hidden=!!me||authMode=='newpw';$('autabs').hidden=!!me||authMode=='newpw';
 }
 function drawAcct(){
- const b=$('acct');if(!CFG?.auth){b.hidden=true;$('hbtn').hidden=true;return}
+ const b=$('acct');if(!CFG?.auth){b.hidden=true;locBtn();return}
  b.hidden=false;$('hbtn').hidden=!USER;
  if(USER){b.classList.add('me');b.innerHTML=`<span class="av">${esc((USER.email||'?')[0].toUpperCase())}</span>`;b.title=USER.email||'';b.setAttribute('aria-label',USER.email||'Conta')}
  else{b.classList.remove('me');b.textContent='Entrar';b.removeAttribute('title');b.setAttribute('aria-label','Entrar')}
 }
 async function initCloud(){
  if(window.claude?.use)return;/* dentro do Claude usa a IA e o download do Claude */
- try{const r=await fetch('/api/config',{cache:'no-store'});if(r.ok)CFG=await r.json()}catch(e){}
+ try{const r=await fetch(`/api/config?v=1${DE?'&de='+DE:''}${NOVO?'&novo=1':''}`,{cache:'no-store'});if(r.ok){CFG=await r.json();try{localStorage.setItem('tihlo.ja','1')}catch(e){}}}catch(e){}
  if(!CFG)return;
  if(CFG.ai){SM=serverSM;hint()}
  if(CFG.supabaseUrl&&CFG.supabaseAnonKey){
@@ -1023,8 +1111,15 @@ $('aun').addEventListener('submit',async e=>{e.preventDefault();const pw=$('aunp
 $('auo').addEventListener('click',async()=>{await SBC?.auth.signOut();$('auth').close()});
 $('aux').addEventListener('click',()=>$('auth').close());
 $('acct').addEventListener('click',()=>openAuth());
+/* sem contas: as análises da IA ficam neste aparelho (até 12) */
+const locKeys=()=>Object.keys(AIC).filter(k=>!AIC[k].part&&k.endsWith('|en')==(LANG=='en')).reverse();
+function locBtn(){if(!CFG?.auth)$('hbtn').hidden=!locKeys().length}
+const unkey=k=>{const m=k.replace(/\|en$/,'').match(/^([\s\S]*)\|([a-z,]*)\|([a-z]*)$/);return m?{t:m[1],c:m[2]?m[2].split(','):[],l:m[3]}:null};
+function locList(){const F=['j','f','r','c'];$('hl').innerHTML=locKeys().map(k=>{const u=unkey(k);if(!u)return'';let q='',n='';try{const r=fromAI(AIC[k],foc),lg=cl((r.s.fos*.6+(r.s.cap+r.s.bur+r.s.tec)/3*.4)*10,0,100);q=QD[quad(r.dy,r.pot)][0];n=Math.round(cl(.55*r.pot+.25*(100-r.dy)+.2*lg,0,100))}catch(e){}
+ return`<li data-id="${esc(k)}"><button type="button" class="ho"><b>${esc(u.t.slice(0,90))}${u.t.length>90?'…':''}</b><span>${esc(trS(q))} · ${n}%${u.l?' · '+esc(trS(LOCS.find(x=>x[0]==u.l)?.[1]||'')):''}</span></button><button type="button" class="hd" aria-label="Apagar">×</button></li>`}).join('')||`<p class="empty">Ainda não tem análises guardadas.</p>`}
 /* histórico */
 async function openHist(){
+ if(!CFG?.auth){locList();const d=$('hist');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}return}
  if(!USER){openAuth('Entre na sua conta para ver o histórico.');return}
  const d=$('hist');$('hl').innerHTML=`<p class="empty">${L('A carregar…','Loading…')}</p>`;if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
  const{data,error}=await SBC.from('analyses').select('id,idea,focus,chips,loc,lang,summary,updated_at').order('updated_at',{ascending:false}).limit(100);
@@ -1038,6 +1133,7 @@ $('hist').addEventListener('click',async e=>{
  const li=e.target.closest('li[data-id]');if(!li)return;const id=li.dataset.id;
  if(e.target.closest('.hd')){li.classList.add('cf');li.querySelector('.hd').outerHTML=`<span class="hcf">${L('Apagar esta análise?','Delete this analysis?')} <button type="button" class="hy">${L('Sim, apagar','Yes, delete')}</button><button type="button" class="hn">${L('Cancelar','Cancel')}</button></span>`;return}
  if(e.target.closest('.hn')){openHist();return}
+ if(!CFG?.auth){if(e.target.closest('.hy')){delete AIC[id];save();locList();locBtn();update(true)}else if(e.target.closest('.ho')){const u=unkey(id);$('txt').value=u.t;chips=u.c;loc=u.l;$('loc').value=loc;on.clear();chipsDraw();update();$('hist').close();window.scrollTo({top:0,behavior:'smooth'})}return}
  if(e.target.closest('.hy')){const{error}=await SBC.from('analyses').delete().eq('id',id);if(error)alertBox(error.message);openHist();return}
  if(e.target.closest('.ho')){const{data,error}=await SBC.from('analyses').select('*').eq('id',id).single();if(error||!data)return;
   $('txt').value=data.idea;foc=data.focus||'ve';chips=data.chips||[];loc=data.loc||'';$('loc').value=loc;
@@ -1096,6 +1192,8 @@ $('cfgb').addEventListener('click',()=>{const d=$('cfg');try{d.showModal()}catch
 $('cfgx').addEventListener('click',()=>$('cfg').close());$('cfg').addEventListener('click',e=>{if(e.target==$('cfg'))$('cfg').close()});
 $('mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;MODE=b.dataset.m;try{localStorage.setItem('tihlo.mode',MODE)}catch(e){}applyCfg()});
 $('pal').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;PAL=b.dataset.p;try{localStorage.setItem('tihlo.pal',PAL)}catch(e){}applyCfg()});
+let INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{$('inst').hidden=true});
+$('inst').addEventListener('click',async()=>{if(!INST)return;INST.prompt();await INST.userChoice;INST=null;$('inst').hidden=true});
 applyCfg();
 setLang(LANG);initCloud();
 if('serviceWorker' in navigator&&!window.claude&&location.protocol=='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
