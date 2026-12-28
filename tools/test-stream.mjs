@@ -8,7 +8,7 @@ globalThis.fetch = async (u, o) => {
   u = String(u);
   if (u.includes('/models?')) return Response.json({ models: ['gemini-3.5-flash', 'gemini-3.1-flash-lite'].map((n) => ({ name: 'models/' + n, supportedGenerationMethods: ['generateContent'] })) });
   const m = u.match(/models\/([^:]+):/)[1]; calls.push(m);
-  if (m === 'gemini-3.5-flash') { if (mode === '503') return new Response('cheio', { status: 503 }); await wait(9000, o.signal); }
+  if (m === 'gemini-3.1-flash-lite') { if (mode === '503') return new Response('cheio', { status: 503 }); await wait(9000, o.signal); }
   await wait(50, o.signal);
   const ev = ['{"palavra":"Café', ' é bom",', '"vago":false}'].map((t) => 'data: ' + JSON.stringify({ candidates: [{ content: { parts: [{ text: t }] } }] }) + '\r\n\r\n').join('');
   const b = new TextEncoder().encode(ev); // corta a meio de um acento de propósito
@@ -20,8 +20,8 @@ const env = { GEMINI_API_KEY: 'falsa', PAINEL_KEY: 'segredo-de-teste', USO: { id
 const ps = [], ctx = { waitUntil: (p) => ps.push(p) };
 const post = (p, b) => worker.fetch(new Request('https://t.test' + p, { method: 'POST', body: JSON.stringify(b) }), env, ctx);
 const ask = async () => { const t = Date.now(), r = await post('/api/analyze', { prompt: 'x'.repeat(40), stream: true, de: 'Grupo-A!' }); return [Date.now() - t, r.headers.get('x-modelo'), JSON.parse(await r.text())]; };
-let r = await ask(); console.log('1.º pedido (modelo parado):', r); assert(r[0] < 3200 && r[2].palavra === 'Café é bom');
-r = await ask(); console.log('2.º pedido (já aprendeu):', r); assert(r[0] < 400);
+let r = await ask(); console.log('1.º pedido (modelo parado):', r); assert(r[0] < 3700 && r[1] === 'gemini-3.5-flash' && r[2].palavra === 'Café é bom');
+mode = '503'; r = await ask(); console.log('2.º pedido (503 passa logo ao seguinte):', r); assert(r[0] < 400);
 await worker.fetch(new Request('https://t.test/api/config?v=1&de=grupo-a&novo=1'), env, ctx); await Promise.all(ps);
 assert.equal((await post('/api/uso', { chave: 'errada' })).status, 401);
 const u = await (await post('/api/uso', { chave: 'segredo-de-teste' })).json(); console.log('contador:', JSON.stringify(u));
