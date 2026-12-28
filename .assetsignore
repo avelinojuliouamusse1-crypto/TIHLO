@@ -16,3 +16,6 @@ README.md
 .env*
 .gitignore
 .assetsignore
+
+android
+TIHLO.apk

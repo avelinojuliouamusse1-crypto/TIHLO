@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="nome">TIHLO</string>
+  <color name="chao">#F3F4FB</color>
+  <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:statusBarColor">@color/chao</item>
+    <item name="android:navigationBarColor">@color/chao</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:windowBackground">@color/chao</item>
+    <item name="android:colorAccent">#0B6CF2</item>
+  </style>
+</resources>

@@ -223,6 +223,7 @@ const D={
 "Entre na sua conta para gerar o relatório PDF.":"Sign in to generate the PDF report.",
 "Entre na sua conta para ver o histórico.":"Sign in to see your history.",
 "Atingiu o limite diário de análises. Tente amanhã.":"You've reached the daily analysis limit. Try again tomorrow.",
+"Sem ligação à internet. Ligue os dados ou o Wi-Fi e tente de novo.":"No internet connection. Turn on data or Wi-Fi and try again.",
 "Não foi possível ligar ao servidor.":"Could not reach the server.",
 "Relatório descarregado.":"Report downloaded.",
 "A IA ainda não está configurada no servidor.":"The AI is not configured on the server yet.",
