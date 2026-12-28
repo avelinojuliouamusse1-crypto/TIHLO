@@ -67,7 +67,7 @@ public class Principal extends Activity {
     if (b == null || web.restoreState(b) == null) web.loadUrl("https://" + SITE + "/?de=apk");
     // Espera pela página, para não lhe tirar rede; falhar não faz mal, tenta-se na próxima abertura.
     web.postDelayed(() -> { if (!fundo.isShutdown()) fundo.execute(() -> {
-      try { copia.actualizar("https://" + SITE); } catch (Exception e) { /* sem rede */ }
+      try { if (copia.horaDeVer(System.currentTimeMillis(), 6 * 3600_000L)) copia.actualizar("https://" + SITE); } catch (Exception e) { /* sem rede */ }
       try { copia.guardarBiblioteca(PDFLIB); } catch (Exception e) { /* sem rede */ }
     }); }, 4000);
   }

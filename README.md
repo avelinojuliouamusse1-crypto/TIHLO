@@ -104,5 +104,5 @@ Não guarda nomes, IP nem ideias. Abre com o segredo `PAINEL_KEY` (8 ou mais car
 Testes: `node tools/test-stream.mjs` e `node tools/test-api.mjs`.
 
 ## App Android
-`node android/construir.mjs` faz `TIHLO.apk` com o JDK e o Android SDK, sem Gradle. A app abre pela cópia guardada no telemóvel e recebe sozinha as mudanças do site (valem na abertura seguinte); só a IA precisa de rede. É preciso um APK novo, com `VERSAO` mais alta, apenas quando muda algo em `android/`.
+`node android/construir.mjs` faz `TIHLO.apk` com o JDK e o Android SDK, sem Gradle. A app abre pela cópia guardada no telemóvel e recebe sozinha as mudanças do site (procura-as no máximo de 6 em 6 horas e valem na abertura seguinte); só a IA precisa de rede. É preciso um APK novo, com `VERSAO` mais alta, apenas quando muda algo em `android/`.
 A pasta `android/chave/` não vai para o GitHub. Guarde uma cópia: sem ela, os telemóveis não aceitam atualizações da app. Testes: `node tools/test-apk.mjs`.

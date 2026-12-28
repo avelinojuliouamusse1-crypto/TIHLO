@@ -8,6 +8,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.Arrays;
 
 /**
  * A cópia do site guardada no telemóvel. A app abre sempre por ela, por isso abre logo e sem rede.
@@ -15,15 +16,17 @@ import java.nio.file.Files;
  */
 final class Copia {
   static final String[] NOMES = {"index.html", "i18n-en.js"};
-  final File web, novo, biblioteca; final int versao;
+  final File web, novo, biblioteca, visto; final int versao;
 
-  Copia(File pasta, int versao) { this.versao = versao; web = new File(pasta, "web"); novo = new File(pasta, "web-novo"); biblioteca = new File(pasta, "jspdf.js"); }
+  Copia(File pasta, int versao) { this.versao = versao; web = new File(pasta, "web"); novo = new File(pasta, "web-novo"); biblioteca = new File(pasta, "jspdf.js"); visto = new File(pasta, "visto"); }
 
   /** No arranque: troca para a cópia nova, e apaga a que ficou de um APK anterior. */
   void arrancar() {
     if (pronta(novo)) { apagar(web); if (!novo.renameTo(web)) apagar(novo); }
-    if (!pronta(web)) apagar(web);
+    if (!pronta(web)) { apagar(web); visto.delete(); }
   }
+  /** O Cloudflare não marca a versão da página, por isso cada procura gasta cerca de 65 KB: só de tempos a tempos. */
+  boolean horaDeVer(long agora, long espera) { long v = visto.lastModified(); return v == 0 || agora < v || agora - v >= espera; }
   /** O ficheiro guardado, ou null: nesse caso serve o que veio dentro do APK. */
   File ficheiro(String nome) { File f = new File(web, nome); return f.isFile() ? f : null; }
 
@@ -34,9 +37,9 @@ final class Copia {
       Resposta r = pedir(site + (i == 0 ? "/" : "/" + NOMES[i]), tem == null ? null : tem[i + 1]);
       if (r.n == 304) { b[i] = Files.readAllBytes(new File(web, NOMES[i]).toPath()); traz[i] = tem[i + 1]; continue; }
       if (r.n != 200 || !inteiro(i, r.corpo)) return false;
-      b[i] = r.corpo; traz[i] = r.marca == null ? "" : r.marca; mudou = true;
+      b[i] = r.corpo; traz[i] = r.marca == null ? "" : r.marca; if (tem == null || !Arrays.equals(b[i], Files.readAllBytes(new File(web, NOMES[i]).toPath()))) mudou = true;
     }
-    if (!mudou) return false;
+    Files.write(visto.toPath(), new byte[0]); if (!mudou) return false;
     apagar(novo); if (!novo.mkdirs()) return false;
     for (int i = 0; i < NOMES.length; i++) Files.write(new File(novo, NOMES[i]).toPath(), b[i]);
     Files.write(new File(novo, "pronta").toPath(), (versao + "\n" + String.join("\n", traz) + "\nfim").getBytes(StandardCharsets.UTF_8));
