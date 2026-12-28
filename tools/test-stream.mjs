@@ -28,4 +28,10 @@ const u = await (await post('/api/uso', { chave: 'segredo-de-teste' })).json(); 
 assert(u.links['grupo-a'].analise === 2 && u.links['grupo-a'].novo === 1 && u.days[0].abrir === 1);
 for (let i = 0; i < 10; i++) await post('/api/uso', { chave: 'x' }); assert.equal((await post('/api/uso', { chave: 'segredo-de-teste' })).status, 429);
 delete env.PAINEL_KEY; assert.equal((await post('/api/uso', { chave: '' })).status, 503);
+// limite por ligação e origem
+const deIp = (h) => worker.fetch(new Request('https://t.test/api/analyze', { method: 'POST', headers: h, body: JSON.stringify({ prompt: 'oi' }) }), env, ctx);
+assert.equal((await deIp({ origin: 'https://outro.site' })).status, 403);
+const st = []; for (let i = 0; i < 42; i++) st.push((await deIp({ 'cf-connecting-ip': '1.2.3.4' })).status);
+assert(st.slice(0, 40).every((x) => x === 400) && st[40] === 429); assert.equal((await deIp({ 'cf-connecting-ip': '5.6.7.8' })).status, 400);
+assert(![...mem.keys(), JSON.stringify([...mem.values()])].join().includes('1.2.3.4'), 'o IP não pode ficar gravado');
 console.log('tudo certo'); globalThis.fetch = real; process.exit(0);

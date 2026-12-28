@@ -1,6 +1,11 @@
 /* TIHLO · English dictionary. Keys are the Portuguese texts exactly as they appear on screen. */
 (function(){
 const D={
+"Validação real":"Real validation","Comece pelo veredicto e pelo que o trava. Atratividade diz se o negócio é bom; confiança, quanto é facto; prontidão, se já está preparado.":"Start with the verdict and what blocks it. Appeal says whether the business is good; confidence, how much is fact; readiness, whether you are prepared.",
+"Em \"Validar antes de investir\" registe contactos e vendas pagas. Só o dinheiro recebido conta como prova. O veredicto muda com os resultados.":"In \"Validate before investing\" record contacts and paid sales. Only money received counts as proof. The verdict changes with the results.",
+"De onde vem cada informação":"Where each piece of information comes from","Verificado: fonte oficial com data. Disse você: palavras ou números seus. Estimado: cálculo ou opinião da IA, sem fonte. Desconhecido: sem dados, por isso não entra na nota.":"Verified: official source with a date. You said: your words or numbers. Estimated: a calculation or the AI's opinion, with no source. Unknown: no data, so it is left out of the score.",
+"Renda extra / Retorno limitado":"Extra income / Limited return","Renda extra":"Extra income","Retorno limitado":"Limited return","Anda melhor sem si":"Runs better without you","Pode andar no dia a dia sem si, com processos escritos e equipa. Precisa sempre do seu controlo.":"Day to day it can run without you, with written processes and a team. It always needs your oversight.",
+"Dias até o cliente pagar":"Days until the customer pays","dias":"days","Pediram preço":"Asked for a price","Voltaram a comprar":"Bought again","Registe o que aconteceu":"Record what happened","Resultados reais":"Actual results","NÚMEROS POR CORRIGIR":"NUMBERS TO FIX","INE (IPC), via Diário Económico":"INE (CPI), via Diário Económico",
 // topo e entrada
 "Business Decision Intelligence":"Business Decision Intelligence",
 "Como funciona":"How it works",
@@ -254,6 +259,7 @@ const lst=x=>{for(const k of Object.keys(nameEN).sort((a,b)=>b.length-a.length))
 const pl=(n,a,b)=>n==1?a:b;
 const mtEN=x=>x.replace(/^(\d+) mil MT$/,'$1k MT').replace(/^([\d,]+) milh(?:ão|ões) MT$/,(m,a)=>a.replace(',','.')+' million MT');
 const RX=[
+[/^Contactos: (\d+) · Interessados: (\d+) · Pediram preço: (\d+) · Vendas pagas: (\d+) · Conversão: (.+?) · Recebido: (.+?) · Voltaram: (\d+)$/,(m,a,b,c,d,e,f,g)=>`Contacts: ${a} · Interested: ${b} · Asked for a price: ${c} · Paid sales: ${d} · Conversion: ${e} · Received: ${f} · Returning: ${g}`],
 [/^Preço: (.+) por venda$/,(m,x)=>`Price: ${x} per sale`],
 [/^Custo para começar: (.+)$/,(m,x)=>`Cost to start: ${x}`],
 [/^Falou com (\d+) pessoas$/,(m,n)=>`You talked to ${n} people`],

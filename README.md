@@ -101,7 +101,14 @@ Abre em http://localhost:3000.
 
 `/api/uso` mostra aberturas, aparelhos novos, análises e tempo médio da IA, por dia e por link enviado (`/?de=etiqueta`).
 Não guarda nomes, IP nem ideias. Abre com o segredo `PAINEL_KEY` (8 ou mais caracteres), criado no painel do Cloudflare.
-Testes: `node tools/test-stream.mjs` e `node tools/test-api.mjs`.
+Testes: `node tools/test-stream.mjs` (contínuo, contador, limite por ligação) e `node tools/test-api.mjs`.
+
+## Regras da decisão
+Contas, prova de vendas e critérios sem dados: `node tools/test-contas.mjs`. Respostas da IA mal formadas: `node tools/test-corte.mjs`.
+
+Os dados oficiais (inflação, juro, ISPC, salário mínimo) estão na lista `OFI` e `SAL` do `index.html`, com data e fonte. Não se atualizam sozinhos: passado o prazo `vale`, a página avisa que o dado é antigo. Rever a cada 3 meses.
+
+Os cabeçalhos de segurança estão em `_headers` (só Cloudflare).
 
 ## App Android
 `node android/construir.mjs` faz `TIHLO.apk` com o JDK e o Android SDK, sem Gradle. A app abre pela cópia guardada no telemóvel e recebe sozinha as mudanças do site (procura-as no máximo de 6 em 6 horas e valem na abertura seguinte); só a IA precisa de rede. É preciso um APK novo, com `VERSAO` mais alta, apenas quando muda algo em `android/`.
